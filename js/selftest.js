@@ -429,6 +429,7 @@
 
     t('app: hovering a pile fans every pin out', () => {
       const A = window.__atlas;
+      if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;   // touch device — see the touch: tests
       const [, el] = A._testPile[0];
       el.dispatchEvent(new MouseEvent('mouseenter'));
       const fans = document.querySelectorAll('.marker.fan');
@@ -452,6 +453,76 @@
       assert(window.__atlas.S.fan === null, 'fan state cleared');
       window.__atlas.timeline.setWindow(1500, 100);
     });
+
+    /* ── touch: no hover, so a tap on a pile (its pin or its count badge)
+     *    fans it out; the next tap picks a pin ─────────────────────── */
+    {
+      const A = window.__atlas;
+      A.timeline.setWindow(1000, 120);
+      const n = PROJ.fromLatLon(50.45, 30.52);
+      A.map.setView(n.nx, n.ny, 5.6, false);
+      A.onTimeChange(true);
+    }
+    await wait(300);                          // badge pops in (scale transition)
+    const touchTap = (el) => {
+      const r = el.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+      const o = { bubbles: true, pointerType: 'touch', isPrimary: true, clientX: x, clientY: y };
+      el.dispatchEvent(new PointerEvent('pointerdown', o));
+      el.dispatchEvent(new PointerEvent('pointerup', o));
+      el.dispatchEvent(new MouseEvent('mouseenter'));        // the browser's emulated hover — ignored
+      el.dispatchEvent(new MouseEvent('click', { bubbles: true, clientX: x, clientY: y }));
+    };
+    // markers exist for every active entry worldwide — take the counted pile
+    // nearest the map centre (Kyiv), not the first one in the DOM
+    const pileTop = (() => {
+      const c = document.getElementById('map').getBoundingClientRect();
+      const cx = c.left + c.width / 2, cy = c.top + c.height / 2;
+      let best = null, bd = 1e9;
+      for (const m of document.querySelectorAll('.marker.piled')) {
+        const r = m.getBoundingClientRect(), d = Math.hypot(r.left + r.width / 2 - cx, r.top + r.height / 2 - cy);
+        if (d < bd) { bd = d; best = m; }
+      }
+      return best;
+    })();
+    const selBefore = window.__atlas.S.selected;
+    t('touch: a finger on the pile count badge lands on its pin, not the map', () => {
+      assert(pileTop, 'expected a counted pile at Kyiv, year 1000');
+      const b = pileTop.querySelector('.pile-n').getBoundingClientRect();
+      const hit = document.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2);
+      assert(hit && hit.closest('.marker') === pileTop,
+        'the badge centre hits ' + (hit ? (hit.id || hit.className) : 'nothing'));
+    });
+    if (pileTop) touchTap(pileTop.querySelector('.pile-n'));
+    await wait(450);                          // a pile near the edge first glides into view
+    t('touch: tapping the count badge fans the pile out', () => {
+      const S = window.__atlas.S;
+      assert(S.fan && S.fan.ids.size >= 3, 'no fan after the tap');
+      assert(document.querySelectorAll('.marker.fan').length === S.fan.ids.size, 'every pin of the pile fanned');
+      assert(S.selected === selBefore, 'the first tap must not open a popup');
+    });
+    t('touch: touching the map folds the fan back', () => {
+      const m = document.getElementById('map');
+      const o = { bubbles: true, pointerType: 'touch', isPrimary: true, clientX: 5, clientY: 5 };
+      m.dispatchEvent(new PointerEvent('pointerdown', o));
+      m.dispatchEvent(new PointerEvent('pointerup', o));
+      assert(window.__atlas.S.fan === null, 'fan still open');
+    });
+    if (pileTop) touchTap(pileTop);           // tapping the pin itself opens it too
+    await wait(450);
+    t('touch: the pin opens the pile too, and the next tap picks a fanned pin', () => {
+      const A = window.__atlas;
+      assert(A.S.fan, 'tapping the top pin should fan the pile');
+      const sib = [...document.querySelectorAll('.marker.fan')].find(m => m !== pileTop);
+      assert(sib, 'a fanned sibling');
+      touchTap(sib);
+      assert(A.S.selected && A.S.selected.id === sib.dataset.id,
+        'picked ' + (A.S.selected && A.S.selected.id) + ', expected ' + sib.dataset.id);
+      assert(A.S.fan === null, 'picking a pin folds the fan');
+      A.closePopup();
+    });
+    // a mouse press ends "touch mode" so later hover tests see real hovers
+    document.body.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, pointerType: 'mouse' }));
+    window.__atlas.timeline.setWindow(1500, 100);
     t('app: contemporaries mode filters to overlapping figures', () => {
       const A = window.__atlas;
       const anchor = ENTRIES.find(e => e.id === 'leonardo');

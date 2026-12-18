@@ -43,6 +43,17 @@
   const FAN_CLOSE_MS = 240;
   // real-hover devices only — on touch there is no hover to fan out with
   const CAN_HOVER = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  // …but the media query is only a hint (some phones and touch laptops
+  // misreport it), so a tap is also recognised from the pointer itself
+  let touchAt = -1e9;                      // time of the last touch/pen pointerdown
+  document.addEventListener('pointerdown', (ev) => {
+    touchAt = ev.pointerType === 'mouse' ? -1e9 : performance.now();
+  }, true);
+  // within this window after a touch, mouse events are the browser's
+  // emulation of that tap — not a real hover
+  const recentTouch = () => performance.now() - touchAt < 1000;
+  const isTouchTap = (ev) => ev && ev.pointerType ? ev.pointerType !== 'mouse'
+                                                  : (!CAN_HOVER || recentTouch());
 
   const eraKey = (y) =>
     y < -800 ? 'early_civ' :
@@ -163,10 +174,10 @@
     el.addEventListener('pointerdown', (ev) => ev.stopPropagation());
     el.addEventListener('click', (ev) => {
       ev.stopPropagation();
-      // touch screens have no hover to fan a pile open: there the first tap
-      // on a pile fans it out and the next tap picks a pin
-      if (!CAN_HOVER && el.classList.contains('piled') && !el.classList.contains('fan')) {
-        spreadFrom(el, true);
+      // touch has no hover to fan a pile open: there the first tap on a pile
+      // (its pin or its count badge) fans it out and the next tap picks a pin
+      if (isTouchTap(ev) && el.classList.contains('piled') && !el.classList.contains('fan')) {
+        openPileByTap(el);
         return;
       }
       selectEntry(en, true);
@@ -308,9 +319,40 @@
     S.fan = { ids: new Set(group.map(g => g.dataset.id)), els: group, timer: 0 };
   }
 
+  /* how far (px from the anchor) a fan of n pins reaches — mirrors the
+   * ring + spiral layout of spreadFrom, plus half a dot */
+  function fanReach(n) {
+    const k = n - 1;
+    const r = Math.max(34, k * FAN_STEP / (2 * Math.PI));
+    return (k > 8 ? r + (k - 8) * FAN_STEP * 0.35 : r) + 16;
+  }
+
+  /* touch: fan a pile out by tap. A big pile near the screen edge would
+   * spread partly off-screen — and panning closes a fan — so the map first
+   * glides just enough for the whole fan to fit, then the pile opens. */
+  function openPileByTap(el) {
+    clearTimeout(S.fanPending);
+    const c = map.container.getBoundingClientRect(), r = el.getBoundingClientRect();
+    const R = fanReach(stackOf(el).length), pad = 8;
+    const shift = (p, size) =>
+      2 * (R + pad) > size ? size / 2 - p :          // cannot fit: centre it
+      p - R - pad < 0 ? R + pad - p :
+      p + R + pad > size ? size - R - pad - p : 0;
+    const dx = shift(r.left + r.width / 2 - c.left, c.width);
+    const dy = shift(r.top + r.height / 2 - c.top, c.height);
+    if (Math.abs(dx) < 3 && Math.abs(dy) < 3) { spreadFrom(el, true); return; }
+    const ws = map.worldSize();
+    map.setView(map.cx - dx / ws, map.cy - dy / ws, map.zoom, true, 320);
+    S.fanPending = setTimeout(() => spreadFrom(el, true), 360);
+  }
+
   // touch: a tap-opened fan folds back when the map background is touched
   // (pins and cluster bubbles stop their pointerdown, so only the background gets here)
-  if (!CAN_HOVER) $('map').addEventListener('pointerdown', () => unspread());
+  $('map').addEventListener('pointerdown', (ev) => {
+    if (ev.pointerType === 'mouse') return;
+    clearTimeout(S.fanPending);
+    unspread();
+  });
 
   function scheduleFanCollapse(id) {
     if (!CAN_HOVER) return;                // emulated mouseleave on touch must not fold a tap-opened fan
@@ -420,6 +462,7 @@
 
   /* list ⇄ marker hover sync */
   function hoverSync(id, on) {
+    if (recentTouch()) return;             // a tap's emulated mouseenter/leave is not a hover
     const m = S.markerEls.get(id);
     if (m) m.classList.toggle('hl', on);
     if (on) spreadFrom(m);                 // pile under the cursor (or under a list hover) fans open
