@@ -990,3 +990,241 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
 .ed-tags { display: flex; flex-wrap: wrap; gap: 4px 12px; }
 .ed-tagchk { display: flex; align-items: center; gap: 4px; font-size: 11.5px; color: #b9c4d4; cursor: pointer; white-space: nowrap; }
 .ed-tagchk input { accent-color: #4dd0c4; }
+
+/* ═══ phone (portrait) layout ═════════════════════════════════════
+ * Everything below is scoped to html.m — set in index.html <head>
+ * and kept in sync by js/mobile.js while the viewport matches
+ * (max-width: 700px) and (orientation: portrait). Desktop, tablet
+ * and landscape layouts never see these rules. */
+
+.m-only { display: none; }
+#mJump { display: none; }
+
+html.m body { height: 100vh; height: 100dvh; }
+
+/* header — one row: logo · year (tap = go to year) · 🔍 📋 ☰ */
+html.m #topbar {
+  flex-wrap: nowrap;
+  gap: 8px;
+  padding: 6px 8px;
+  padding-top: max(6px, env(safe-area-inset-top));
+}
+html.m .brand { flex: none; min-width: 0; }
+html.m .brand .title { display: none; }
+html.m .logo { font-size: 20px; }
+html.m .now {
+  order: 0;
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex; flex-direction: column; align-items: flex-start; justify-content: center;
+  gap: 2px;
+  overflow: hidden;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+html.m .now:active .now-year { color: #fff; }
+html.m .now-year { font-size: 22px; line-height: 1.05; }
+html.m .now-year::after { content: ' ▾'; font: 400 11px system-ui, sans-serif; color: #8b98a9; vertical-align: 3px; }
+html.m .now-meta { font-size: 11px; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+html.m .now-meta .dotsep { margin: 0 5px; }
+html.m .now-count { display: none; }
+html.m .m-hbtns { display: flex; gap: 6px; flex: none; }
+html.m .m-hbtns .iconbtn { width: 40px; height: 40px; font-size: 16px; touch-action: manipulation; }
+html.m .m-hbtns .iconbtn.on { border-color: rgba(232,182,76,.6); background: rgba(232,182,76,.12); }
+html.m.m-menu #mSearchBtn, html.m.m-menu #mMenuBtn { border-color: rgba(232,182,76,.6); }
+
+/* the desktop toolbar becomes a dropdown under the header */
+html.m .tools {
+  display: none;
+  position: fixed;
+  left: 8px; right: 8px;
+  top: calc(var(--hdr, 52px) + 6px);
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+  padding: 10px;
+  background: rgba(13,18,26,.97);
+  border: 1px solid #2a3547;
+  border-radius: 12px;
+  box-shadow: 0 14px 34px rgba(0,0,0,.6);
+  z-index: 61;
+}
+html.m.m-menu .tools { display: flex; }
+html.m .tools #search { order: -1; flex: 1 1 100%; width: 100%; max-width: none; font-size: 16px; padding: 10px 12px; }
+html.m .tools #btnPanel { display: none; }          /* 📋 lives in the header row */
+html.m .tools .iconbtn { width: 44px; height: 44px; }
+html.m .tools .iconbtn.wide { flex: 1; padding: 0 12px; font-size: 13px; }
+html.m .tools .langsw { height: 44px; }
+html.m .langsw .lang-menu { left: 0; right: auto; }
+html.m #searchDrop { z-index: 62; max-height: 52vh; }
+html.m .sd-item { padding: 10px 9px; }
+html.m #tourMenu {
+  top: calc(var(--hdr, 52px) + 6px); left: 8px; right: 8px;
+  min-width: 0;
+  max-height: calc(100dvh - var(--hdr, 52px) - 20px);
+  overflow-y: auto;
+}
+html.m #tourMenu button { padding: 10px 12px; }
+
+/* map chrome */
+html.m #maptools { right: 8px; top: 8px; }
+html.m #maptools button { width: 40px; height: 40px; }
+html.m #attrib { left: 8px; right: 60px; bottom: 6px; font-size: 9px; }
+
+/* entry popup → bottom sheet (positionPopup's inline left/top are overridden) */
+html.m #popup {
+  left: 8px !important; right: 8px;
+  top: auto !important; bottom: 8px;
+  width: auto; max-width: none;
+  max-height: 48%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-radius: 14px;
+  padding: 12px 14px 14px;
+  transform: translateY(14px) !important;
+  transition: opacity .18s, transform .22s ease;
+}
+html.m #popup.open { transform: none !important; }
+html.m .pp-x { width: 34px; height: 34px; font-size: 19px; }
+html.m .pp-t b { font-size: 16px; }
+html.m .pp-desc { font-size: 13.5px; }
+html.m .pp-foot { flex-wrap: wrap; }
+html.m .pp-zoom, html.m .pp-ctmp { padding: 9px 12px; font-size: 12.5px; }
+
+/* event list → bottom sheet above the popup */
+html.m #sidepanel {
+  top: auto; bottom: 8px; left: 8px; right: 8px;
+  width: auto; max-width: none;
+  height: 62%;
+  z-index: 22;
+}
+html.m #sidepanel.closed { transform: translateY(calc(100% + 18px)); }
+html.m #chips { flex: none; max-height: 36%; overflow-y: auto; }
+html.m .chip { padding: 5px 10px; font-size: 11.5px; }
+html.m .li { padding: 9px 10px; }
+html.m .li-name { font-size: 13.5px; }
+html.m .li-meta { font-size: 11px; }
+
+/* tour bar under the header (the bottom belongs to the popup sheet) */
+html.m #tourbar {
+  top: calc(var(--hdr, 52px) + 8px); bottom: auto;
+  left: 8px; right: 8px;
+  transform: none;
+  max-width: none;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  padding: 9px 12px;
+}
+html.m #tourNote { flex-basis: 100%; order: 3; }
+html.m #tourNext, html.m #tourStop { padding: 8px 12px; }
+html.m #toast {                                      /* under the header: the bottom belongs to the sheets */
+  top: calc(var(--hdr, 52px) + 10px); bottom: auto;
+  width: max-content;
+  max-width: calc(100vw - 24px);
+  white-space: normal;
+  text-align: center;
+  line-height: 1.4;
+}
+
+/* ── time bar: overview · tape · transport ─────────────────────── */
+html.m #controls, html.m #tlwrap { display: none; }
+html.m #timebar { padding-bottom: env(safe-area-inset-bottom); }
+html.m #mtime { display: block; }
+.m-cvwrap { position: relative; }
+#mtime canvas { display: block; width: 100%; touch-action: none; }
+#mOverview { border-bottom: 1px solid #141b27; }
+
+#mCtl { display: flex; align-items: center; gap: 5px; padding: 6px 6px 8px; }
+#mCtl button {
+  flex: none;
+  height: 40px; min-width: 38px;
+  padding: 0 9px;
+  border-radius: 10px;
+  border: 1px solid #2a3547;
+  background: #0d1219;
+  color: #b9c4d4;
+  font-size: 15px;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+#mCtl button:active { background: #1a2333; }
+#mCtl #mPlay { min-width: 52px; color: #ffe9b0; font-size: 17px; }
+#mCtl #mPlay.playing { background: #e8b64c; color: #0a0e14; border-color: #e8b64c; }
+.m-span { flex: 1; min-width: 0; display: flex; align-items: center; justify-content: center; }
+#mCtl .m-span button { border-radius: 0; }
+#mCtl .m-span #mNarrow { border-radius: 10px 0 0 10px; }
+#mCtl .m-span #mWide { border-radius: 0 10px 10px 0; }
+#mCtl .m-span #mSpan {
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 120px;
+  border-left: none; border-right: none;
+  color: #ffe9b0;
+  font: 600 13px system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+#mCtl #mSpeed { font-size: 12px; min-width: 54px; }
+
+/* ── "go to a year" sheet (top: the on-screen keyboard owns the bottom) ── */
+html.m #mJump.open {
+  display: block;
+  position: fixed; inset: 0;
+  z-index: 80;
+  background: rgba(4,6,10,.55);
+  backdrop-filter: blur(2px);
+}
+.mj-card {
+  position: absolute;
+  left: 8px; right: 8px;
+  top: calc(var(--hdr, 52px) + 6px);
+  max-height: calc(100dvh - var(--hdr, 52px) - 20px);
+  overflow-y: auto;
+  background: #0d1219;
+  border: 1px solid #2a3547;
+  border-radius: 14px;
+  padding: 12px 14px 16px;
+  box-shadow: 0 16px 40px rgba(0,0,0,.65);
+}
+.mj-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.mj-head b { font: 700 16px Georgia, serif; color: #e8b64c; letter-spacing: .5px; }
+.mj-year { display: flex; gap: 8px; align-items: stretch; }
+#mjYear {
+  flex: 1; min-width: 0;
+  font: 700 22px Georgia, serif;
+  color: #ffe9b0;
+  background: #0b0f16;
+  border: 1px solid #2a3547;
+  border-radius: 10px;
+  padding: 8px 10px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  outline: none;
+}
+#mjYear:focus { border-color: rgba(232,182,76,.6); }
+#mjYear.bad { animation: mjshake .3s; border-color: #a05050; }
+@keyframes mjshake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+.mj-seg { flex: none; display: flex; border: 1px solid #2a3547; border-radius: 10px; overflow: hidden; }
+.mj-seg button { padding: 0 10px; font-size: 12px; color: #8b98a9; white-space: nowrap; }
+.mj-seg button.on { background: #1b2334; color: #ffd97a; font-weight: 700; }
+.mj-go { flex: none; padding: 0 16px; border-radius: 10px; background: #e8b64c; color: #0a0e14; font-weight: 700; }
+.mj-lbl { margin: 16px 0 7px; font-size: 10px; letter-spacing: .6px; text-transform: uppercase; color: #7d8ea6; }
+.mj-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.mj-chips button {
+  padding: 8px 12px;
+  border-radius: 20px;
+  border: 1px solid #2a3547;
+  background: #0b0f16;
+  color: #b9c4d4;
+  font-size: 12.5px;
+  touch-action: manipulation;
+}
+.mj-chips button.on { color: #0a0e14; background: #e8b64c; border-color: #e8b64c; font-weight: 700; }
+.mj-chips .era {
+  border-color: color-mix(in srgb, var(--c) 65%, #2a3547);
+  color: color-mix(in srgb, var(--c) 35%, #fff);
+  background: color-mix(in srgb, var(--c) 14%, #0b0f16);
+}
+
+html.m #help li.m-only { display: list-item; }
+html.m .help-card { padding: 22px 20px; }

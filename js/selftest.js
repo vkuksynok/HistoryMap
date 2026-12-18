@@ -375,6 +375,7 @@
     });
     t('timeline: ruler step adapts to the zoomed span', () => {
       const tl = window.__atlas.timeline;
+      if (tl._w() <= 0) return;                      // canvas hidden (phone layout) — no ruler to measure
       const sFull = tl._tickStep(tl.maxYear - tl.minYear);
       const sMid = tl._tickStep(300);
       const sDeep = tl._tickStep(30);
@@ -537,8 +538,10 @@
     document.getElementById('periodSel').dispatchEvent(new Event('change'));
     {                                       // the view zoom animates via rAF — wait by state, not by clock
       const A = window.__atlas;
-      for (let i = 0; i < 30 && (A.timeline.viewEnd - A.timeline.viewStart) > 2000; i++)
-        await wait(100);
+      // wait on frames, not timers — a headless run's virtual clock can fire
+      // every timer before a single frame renders, which made this test flaky
+      for (let i = 0; i < 240 && A.timeline._viewAnim; i++)
+        await new Promise(r => requestAnimationFrame(() => r()));
     }
     t('ui: Period menu applies the era and zooms the view', () => {
       const A = window.__atlas;
@@ -658,6 +661,116 @@
         I18N.setLang(prev, false);
       }
     });
+
+    /* ── phone layout (js/mobile.js) — the gesture tests run only when the
+     *    page is in the portrait-phone layout (open ?selftest=1 on a phone
+     *    or in a ≤700 px portrait viewport) ─────────────────────────── */
+    const M = window.__mobile;
+    t('mobile: phone UI exists and shows only in the phone layout', () => {
+      assert(M, 'window.__mobile missing');
+      const phone = document.documentElement.classList.contains('m');
+      const shown = (id) => getComputedStyle(document.getElementById(id)).display !== 'none';
+      assert(shown('mtime') === phone, 'phone time bar visibility');
+      assert(shown('tlwrap') === !phone, 'desktop timeline visibility');
+      assert(shown('controls') === !phone, 'desktop transport visibility');
+    });
+    if (M && M.isM()) {
+      const A = window.__atlas, tl = A.timeline, tape = M.tape;
+      const fire = (el, type, x, y, id) => el.dispatchEvent(new PointerEvent(type, {
+        pointerId: id || 1, clientX: x, clientY: y, bubbles: true, cancelable: true,
+        isPrimary: (id || 1) === 1, pointerType: 'touch' }));
+
+      t('mobile: header and time bar fit the screen width', () => {
+        assert(document.documentElement.scrollWidth <= innerWidth + 1, 'page wider than the screen');
+        for (const sel of ['#mMenuBtn', '#mSpeed', '#mWide'])
+          assert(document.querySelector(sel).getBoundingClientRect().right <= innerWidth + 0.5, sel + ' off-screen');
+      });
+      t('mobile: the tape lens spans the window at any width', () => {
+        for (const w of [10, 100, 1000]) {
+          tl.setWindow(1500, w);
+          approx(tape.xOf(tl.winEnd) - tape.xOf(tl.winStart), tape.winPx, 0.5, 'lens at ' + w + ' years');
+          approx(tape.yearAt(tape.W / 2), tl.center, 1e-6, 'tape centre = window centre');
+        }
+        tl.setWindow(1500, 100);
+      });
+      t('mobile: dragging the tape moves time by the dragged distance', () => {
+        tl.setWindow(1500, 100);
+        const r = tape.cv.getBoundingClientRect(), y = r.top + 40, ppy = tape.ppy;
+        fire(tape.cv, 'pointerdown', r.left + 250, y);
+        fire(tape.cv, 'pointermove', r.left + 230, y);
+        fire(tape.cv, 'pointermove', r.left + 150, y);
+        fire(tape.cv, 'pointerup', r.left + 150, y);
+        tape.stopFling();
+        approx(tl.center, 1500 + 100 / ppy, 0.01, 'finger 100 px left = 100 px of tape later');
+        tl.setWindow(1500, 100);
+      });
+      t('mobile: pinching the tape changes the window span', () => {
+        tl.setWindow(1500, 100);
+        const r = tape.cv.getBoundingClientRect(), y = r.top + 40;
+        fire(tape.cv, 'pointerdown', r.left + 150, y, 1);
+        fire(tape.cv, 'pointerdown', r.left + 250, y, 2);
+        fire(tape.cv, 'pointermove', r.left + 350, y, 2);       // fingers 100 → 200 px apart
+        fire(tape.cv, 'pointerup', r.left + 350, y, 2);
+        fire(tape.cv, 'pointerup', r.left + 150, y, 1);
+        approx(tl.width, 50, 0.5, 'spreading ×2 halves the window');
+        approx(tl.center, 1500, 0.01, 'pinch keeps the centre');
+        tl.setWindow(1500, 100);
+      });
+      t('mobile: tapping a ribbon bar opens that entry', () => {
+        tl.setWindow(1500, 100);
+        tape.draw();
+        const r = tape.cv.getBoundingClientRect();
+        const bar = tape._bars.find(b => b.entry.y0 >= tl.winStart && b.entry.y1 <= tl.winEnd &&
+                                         b.x1 - b.x0 > 4 && b.x0 > 0 && b.x1 < tape.W);
+        assert(bar, 'expected a bar inside the window at 1500');
+        const x = (bar.x0 + bar.x1) / 2, y = bar.y;
+        fire(tape.cv, 'pointerdown', r.left + x, r.top + y);
+        fire(tape.cv, 'pointerup', r.left + x, r.top + y);
+        const sel = A.S.selected;
+        assert(sel, 'nothing selected');
+        assert(tape._bars.some(b => b.entry === sel && x >= b.x0 - 7 && x <= b.x1 + 7 && Math.abs(y - b.y) <= 7),
+          'selected entry ' + sel.id + ' is not under the tap');
+        A.closePopup();
+      });
+      t('mobile: overview bar holds the whole history', () => {
+        const ov = M.overview;
+        for (const y of [-3000, 0, 1000, 1500, 1900])
+          approx(ov.yearAt(ov.xOf(y)), y, 2, 'round-trip ' + y);
+        assert(ov.xOf(tl.minYear) >= 0 && ov.xOf(tl.maxYear) <= ov.W, 'whole history on the bar');
+      });
+      t('mobile: span chips set the window', () => {
+        M.openJump();
+        document.querySelector('#mjSpans [data-n="250"]').click();
+        approx(tl.width, 250, 0.01, 'window = 250 years');
+        M.closeJump();
+        tl.setWindow(1500, 100);
+      });
+      t('mobile: go-to-year sheet accepts a BC year', () => {
+        M.openJump();
+        assert(document.getElementById('mJump').classList.contains('open'), 'sheet open');
+        document.getElementById('mjYear').value = '753';
+        document.querySelector('#mJump .mj-seg [data-e="bc"]').click();
+        document.getElementById('mjGo').click();
+        assert(!document.getElementById('mJump').classList.contains('open'), 'sheet closes on Go');
+      });
+      // animations run on requestAnimationFrame: wait for real frames, not
+      // timers (a headless run's virtual clock fires timers without frames)
+      const frame = () => new Promise(r => requestAnimationFrame(() => r()));
+      for (let i = 0; i < 240 && tl._anim; i++) await frame();   // animateCenterTo
+      t('mobile: … and lands on 753 BC', () => {
+        approx(tl.center, -753, 1, 'window centred on 753 BC');
+        tl.setWindow(1500, 100);
+      });
+      tl.setWindow(1500, 100);
+      tape.fling(-2);                      // finger flicked left → forward in time
+      for (let i = 0, t0 = performance.now(); i < 240 && performance.now() - t0 < 400; i++) await frame();
+      t('mobile: a flick keeps travelling (momentum)', () => {
+        const c = tl.center;
+        tape.stopFling();
+        tl.setWindow(1500, 100);
+        assert(c > 1510, 'momentum should carry time forward, centre ' + c.toFixed(1));
+      });
+    }
 
     /* ── report ─────────────────────────────────────────────────── */
     const fails = results.filter(r => r[0] === 'FAIL');

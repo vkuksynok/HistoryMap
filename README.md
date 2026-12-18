@@ -107,6 +107,29 @@ directly from disk (file://), but a local server is faster and smoother.
 - **Playback** — pressing Play announces each era as you cross into it with
   a one-line chapter card.
 
+### On a phone (portrait)
+
+Phones held upright (viewport ≤ 700 px wide, portrait) get their own layout;
+desktop, tablet and landscape layouts are unchanged. The desktop ruler would
+squeeze 14 000 years into ~350 px there (a 100-year window ≈ 10 px), so the
+time bar is rebuilt as three layers that all drive the same time window:
+
+- **Overview bar** (thin, top) — the whole of history; slide along it to
+  cross millennia, tap to jump. A gold mark shows the window, a bracket shows
+  what the tape below covers, a faint histogram shows where entries cluster.
+- **Time tape** — the golden window is a fixed lens in the middle and the
+  tape scrolls under it: **swipe** to travel, **flick** for momentum (repeated
+  flicks accelerate), **pinch** to narrow/widen the window, **tap** a year to
+  go there, **tap a coloured bar** to open that entry. The scale follows the
+  window, so it is equally precise at 10 or 2000 years.
+- **Transport row** — ⏪ ▶ ⏩, − *span* ＋ (tap the span for presets), speed.
+- **Tap the big year** in the header to type an exact year (BC/AD toggle),
+  pick a window span or jump to a whole period.
+
+The header is one row (🔍 search · 📋 list · ☰ tours/share/language/help),
+the entry popup and the list are bottom sheets, and on touch screens the
+first tap on a pile of pins fans it out — the next tap picks one.
+
 ## Data
 
 `js/data.js` holds the dataset (~300 entries: events and people, with year
@@ -154,7 +177,13 @@ Science & Tech · Culture & Arts · Exploration · Disasters.
   low-zoom clustering, contemporaries mode, all-time search jumps, popup,
   list, filters, playback with era chapters, tours, URL state, keyboard,
   saved view.
-- `js/selftest.js` — the `?selftest=1` regression suite.
+- `js/mobile.js` — the portrait-phone layout: overview bar, time tape
+  (drag / momentum / pinch / tap), go-to-year sheet, header dropdown. It is
+  switched by the `html.m` class (set in `index.html` before first paint, kept
+  in sync on rotation) and every phone CSS rule is scoped under `html.m`; the
+  desktop `Timeline` stays the single source of truth for the time window.
+- `js/selftest.js` — the `?selftest=1` regression suite (its phone-gesture
+  tests run when the page is in the phone layout).
 - `sw.js` + `manifest.webmanifest` — installable PWA; tiles cached on demand.
 - `serve.ps1` — static server (+ `POST /api/save` for the editor); tiles are
   served `immutable` for a year, everything else revalidates.

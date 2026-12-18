@@ -46,7 +46,8 @@
       Object.assign(this, {
         minYear: -12000, maxYear: 2030,
         center: 1500, width: 100,
-        onChange: null, onSelect: null, onEra: null, selected: null
+        onChange: null, onSelect: null, onEra: null, selected: null,
+        onRender: null                     // after every draw — js/mobile.js follows the window with it
       }, opts);
       this.viewStart = this.minYear;       // visible portion of the scale (view zoom)
       this.viewEnd = this.maxYear;
@@ -404,6 +405,7 @@
           ctx.fillRect(x, b.ruler - 3, 1, 3);
         }
       }
+      if (this.onRender) this.onRender();
     }
 
     /* nice-number ruler step targeting ~one label per 90 px */

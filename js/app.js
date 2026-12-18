@@ -161,7 +161,16 @@
       `<div class="dot" style="border-color:${cat.color};color:${cat.color}">${en.t === 'p' ? '👤' : cat.icon}</div>` +
       `<div class="label" style="--c:${cat.color}">${esc(entryName(en))}</div>`;
     el.addEventListener('pointerdown', (ev) => ev.stopPropagation());
-    el.addEventListener('click', (ev) => { ev.stopPropagation(); selectEntry(en, true); });
+    el.addEventListener('click', (ev) => {
+      ev.stopPropagation();
+      // touch screens have no hover to fan a pile open: there the first tap
+      // on a pile fans it out and the next tap picks a pin
+      if (!CAN_HOVER && el.classList.contains('piled') && !el.classList.contains('fan')) {
+        spreadFrom(el, true);
+        return;
+      }
+      selectEntry(en, true);
+    });
     el.addEventListener('mouseenter', () => hoverSync(en.id, true));
     el.addEventListener('mouseleave', () => hoverSync(en.id, false));
     map.markerLayer.appendChild(el);
@@ -265,8 +274,8 @@
     return out;
   }
 
-  function spreadFrom(el) {
-    if (!CAN_HOVER || !el || !el.isConnected || map.zoom < CLUSTER_Z) return;
+  function spreadFrom(el, force) {
+    if ((!CAN_HOVER && !force) || !el || !el.isConnected || map.zoom < CLUSTER_Z) return;
     if (S.fan) {
       clearTimeout(S.fan.timer);
       if (S.fan.ids.has(el.dataset.id)) return;   // already fanned (pin-to-pin moves)
@@ -299,7 +308,12 @@
     S.fan = { ids: new Set(group.map(g => g.dataset.id)), els: group, timer: 0 };
   }
 
+  // touch: a tap-opened fan folds back when the map background is touched
+  // (pins and cluster bubbles stop their pointerdown, so only the background gets here)
+  if (!CAN_HOVER) $('map').addEventListener('pointerdown', () => unspread());
+
   function scheduleFanCollapse(id) {
+    if (!CAN_HOVER) return;                // emulated mouseleave on touch must not fold a tap-opened fan
     if (!S.fan || !S.fan.ids.has(id)) return;
     clearTimeout(S.fan.timer);
     S.fan.timer = setTimeout(unspread, FAN_CLOSE_MS);
@@ -545,7 +559,9 @@
     if (li) li.scrollIntoView({ block: 'nearest' });
     openPopup(en);
     if (fly) map.flyTo(en.lat, en.lon, Math.max(map.zoom, FLY_ZOOM));
-    if ($('sidepanel').classList.contains('closed')) $('sidepanel').classList.remove('closed');
+    // on a phone the list is a sheet that would cover the map and the popup
+    if ($('sidepanel').classList.contains('closed') && !document.documentElement.classList.contains('m'))
+      $('sidepanel').classList.remove('closed');
   }
 
   function openPopup(en) {
@@ -1143,5 +1159,6 @@
   });
 
   console.log('History Atlas ready —', ENTRIES.length, 'entries, projection:', PROJ.name);
-  window.__atlas = { map, timeline, S, selectEntry, onTimeChange };   // debugging/testing hook
+  window.__atlas = { map, timeline, S, selectEntry, onTimeChange,     // debugging/testing hook,
+                     togglePlay, closePopup, jumpToEntry, applyEra };  // also drives js/mobile.js
 })();

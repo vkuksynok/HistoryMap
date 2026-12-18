@@ -1,11 +1,11 @@
 /* service worker — offline cache for the History Atlas */
-const SHELL = 'histmap-shell-v32';
+const SHELL = 'histmap-shell-v33';
 const TILES = 'histmap-tiles-v1';
 const shellFiles = [
   './', './index.html', './css/style.css',
   './js/i18n.js', './js/projection.js', './js/data.js', './js/data_uk.js', './js/data_de.js', './js/data_es.js', './js/data_pt.js', './js/data_sv.js', './js/data_fi.js', './js/data_fr.js', './js/data_it.js', './js/data_no.js', './js/data_da.js',
   './js/map.js', './js/timeline.js',
-  './js/app.js', './js/territories.js', './js/cities.js', './js/tours.js',
+  './js/app.js', './js/mobile.js', './js/territories.js', './js/cities.js', './js/tours.js',
   './js/overlay.js', './js/editor.js',
   './manifest.webmanifest', './icon192.png', './icon512.png'
 ];
