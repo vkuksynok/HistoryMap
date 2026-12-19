@@ -1805,6 +1805,57 @@
   E('jpn_tokyo_1964','e','culture',1964,1964, 35.678,139.714,'Tokyo, Japan','Tokyo Olympics and the Shinkansen','Nineteen years after the defeat, a runner born near Hiroshima on the day of the bomb lights the flame, and bullet trains race to Ōsaka at 210 km/h.'),
   E('jpn_kurosawa','p','culture',1910,1998, 35.64,139.60,'Tokyo, Japan','Akira Kurosawa','“Rashomon” wins in Venice in 1951 and opens Japanese cinema to the world; “Seven Samurai” is remade as a Western, and “Star Wars” borrows from his films.'),
   E('jpn_tohoku','e','disaster',2011,2011, 37.42,141.03,'Fukushima, Japan','Tōhoku earthquake and Fukushima','A magnitude 9 quake raises a tsunami up to 40 metres high: nearly 20,000 dead or missing, and three reactors melt down at the Fukushima nuclear plant.'),
+
+  /* ═════════ ITALY IN THE MIDDLE AGES (476 – 1492) ═════════ */
+  E('it_odoacer','p','politics',433,493, 44.42,12.20,'Ravenna','Odoacer','The Germanic commander who deposes the last western emperor in 476 rules Italy as king under the old Roman laws — until Theodoric kills him with his own hand at a banquet in Ravenna.'),
+  E('it_theodoric','p','politics',454,526, 44.425,12.21,'Ravenna','Theodoric the Great','King of the Ostrogoths, raised as a hostage in Constantinople; for over thirty years he keeps Goths and Romans at peace, repairs aqueducts and fills Ravenna with mosaics.'),
+  E('it_boethius','p','culture',480,524, 45.19,9.16,'Pavia','Boethius','Roman senator and minister of Theodoric, accused of treason; awaiting execution, he writes “The Consolation of Philosophy”, one of the most widely read books of the Middle Ages.'),
+  E('it_benedict','p','religion',480,547, 41.49,13.81,'Monte Cassino','Benedict of Nursia','He founds the monastery of Monte Cassino and writes a short rule of prayer and work; it will shape monastic life across Western Europe for centuries.'),
+  E('it_gothic_war','e','war',535,554, 41.90,12.50,'Rome','Gothic War','Justinian’s generals Belisarius and Narses win Italy back from the Goths, but twenty years of sieges, hunger and plague leave it in ruins; Rome changes hands again and again.'),
+  E('it_san_vitale','e','culture',547,547, 44.42,12.196,'Ravenna','San Vitale consecrated','Justinian and Theodora, who never saw the church, look down in gold from its walls — among the finest Byzantine mosaics to survive in the West.'),
+  E('it_lombards','e','empire',568,774, 45.185,9.155,'Pavia','Kingdom of the Lombards','Alboin leads his people into a land drained by war; Pavia becomes the capital, Italy is split for thirteen centuries, and Lombardy keeps their name — until Charlemagne takes the crown.'),
+  E('it_gregory_great','p','religion',540,604, 41.885,12.49,'Rome','Pope Gregory the Great','In a hungry, half-empty city he feeds the poor, negotiates with the Lombards and sends missionaries to the English — with him the medieval papacy begins.'),
+  E('it_bobbio','e','culture',614,614, 44.77,9.39,'Bobbio','Bobbio Abbey founded','The Irish monk Columbanus ends his wanderings in the Apennines; the library of his monastery grows into one of the richest of the early Middle Ages and saves ancient texts from oblivion.'),
+  E('it_rothari','e','politics',643,643, 45.18,9.15,'Pavia','Edict of Rothari','The Lombard king has the customs of his people written down for the first time, in Latin: 388 chapters that set fines against blood feud.'),
+  E('it_venice','e','empire',697,1797, 45.434,12.339,'Venice','Republic of Venice','Refugees on the mudflats of a lagoon elect a doge — by tradition in 697 — and build a merchant republic that dominates the eastern Mediterranean and lasts eleven hundred years.'),
+  E('it_papal_states','e','empire',756,1870, 41.902,12.457,'Rome','Papal States','Pepin the Short gives the pope lands taken from the Lombards; popes rule central Italy as princes for over a thousand years, until Italian troops enter Rome in 1870.'),
+  E('it_arab_sicily','e','empire',827,1091, 38.11,13.36,'Palermo, Sicily','Arab Sicily','Landing from North Africa in 827, Muslim rulers make Palermo one of the great cities of the Mediterranean and bring lemons, sugar cane and new irrigation to the island.'),
+  E('it_amalfi','e','empire',839,1131, 40.634,14.602,'Amalfi','Republic of Amalfi','Squeezed between cliffs and sea, a small town trades with Cairo and Constantinople long before Pisa and Genoa rise; its maritime code serves sailors for centuries.'),
+  E('it_leonine_wall','e','war',846,852, 41.903,12.46,'Rome','Raid on Saint Peter’s and the Leonine Wall','Arab raiders plunder Saint Peter’s basilica, which lies outside the old walls of Rome; Pope Leo IV answers with a new wall, and the Vatican hill becomes a fortress.'),
+  E('it_marozia','p','politics',890,937, 41.895,12.48,'Rome','Marozia','The noblewoman who rules Rome makes and unmakes popes, and her own son becomes John XI — until another son, Alberic, overthrows her and locks her away.'),
+  E('it_guido','p','culture',991,1050, 43.463,11.88,'Arezzo','Guido of Arezzo','A Benedictine monk sets notes on a staff of lines and names them ut, re, mi, fa, sol, la — singers can now learn a melody they have never heard.'),
+  E('it_salerno','e','science',1077,1231, 40.68,14.76,'Salerno','Medical School of Salerno','Greek, Arabic, Latin and Jewish medicine meet in medieval Europe’s first medical school; Constantine the African translates Arabic textbooks, and the healer Trota writes on women’s illnesses.'),
+  E('it_guiscard','p','war',1015,1085, 40.996,15.65,'Melfi','Robert Guiscard','A landless Norman knight becomes duke of Apulia and Calabria, takes Bari, the last Byzantine city in Italy, in 1071 and with his brother Roger conquers much of Sicily.'),
+  E('it_canossa','e','politics',1077,1077, 44.576,10.456,'Canossa','The Walk to Canossa','The excommunicated King Henry IV waits three days in the winter cold as a penitent outside the castle where Pope Gregory VII is staying — the struggle over who appoints bishops gains its lasting image.'),
+  E('it_matilda','p','politics',1046,1115, 45.16,10.79,'Mantua','Matilda of Tuscany','The “great countess” rules from Lombardy to Tuscany, sends her troops into battle for the pope against the emperor, and is the host at Canossa.'),
+  E('it_roger_ii','p','politics',1095,1154, 38.111,13.353,'Palermo, Sicily','Roger II of Sicily','The Norman who becomes king in 1130 has officials who write in Latin, Greek and Arabic; at his court al-Idrisi draws the best world map of the age.'),
+  E('it_genoa','e','empire',1099,1797, 44.407,8.934,'Genoa','Republic of Genoa','Sailors and bankers fight Pisa and Venice for the seas; their colonies reach Caffa and Sudak in Crimea, and their money later finances the kings of Spain.'),
+  E('it_pisa_tower','e','culture',1173,1372, 43.723,10.397,'Pisa','Leaning Tower of Pisa','The bell tower begins to lean when it is only three storeys high; wars halt the work for almost a century, which lets the soil settle — and probably saves it.'),
+  E('it_legnano','e','war',1176,1176, 45.595,8.92,'Legnano','Battle of Legnano','The Lombard League’s foot soldiers, massed around their war cart, the carroccio, help beat Emperor Frederick Barbarossa; a few years later the cities win the right to govern themselves.'),
+  E('it_dandolo','p','politics',1107,1205, 45.438,12.336,'Venice','Enrico Dandolo','The blind doge, some ninety years old, steers the Fourth Crusade to Constantinople; in 1204 the city is sacked, and Venice carries home the bronze horses of Saint Mark’s.'),
+  E('it_innocent_iii','p','religion',1161,1216, 41.886,12.505,'Rome','Pope Innocent III','Under him the papacy stands at the height of its power: he judges kings, launches crusades, even against heretics in France, and approves the order of Francis of Assisi.'),
+  E('it_fibonacci','p','science',1170,1250, 43.716,10.40,'Pisa','Fibonacci (Leonardo of Pisa)','A merchant’s son who learned to count in North Africa; his “Liber Abaci” of 1202 spreads Hindu-Arabic numerals in Europe, and its riddle about rabbits yields a famous sequence.'),
+  E('it_francis','p','religion',1181,1226, 43.07,12.61,'Assisi','Francis of Assisi','A cloth merchant’s son gives away everything and preaches to the poor and, legend says, to the birds; his begging friars change the Church, and his hymn to the sun is among the first poems in Italian.'),
+  E('it_florin','e','politics',1252,1252, 43.771,11.254,'Florence','The gold florin','Florence strikes a coin with a lily and some 3.5 grams of pure gold; trusted from London to Constantinople, it becomes the leading currency of medieval Europe.'),
+  E('it_montaperti','e','war',1260,1260, 43.32,11.42,'Montaperti, near Siena','Battle of Montaperti','Ghibelline Siena crushes Guelph Florence, and the river Arbia runs red, as Dante will write; the feud between the pope’s party and the emperor’s divides the cities of Italy.'),
+  E('it_vespers','e','war',1282,1282, 38.106,13.365,'Palermo, Sicily','Sicilian Vespers','At the hour of evening prayer on Easter Monday, Palermo rises against the French rule of Charles of Anjou; thousands are killed, and Sicily passes to Aragon.'),
+  E('it_eyeglasses','e','science',1286,1286, 43.71,10.41,'Pisa','Spectacles invented','Around 1286 an unknown craftsman, probably in Pisa, sets two lenses in a frame; ageing scholars and artisans can go on working for years.'),
+  E('it_anagni','e','politics',1303,1303, 41.743,13.155,'Anagni','The Outrage of Anagni','Men acting for King Philip IV of France seize Pope Boniface VIII in his own palace; he dies within weeks, and from 1309 the popes live in Avignon for almost seventy years.'),
+  E('it_giotto','p','culture',1267,1337, 45.412,11.88,'Padua & Florence','Giotto','He gives painted people weight, space and grief; his Scrovegni Chapel in Padua opens the road to the Renaissance, and the bell tower of Florence Cathedral bears his name.'),
+  E('it_petrarch','p','culture',1304,1374, 45.27,11.72,'Arquà, near Padua','Petrarch','He climbs Mont Ventoux for the view, hunts for lost letters of Cicero and writes sonnets to Laura; the father of humanism sees the centuries after Rome as an age of darkness.'),
+  E('it_boccaccio','p','culture',1313,1375, 43.547,11.04,'Certaldo & Florence','Giovanni Boccaccio','Ten young people flee the plague and tell a hundred stories in ten days: “The Decameron”, funny, bawdy and humane, becomes the model of Italian prose.'),
+  E('it_plague','e','disaster',1347,1348, 38.19,15.56,'Messina, Sicily','The Black Death reaches Italy','In October 1347 Genoese galleys put in at Messina with dying crews; within a year the plague has swept the peninsula, and Florence loses perhaps half its people.'),
+  E('it_rienzo','p','politics',1313,1354, 41.893,12.483,'Rome','Cola di Rienzo','An innkeeper’s son who dreams of reviving ancient Rome proclaims himself tribune in 1347 and summons the lords of Europe before him; seven years later a Roman crowd kills him.'),
+  E('it_catherine','p','religion',1347,1380, 43.318,11.33,'Siena','Catherine of Siena','A dyer’s daughter sends letters to kings and popes and urges Gregory XI to return from Avignon to Rome; six centuries later she is declared a Doctor of the Church.'),
+  E('it_visconti','p','politics',1351,1402, 45.464,9.19,'Milan','Gian Galeazzo Visconti','The first duke of Milan swallows city after city and backs the building of its vast cathedral; only his sudden death in 1402 saves Florence from him.'),
+  E('it_ciompi','e','politics',1378,1378, 43.769,11.256,'Florence','Ciompi Revolt','Wool workers with no guild and no vote storm the palace of government and for a few weeks share power in Florence — one of the first workers’ risings in Europe.'),
+  E('it_chioggia','e','war',1378,1381, 45.22,12.28,'Chioggia','War of Chioggia','The Genoese take Chioggia at the edge of the Venetian lagoon; Venice gathers its last money, builds a new fleet and starves them out — the long duel of the two republics is decided.'),
+  E('it_cosimo','p','politics',1389,1464, 43.775,11.256,'Florence','Cosimo de’ Medici','Banker to the popes, he steers Florence without a ruler’s title and pays for the work of Donatello and Fra Angelico; the city calls him “father of the fatherland”.'),
+  E('it_alfonso','p','politics',1396,1458, 40.838,14.253,'Naples','Alfonso the Magnanimous','The king of Aragon and Sicily takes Naples in 1442 and fills his court with humanists and books — an open book is his emblem.'),
+  E('it_dome','e','culture',1420,1436, 43.773,11.257,'Florence','Brunelleschi’s dome','Without scaffolding from the ground, Filippo Brunelleschi vaults Florence Cathedral with two shells and some four million bricks — still the largest brick dome in the world.'),
+  E('it_council','e','religion',1438,1439, 43.779,11.249,'Ferrara & Florence','Council of Ferrara–Florence','Emperor John VIII and Pope Eugene IV proclaim the union of the Greek and Latin churches; Metropolitan Isidore of Kyiv signs too, but Constantinople’s people and Moscow reject it.'),
+  E('it_lodi','e','politics',1454,1454, 45.314,9.503,'Lodi','Peace of Lodi','Milan and Venice, then Florence, Naples and the pope, settle on a balance of power; forty years of relative calm give the Renaissance money and time.'),
+  E('it_lorenzo','p','politics',1449,1492, 43.777,11.254,'Florence','Lorenzo the Magnificent','Poet, diplomat and patron of Botticelli and the young Michelangelo; he survives an attack with daggers in the cathedral in 1478 and keeps Italy’s peace until his death.'),
   ];
 
   /* ── travel paths & source notes (attached by id) ─────────────── */
@@ -1892,6 +1943,9 @@
   byId.kr_salsu.src = 'The figures come from the “Samguk Sagi” (1145); modern historians consider them exaggerated.';
   byId.kr_jang_bogo.src = 'The birth year is approximate; the Korean “Samguk Sagi” places his murder in 846, a Japanese chronicle in 841.';
   byId.jpn_himiko.src = 'Known from the Chinese “Records of the Three Kingdoms” (3rd century); the birth year is approximate, and Yamatai is sought in Kinai or on Kyūshū.';
+
+  /* Medieval Italy — notes on disputed dates (2026-12-19) */
+  byId.it_dandolo.src = 'The birth year rests on a chronicler writing three centuries later; contemporaries say only that he was very old.';
   
   /* tag assignments (generated by _tmp_tags/tags_assign.ps1 - do not hand-edit) */
   const TAGGED = {
@@ -2253,6 +2307,15 @@
     'jpn_russo_japanese': ['war'],
     'jpn_tsushima': ['battle'],
     'jpn_mukden': ['war'],
+    'it_gothic_war': ['war'],
+    'it_bobbio': ['founding'],
+    'it_leonine_wall': ['war'],
+    'it_legnano': ['battle'],
+    'it_montaperti': ['battle'],
+    'it_vespers': ['uprising'],
+    'it_ciompi': ['uprising'],
+    'it_chioggia': ['war'],
+    'it_lodi': ['treaty'],
   };
   for (const en of ENTRIES) if (TAGGED[en.id]) en.tags = TAGGED[en.id];
 
