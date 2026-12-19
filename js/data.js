@@ -1704,6 +1704,107 @@
   E('ww2_japan_surrender','e','politics',1945,1945, 35.45,139.75,'Tokyo Bay, Japan','Japan surrenders','On the deck of USS Missouri Japan signs the instrument of surrender — the deadliest war in history is over: 70–85 million dead, and two superpowers face each other across a ruined world.'),
   E('ww2_nuremberg','e','politics',1945,1946, 49.45,11.08,'Nuremberg, Germany','Nuremberg trials','Twenty-four Nazi leaders answer to an international tribunal in the ruined party city: crimes against humanity enter law, “superior orders” stops being a defence, and twelve are hanged.'),
   E('ww2_expulsions','e','disaster',1945,1950, 52.20,19.00,'Eastern Europe','Expulsion of Germans from the East','The largest forced migration in history: 12–14 million Germans are driven from Poland, Czechoslovakia and the Baltic lands — half a million die on the roads of the “orderly and humane” transfer.'),
+
+  /* ═════════ CHINA — EVENTS & FIGURES (1900 BC – 1997) ═════════ */
+  E('cn_erlitou','e','empire',-1900,-1550, 34.70,112.69,'Erlitou, China','Erlitou — China’s first palace city','Bronze foundries and palace compounds rise near the Luo River; many scholars see here the capital of the Xia, the first dynasty of tradition — though no written proof survives.'),
+  E('cn_laozi','p','religion',-571,-471, 33.86,115.48,'Luyi, China','Laozi','The “Old Master” of tradition is said to have left the Daodejing with a border guard before riding west; his dates are legend, but Daoism grows from his book.'),
+  E('cn_sunzi','p','war',-544,-496, 31.30,120.58,'Suzhou, China','Sun Tzu','Tradition credits this general of the state of Wu with “The Art of War”: the supreme skill is to win without fighting — still read by officers and executives alike.'),
+  E('cn_liu_bang','p','politics',-256,-195, 34.73,116.93,'Peixian, China','Liu Bang (Emperor Gaozu of Han)','A village official of peasant stock defeats the aristocrat Xiang Yu at Gaixia in 202 BC and founds the Han — a dynasty that lasts four centuries.'),
+  E('cn_wu_of_han','p','politics',-156,-87, 34.27,108.87,'Chang’an, China','Emperor Wu of Han','In 54 years on the throne he beats back the Xiongnu, pushes into Central Asia and Korea, and makes Confucianism the doctrine of state.'),
+  E('cn_sima_qian','p','culture',-145,-86, 35.48,110.44,'Hancheng, China','Sima Qian','China’s founding historian accepts castration instead of death so that he can finish the “Records of the Grand Historian” — over two thousand years in 130 chapters.'),
+  E('cn_red_cliffs','e','war',208,208, 29.87,113.62,'Chibi, China','Battle of Red Cliffs','Fire ships of Sun Quan and Liu Bei burn Cao Cao’s huge fleet on the Yangtze — the north cannot conquer the south, and the Three Kingdoms take shape.'),
+  E('cn_zhuge_liang','p','politics',181,234, 30.66,104.07,'Chengdu, China','Zhuge Liang','Chancellor and strategist of Shu Han, inventor and diplomat; he dies on his last northern campaign and lives on as China’s byword for wisdom.'),
+  E('cn_grand_canal','e','science',605,610, 32.39,119.42,'Yangzhou, China','Grand Canal links north and south','Emperor Yang of Sui drives millions of conscripts to join China’s great rivers by water; the canal feeds the country for centuries — and helps ruin his dynasty.'),
+  E('cn_xuanzang','p','religion',602,664, 34.22,108.96,'Chang’an, China','Xuanzang','The monk slips out of China despite a travel ban, spends some 17 years on the road to India and back, and returns with 657 Buddhist texts — the story behind “Journey to the West”.'),
+  E('cn_wu_zetian','p','politics',624,705, 34.62,112.45,'Luoyang, China','Wu Zetian','From concubine to sovereign: the only woman in Chinese history to reign as emperor in her own name (690–705), promoting talent by examination and ruling through fear.'),
+  E('cn_li_bai','p','culture',701,762, 31.78,104.74,'Jiangyou, China','Li Bai','Wanderer, drinker and genius of Tang poetry; about a thousand of his poems survive, and legend has him drowning as he reached for the moon’s reflection.'),
+  E('cn_shen_kuo','p','science',1031,1095, 32.20,119.45,'Zhenjiang, China','Shen Kuo','In his “Dream Pool Essays” he describes the magnetic needle and its deviation from true south, movable type, and fossils that show how climates change.'),
+  E('cn_yue_fei','p','war',1103,1142, 35.92,114.36,'Tangyin, China','Yue Fei','The general who wins back land from the Jurchen Jin is recalled by his own Song court and put to death on invented charges — and becomes China’s symbol of loyalty.'),
+  E('cn_kublai','p','politics',1215,1294, 39.90,116.40,'Khanbaliq (Beijing)','Kublai Khan','Genghis’ grandson founds the Yuan dynasty, conquers the Song and is the first non-Chinese ruler of all China; his fleets fail twice against Japan.'),
+  E('cn_forbidden_city','e','culture',1406,1420, 39.916,116.397,'Beijing','Forbidden City built','The Yongle Emperor moves the capital north and builds the largest palace complex on Earth — home to 24 emperors over the next five centuries.'),
+  E('cn_shaanxi_quake','e','disaster',1556,1556, 34.50,109.73,'Huaxian, China','Shaanxi earthquake','The deadliest earthquake on record brings down cave dwellings cut into the loess hills; the annals count some 830,000 dead.'),
+  E('cn_li_shizhen','p','science',1518,1593, 30.23,115.43,'Qichun, China','Li Shizhen','A physician spends 27 years compiling the “Compendium of Materia Medica” — 1,892 substances and more than 11,000 prescriptions.'),
+  E('cn_kangxi','p','politics',1654,1722, 39.91,116.39,'Beijing','Kangxi Emperor','China’s longest-reigning emperor — 61 years — crushes the Revolt of the Three Feudatories, takes Taiwan and studies mathematics with Jesuits.'),
+  E('cn_second_opium','e','war',1856,1860, 40.01,116.30,'Beijing','Second Opium War','Britain and France force China open again; in 1860 their troops loot and burn the Old Summer Palace — a wound China still remembers.'),
+  E('cn_cixi','p','politics',1835,1908, 39.99,116.27,'Beijing','Empress Dowager Cixi','A concubine who rules China from behind the curtain for nearly half a century; she stifles the Hundred Days’ Reform of 1898 — and launches her own too late.'),
+  E('cn_sino_japanese_war','e','war',1894,1895, 37.50,122.15,'Weihaiwei, China','First Sino-Japanese War','A modernized Japan destroys the Beiyang Fleet; China gives up Taiwan and its influence over Korea, and the balance of East Asia tips.'),
+  E('cn_boxer','e','war',1899,1901, 39.90,116.41,'Beijing','Boxer Rebellion','Martial-arts societies attack foreigners and Christians and besiege the legations for 55 days; eight powers send troops, and China pays a crushing indemnity.'),
+  E('cn_sun_yatsen','p','politics',1866,1925, 22.44,113.36,'Zhongshan, China','Sun Yat-sen','Physician turned revolutionary, first provisional president of the Republic and founder of the Kuomintang — honoured on both sides of the Taiwan Strait.'),
+  E('cn_xinhai','e','politics',1911,1912, 30.54,114.31,'Wuchang, China','Xinhai Revolution','An army mutiny in Wuchang spreads from province to province; the last emperor abdicates, and two thousand years of empire end in a republic.'),
+  E('cn_puyi','p','politics',1906,1967, 43.90,125.34,'Changchun, China','Puyi — the last emperor','Emperor at two, deposed at six, puppet ruler of Japanese Manchukuo, then a prisoner “re-educated” by the Communists — he dies an ordinary citizen of Beijing.'),
+  E('cn_lu_xun','p','culture',1881,1936, 31.27,121.48,'Shanghai, China','Lu Xun','He gives up medicine to heal minds instead: “A Madman’s Diary” and “The True Story of Ah Q” found modern Chinese literature.'),
+  E('cn_chiang','p','politics',1887,1975, 25.04,121.51,'Taipei, Taiwan','Chiang Kai-shek','He reunites China by the Northern Expedition, leads it through the war with Japan, loses it to Mao — and rules Taiwan until his death.'),
+  E('cn_long_march','e','war',1934,1935, 25.88,116.03,'Ruijin, China','Long March','Encircled Communists break out and walk some 9,000 km to the northwest; about one in ten arrives, and Mao emerges as their leader.'),
+  E('cn_great_leap','e','disaster',1958,1962, 32.13,114.07,'Xinyang, China','Great Leap Forward and famine','Backyard furnaces, communes and false harvest reports bring on the deadliest famine in history — estimates run from 15 to 45 million dead.'),
+  E('cn_cultural_revolution','e','politics',1966,1976, 39.90,116.39,'Beijing','Cultural Revolution','Mao turns the young Red Guards on teachers, officials and the past itself; temples are smashed, millions persecuted, and a generation loses its schooling.'),
+  E('cn_deng','p','politics',1904,1997, 39.91,116.38,'Beijing','Deng Xiaoping','Purged and rehabilitated more than once, he opens China to the market without loosening the Party’s grip — and sends the army into Beijing in 1989.'),
+  E('cn_tiananmen','e','politics',1989,1989, 39.903,116.392,'Beijing','Tiananmen Square protests','For seven weeks students demand dialogue and reform; on the night of 3–4 June the army clears the streets with tanks and live fire — hundreds, perhaps thousands, are killed.'),
+  E('cn_hong_kong','e','politics',1997,1997, 22.28,114.17,'Hong Kong','Handover of Hong Kong','After 156 years Britain returns the city to China under the promise “one country, two systems” — a pledge whose meaning is still contested.'),
+
+  /* ═════════ KOREA — EVENTS & FIGURES (2333 BC – 2009) ═════════ */
+  E('kr_gojoseon','e','empire',-2333,-108, 39.03,125.75,'Pyongyang, Korea','Gojoseon — the first Korean kingdom','Legend says Dangun, son of a god and a bear-woman, founds it in 2333 BC; archaeology points to a later Bronze Age state, which falls to Han China in 108 BC.'),
+  E('kr_silla','e','empire',-57,935, 35.84,129.21,'Gyeongju, Korea','Silla','The smallest of the Three Kingdoms allies with Tang China, unites most of the peninsula by 676 and fills Gyeongju with gold crowns and temples.'),
+  E('kr_goguryeo','e','empire',-37,668, 41.13,126.18,'Gungnae (Ji’an)','Goguryeo','Warriors of the northern mountains build a kingdom from Manchuria to the Han River, break the invasions of Sui China and paint their tombs with hunters and dancers.'),
+  E('kr_baekje','e','empire',-18,660, 36.28,126.91,'Sabi (Buyeo), Korea','Baekje','The seafaring kingdom of the southwest trades with China and passes Buddhism, writing and master craftsmen on to Japan.'),
+  E('kr_gwanggaeto','p','war',374,412, 41.15,126.22,'Gungnae (Ji’an)','Gwanggaeto the Great','King at eighteen, he makes Goguryeo the leading power of the region in two decades; the six-metre stele raised by his son still counts the 64 fortresses he took.'),
+  E('kr_salsu','e','war',612,612, 39.62,125.65,'Cheongcheon River, Korea','Battle of Salsu','General Eulji Mundeok lures a Sui army deep into Goguryeo and destroys it at a river crossing; of 305,000 men, the chronicle says, only 2,700 return.'),
+  E('kr_seondeok','p','politics',632,647, 35.835,129.219,'Gyeongju, Korea','Queen Seondeok of Silla','Korea’s first reigning queen holds off two hostile neighbours, courts Tang China and builds Cheomseongdae, one of the oldest surviving observatories in Asia.'),
+  E('kr_balhae','e','empire',698,926, 44.10,129.22,'Sanggyeong, Manchuria','Balhae','Refugees from fallen Goguryeo and Mohe tribes found a northern state that the Chinese call “the flourishing land east of the sea” — until the Khitans destroy it.'),
+  E('kr_jang_bogo','p','exploration',787,846, 34.32,126.76,'Wando, Korea','Jang Bogo','Rising from obscurity, he founds the naval base of Cheonghaejin, crushes slave-raiding pirates and becomes master of the trade between China, Silla and Japan.'),
+  E('kr_goryeo','e','empire',918,1392, 37.97,126.55,'Kaesong, Korea','Goryeo','Wang Geon reunites the peninsula by 936; his dynasty perfects jade-green celadon, prints with metal type — and gives Korea its name.'),
+  E('kr_mongol_invasions','e','war',1231,1259, 37.75,126.49,'Ganghwa Island, Korea','Mongol invasions of Korea','The court holds out on Ganghwa Island for nearly thirty years while wave after wave lays the mainland waste; in the end Goryeo submits and its kings marry Mongol princesses.'),
+  E('kr_tripitaka','e','religion',1236,1251, 35.80,128.10,'Haeinsa, Korea','Tripitaka Koreana carved','Praying for rescue from the Mongols, Koreans carve the whole Buddhist canon into more than 80,000 wooden blocks, famed for their accuracy — they survive at Haeinsa to this day.'),
+  E('kr_jikji','e','science',1377,1377, 36.64,127.47,'Cheongju, Korea','Jikji printed with metal type','A Buddhist anthology from Heungdeok Temple is the oldest surviving book printed with movable metal type — 78 years older than Gutenberg’s Bible.'),
+  E('kr_joseon','e','empire',1392,1897, 37.58,126.98,'Hanyang (Seoul), Korea','Joseon dynasty','General Yi Seong-gye turns his army around, seizes the throne and makes Hanyang the capital; his Confucian kingdom lasts five centuries under one house.'),
+  E('kr_sejong','p','politics',1397,1450, 37.575,126.977,'Seoul, Korea','Sejong the Great','The scholar-king gives Koreans their own alphabet and sponsors rain gauges, water clocks, farming manuals and music — Korea’s most beloved ruler.'),
+  E('kr_shin_saimdang','p','culture',1504,1551, 37.78,128.88,'Gangneung, Korea','Shin Saimdang','Painter, calligrapher and poet, mother of the philosopher Yi I; her grapes and insects are still admired, and her face is on the 50,000-won note.'),
+  E('kr_yi_sunsin','p','war',1545,1598, 34.84,128.42,'Tongyeong, Korea','Yi Sun-sin','The admiral of the turtle ships never loses a battle against Japan; a bullet kills him in the last one, and he asks that his death be kept secret until victory.'),
+  E('kr_imjin_war','e','war',1592,1598, 35.10,129.04,'Busan, Korea','Imjin War','Hideyoshi lands some 160,000 men on the way to China and takes Seoul in three weeks; Korean ships, volunteer militias and Ming troops wear the invasion down.'),
+  E('kr_myeongnyang','e','war',1597,1597, 34.57,126.31,'Jindo, Korea','Battle of Myeongnyang','With just 13 warships Yi Sun-sin holds a narrow strait with a racing tide against a Japanese fleet ten times larger — and wins.'),
+  E('kr_donghak','e','war',1894,1895, 35.57,126.86,'Jeongeup, Korea','Donghak Peasant Uprising','Peasants rise against corrupt officials in the faith that every person bears heaven within; China and Japan send in troops — and go to war with each other.'),
+  E('kr_myeongseong','p','politics',1851,1895, 37.58,126.977,'Seoul, Korea','Empress Myeongseong (Queen Min)','The queen who plays China and Russia off against Japan is murdered in her own palace by assassins acting for the Japanese minister.'),
+  E('kr_ahn_junggeun','p','politics',1879,1910, 45.76,126.63,'Harbin, Manchuria','An Jung-geun','In October 1909 he shoots Itō Hirobumi, Japan’s first resident-general in Korea, at Harbin station; executed five months later, he is a national hero in Korea.'),
+  E('kr_annexation','e','politics',1910,1945, 37.566,126.978,'Seoul, Korea','Japan annexes Korea','The treaty of August 1910 ends Korean statehood; 35 years of colonial rule bring railways and factories, but also suppression of the language, Japanese names and forced labour.'),
+  E('kr_march_first','e','politics',1919,1919, 37.571,126.988,'Seoul, Korea','March First Movement','A declaration of independence read out in Seoul brings up to two million Koreans into the streets; Japan answers with bullets, and a government-in-exile forms in Shanghai.'),
+  E('kr_division','e','politics',1945,1948, 37.95,126.68,'38th parallel, Korea','Liberation and division of Korea','Freedom from Japan comes with a line two American officers drew on a map in half an hour: Soviets to the north, Americans to the south. By 1948 there are two states.'),
+  E('kr_kim_il_sung','p','politics',1912,1994, 39.03,125.75,'Pyongyang, North Korea','Kim Il-sung','A Soviet-backed former guerrilla, he starts the Korean War and builds a closed state around his own cult; power passes to his son and then his grandson.'),
+  E('kr_park_chung_hee','p','politics',1917,1979, 37.55,126.97,'Seoul, South Korea','Park Chung-hee','The general who seizes power in 1961 drives the “Miracle on the Han River” — exports, steel, motorways — and jails his critics; his own intelligence chief shoots him.'),
+  E('kr_gwangju','e','politics',1980,1980, 35.15,126.92,'Gwangju, South Korea','Gwangju Uprising','Citizens take over their city after paratroopers beat and shoot students; the army storms back within days, leaving hundreds dead or missing — and a memory that feeds the democracy movement.'),
+  E('kr_seoul_olympics','e','culture',1988,1988, 37.52,127.12,'Seoul, South Korea','Seoul Olympics','A year after mass protests win free elections, South Korea hosts the world: for the first time since 1976 the USA and the USSR compete at the same Summer Games.'),
+  E('kr_kim_dae_jung','p','politics',1924,2009, 34.81,126.39,'Mokpo, South Korea','Kim Dae-jung','Kidnapped, sentenced to death and exiled under the dictators, he is elected president in 1997, meets North Korea’s leader in 2000 and wins the Nobel Peace Prize.'),
+
+  /* ═════════ JAPAN — EVENTS & FIGURES (3900 BC – 2011; emperors: see above) ═════════ */
+  E('jpn_jomon','e','culture',-3900,-2200, 40.81,140.70,'Sannai-Maruyama, Japan','Jōmon village of Sannai-Maruyama','Hunter-gatherers live here for some 1,700 years, with longhouses and chestnut groves; Jōmon pottery, first fired over 15,000 years ago, is among the world’s oldest.'),
+  E('jpn_himiko','p','politics',170,248, 34.54,135.84,'Yamatai, Japan','Himiko','The shaman-queen of Yamatai sends envoys to the Chinese state of Wei and receives a gold seal and a hundred bronze mirrors; where her kingdom lay is still disputed.'),
+  E('jpn_shotoku_taishi','p','politics',574,622, 34.61,135.73,'Ikaruga, Japan','Prince Shōtoku','Regent for Empress Suiko, credited with the Seventeen-Article Constitution — “harmony is to be valued” — and with founding Hōryū-ji, home of the world’s oldest wooden buildings.'),
+  E('jpn_todaiji','e','religion',752,752, 34.69,135.84,'Nara, Japan','Great Buddha of Nara consecrated','A monk from India paints in the eyes of a 15-metre bronze Buddha at Tōdai-ji; casting it has strained the whole country’s supply of copper.'),
+  E('jpn_genpei','e','war',1180,1185, 33.96,130.95,'Dan-no-ura, Japan','Genpei War','The Minamoto and Taira clans fight for Japan; at Dan-no-ura the Taira are annihilated at sea, and the child emperor Antoku drowns in his grandmother’s arms.'),
+  E('jpn_yoritomo','p','politics',1147,1199, 35.32,139.55,'Kamakura, Japan','Minamoto no Yoritomo','Exiled as a boy, he returns to destroy the Taira, hounds his brilliant brother Yoshitsune to death and in 1192 becomes the first Kamakura shogun.'),
+  E('jpn_mongol_invasions','e','war',1274,1281, 33.60,130.35,'Hakata Bay, Japan','Mongol invasions of Japan','Kublai’s armadas come twice to Kyūshū; samurai, a stone wall and two storms — the kamikaze, the “divine wind” — turn them back.'),
+  E('jpn_onin','e','war',1467,1477, 35.03,135.755,'Kyoto, Japan','Ōnin War','A quarrel over the shogun’s succession burns much of Kyoto and settles nothing; the country slides into a century of warring provinces — the Sengoku age.'),
+  E('jpn_tanegashima','e','science',1543,1543, 30.37,130.90,'Tanegashima, Japan','Firearms reach Japan','Portuguese traders blown ashore on a Chinese junk sell two matchlocks to the island’s lord; within a generation Japanese smiths are making them in vast numbers.'),
+  E('jpn_rikyu','p','culture',1522,1591, 34.57,135.48,'Sakai, Japan','Sen no Rikyū','The tea master strips the ceremony down to a small hut, a plain bowl and silence — the spirit of wabi; his patron Hideyoshi orders him to take his own life.'),
+  E('jpn_nobunaga','p','war',1534,1582, 35.16,136.14,'Azuchi, Japan','Oda Nobunaga','Ruthless and curious, he breaks rival lords and warrior monks with massed muskets and brings a third of Japan under his rule — until his own general betrays him at Honnō-ji.'),
+  E('jpn_hideyoshi','p','politics',1537,1598, 34.69,135.53,'Ōsaka, Japan','Toyotomi Hideyoshi','A peasant’s son rises from sandal-bearer to master of all Japan and disarms the villages in the “sword hunt” — then spends his last years on a ruinous invasion of Korea.'),
+  E('jpn_ieyasu','p','politics',1543,1616, 34.98,138.38,'Sunpu (Shizuoka), Japan','Tokugawa Ieyasu','A hostage in childhood, he outwaits Nobunaga and Hideyoshi, wins at Sekigahara and founds the shogunate that rules for more than 250 years.'),
+  E('jpn_sekigahara','e','war',1600,1600, 35.37,136.47,'Sekigahara, Japan','Battle of Sekigahara','Some 160,000 men meet in a foggy valley; a timely betrayal gives Tokugawa Ieyasu the day — and Japan.'),
+  E('jpn_musashi','p','war',1584,1645, 32.80,130.71,'Kumamoto, Japan','Miyamoto Musashi','The swordsman who claimed sixty duels without defeat fights with two blades; at the end of his life, in a cave near Kumamoto, he writes “The Book of Five Rings”.'),
+  E('jpn_shimabara','e','war',1637,1638, 32.63,130.25,'Hara Castle, Japan','Shimabara Rebellion','Starving, overtaxed peasants, many of them Christians, hold Hara Castle under the teenage Amakusa Shirō; nearly all are killed, and Christianity goes underground.'),
+  E('jpn_sakoku','e','politics',1639,1853, 32.74,129.87,'Dejima, Nagasaki, Japan','Sakoku — the closed country','Japanese may not leave on pain of death, and the Portuguese are expelled; the Dutch on the tiny island of Dejima remain the only Europeans allowed to trade.'),
+  E('jpn_basho','p','culture',1644,1694, 34.77,136.13,'Iga, Japan','Matsuo Bashō','The master of haiku walks some 2,400 km and turns the road into “The Narrow Road to the Deep North”; his old pond, his frog and the sound of water are known worldwide.'),
+  E('jpn_ronin','e','culture',1701,1703, 35.64,139.74,'Edo (Tokyo), Japan','The 47 rōnin','Samurai left without a master bide their time for almost two years, avenge their lord by night — and are ordered to commit seppuku; Japan has retold the story ever since.'),
+  E('jpn_hokusai','p','culture',1760,1849, 35.71,139.80,'Edo (Tokyo), Japan','Katsushika Hokusai','He is past seventy when he designs “The Great Wave off Kanagawa”; the prints of the “old man mad about painting” inspire Monet and Van Gogh.'),
+  E('jpn_perry','e','politics',1853,1854, 35.24,139.72,'Uraga, Japan','Perry’s “Black Ships”','Four American warships enter Edo Bay and demand that Japan open its ports; a treaty follows in 1854, and more than two centuries of seclusion are over.'),
+  E('jpn_ryoma','p','politics',1836,1867, 33.56,133.53,'Kōchi, Japan','Sakamoto Ryōma','A low-ranking samurai, he brings the rival domains of Satsuma and Chōshū together against the shogun; he is killed in Kyoto at 31, weeks before the Meiji Restoration.'),
+  E('jpn_satsuma','e','war',1877,1877, 31.60,130.56,'Kagoshima, Japan','Satsuma Rebellion','Saigō Takamori, hero of the Meiji Restoration, leads the last samurai against the conscript army he helped to create — and dies on a hill above Kagoshima.'),
+  E('jpn_russo_japanese','e','war',1904,1905, 38.81,121.25,'Port Arthur, Manchuria','Russo-Japanese War','Japan strikes the Russian fleet at Port Arthur before declaring war and wins on land and sea — an Asian power defeats a European empire, and the world takes note.'),
+  E('jpn_tsushima','e','war',1905,1905, 34.57,130.15,'Tsushima Strait','Battle of Tsushima','After sailing halfway round the world from the Baltic, the Russian fleet is destroyed by Admiral Tōgō in two days — Saint Petersburg has to sue for peace.'),
+  E('jpn_kanto_quake','e','disaster',1923,1923, 35.44,139.64,'Yokohama and Tokyo, Japan','Great Kantō earthquake','The shock hits at lunchtime and cooking fires grow into firestorms: about 105,000 dead; amid false rumours, mobs, police and soldiers murder thousands of Koreans.'),
+  E('jpn_mukden','e','war',1931,1932, 41.84,123.46,'Mukden (Shenyang), Manchuria','Mukden Incident','Japanese officers blow up their own railway line, blame the Chinese and seize all Manchuria; the puppet state of Manchukuo follows, and Japan quits the League of Nations.'),
+  E('jpn_constitution','e','politics',1947,1947, 35.676,139.745,'Tokyo, Japan','Japan’s peace constitution','Drafted under American occupation, it makes the emperor a symbol, gives women equal rights and, in Article 9, renounces war forever.'),
+  E('jpn_tokyo_1964','e','culture',1964,1964, 35.678,139.714,'Tokyo, Japan','Tokyo Olympics and the Shinkansen','Nineteen years after the defeat, a runner born near Hiroshima on the day of the bomb lights the flame, and bullet trains race to Ōsaka at 210 km/h.'),
+  E('jpn_kurosawa','p','culture',1910,1998, 35.64,139.60,'Tokyo, Japan','Akira Kurosawa','“Rashomon” wins in Venice in 1951 and opens Japanese cinema to the world; “Seven Samurai” is remade as a Western, and “Star Wars” borrows from his films.'),
+  E('jpn_tohoku','e','disaster',2011,2011, 37.42,141.03,'Fukushima, Japan','Tōhoku earthquake and Fukushima','A magnitude 9 quake raises a tsunami up to 40 metres high: nearly 20,000 dead or missing, and three reactors melt down at the Fukushima nuclear plant.'),
   ];
 
   /* ── travel paths & source notes (attached by id) ─────────────── */
@@ -1722,6 +1823,8 @@
   byId.mansa_musa.path = [[16.77,-3.01],[13.50,-2.50],[9.50,8.00],[12.00,14.50],[15.00,25.00],[18.00,31.00],[30.05,31.24],[28.00,34.50],[21.42,39.83]];
   byId.lewis_clark.path = [[38.63,-90.20],[41.26,-95.93],[46.87,-100.90],[45.89,-111.49],[44.98,-113.35],[46.75,-114.13],[46.13,-123.88]];
   byId.trail_of_tears.path = [[35.15,-84.84],[36.16,-86.78],[37.07,-88.60],[37.31,-89.52],[37.95,-91.77],[35.92,-94.97]];
+  byId.cn_xuanzang.path = [[34.27,108.87],[36.06,103.83],[40.14,94.66],[42.86,89.53],[41.72,82.96],[42.80,75.20],[39.65,66.96],[36.76,66.90],[34.83,67.82],[33.75,72.83],[34.08,74.80],[27.05,79.92],[25.14,85.44],[16.50,80.60],[25.14,85.44],[33.75,72.83],[39.47,75.99],[37.11,79.92],[40.14,94.66],[34.27,108.87]];
+  byId.cn_long_march.path = [[25.88,116.03],[25.93,110.68],[27.73,106.93],[25.60,103.80],[29.91,102.23],[32.30,103.20],[34.30,104.00],[36.92,108.18],[36.60,109.49]];
 
   byId.pereiaslav.src = 'Encyclopedia of Ukraine; Magocsi, “A History of Ukraine”.';
   byId.holodomor.src = 'Demographic scholarship 3.5–5M+ (Rudnytsky et al.); recognized as genocide by Ukraine and many states.';
@@ -1781,6 +1884,14 @@
 
   ['ww2_unit_731','ww2_marco_polo','ww2_nanjing','ww2_anschluss','ww2_munich','ww2_kristallnacht','ww2_khalkhin_gol','ww2_molotov_ribbentrop','ww2_poland_invasion','ww2_anglo_french_decl','ww2_soviet_poland','ww2_enigma','ww2_atlantic','ww2_katyn','ww2_dunkirk','ww2_france_falls','ww2_vichy','ww2_battle_of_britain','ww2_blitz','ww2_greco_italian','ww2_lend_lease','ww2_balkans','ww2_tobruk','ww2_crete','ww2_barbarossa','ww2_continuation_war','ww2_leningrad','ww2_kyiv_1941','ww2_moscow','ww2_sevastopol','ww2_pearl_harbor','ww2_wannsee','ww2_singapore','ww2_bataan','ww2_coral_sea','ww2_kharkiv_1942','ww2_heydrich','ww2_midway','ww2_guadalcanal','ww2_stalingrad','ww2_el_alamein','ww2_torch','ww2_manhattan','ww2_bengal_famine','ww2_koriukivka','ww2_khatyn','ww2_warsaw_ghetto','ww2_kursk','ww2_dnipro','ww2_italy_armistice','ww2_kyiv_1943','ww2_tehran','ww2_monte_cassino','ww2_deportations','ww2_bagration','ww2_bretton_woods','ww2_lviv_1944','ww2_wallenberg','ww2_warsaw_uprising','ww2_paris','ww2_slovak_uprising','ww2_v2','ww2_market_garden','ww2_percentages','ww2_leyte','ww2_bulge','ww2_vistula_oder','ww2_yalta','ww2_dresden','ww2_iwo_jima','ww2_tokyo_fire','ww2_okinawa','ww2_battle_of_berlin','ww2_elbe_day','ww2_ve_day','ww2_nagasaki','ww2_japan_surrender','ww2_nuremberg','ww2_expulsions']
     .forEach(id => { byId[id].src = 'General World War II historiography; H. P. Willmott, “The Great Crusade”; uk.wikipedia «Друга світова війна»; en.wikipedia “World War II”.' });
+
+  /* China, Korea & Japan — notes on legendary dates and disputed figures (2026-12-19) */
+  byId.cn_laozi.src = 'Sima Qian, “Records of the Grand Historian”, already doubted who Laozi was; the dates are traditional.';
+  byId.cn_great_leap.src = 'Estimates differ: about 36 million (Yang Jisheng, “Tombstone”), at least 45 million (F. Dikötter, “Mao’s Great Famine”); official Chinese figures are lower.';
+  byId.kr_gojoseon.src = 'The founding legend is told in the “Samguk Yusa” (13th century); 2333 BC is a traditional date.';
+  byId.kr_salsu.src = 'The figures come from the “Samguk Sagi” (1145); modern historians consider them exaggerated.';
+  byId.kr_jang_bogo.src = 'The birth year is approximate; the Korean “Samguk Sagi” places his murder in 846, a Japanese chronicle in 841.';
+  byId.jpn_himiko.src = 'Known from the Chinese “Records of the Three Kingdoms” (3rd century); the birth year is approximate, and Yamatai is sought in Kinai or on Kyūshū.';
   
   /* tag assignments (generated by _tmp_tags/tags_assign.ps1 - do not hand-edit) */
   const TAGGED = {
@@ -2116,6 +2227,32 @@
     'ww2_japan_surrender': ['ww2'],
     'ww2_nuremberg': ['ww2'],
     'ww2_expulsions': ['ww2'],
+    'cn_red_cliffs': ['battle'],
+    'cn_kublai': ['mongol'],
+    'cn_second_opium': ['war'],
+    'cn_sino_japanese_war': ['war'],
+    'cn_boxer': ['uprising'],
+    'cn_xinhai': ['revolution'],
+    'cn_long_march': ['journey'],
+    'cn_cultural_revolution': ['revolution'],
+    'kr_salsu': ['battle'],
+    'kr_mongol_invasions': ['war', 'mongol'],
+    'kr_imjin_war': ['war'],
+    'kr_myeongnyang': ['battle'],
+    'kr_donghak': ['uprising'],
+    'kr_march_first': ['independence'],
+    'kr_division': ['independence', 'cold_war'],
+    'kr_gwangju': ['uprising'],
+    'jpn_genpei': ['war'],
+    'jpn_mongol_invasions': ['war', 'mongol'],
+    'jpn_onin': ['war'],
+    'jpn_sekigahara': ['battle'],
+    'jpn_shimabara': ['uprising'],
+    'jpn_perry': ['treaty'],
+    'jpn_satsuma': ['uprising'],
+    'jpn_russo_japanese': ['war'],
+    'jpn_tsushima': ['battle'],
+    'jpn_mukden': ['war'],
   };
   for (const en of ENTRIES) if (TAGGED[en.id]) en.tags = TAGGED[en.id];
 
