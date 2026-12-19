@@ -170,7 +170,7 @@
   E('lanse_meadows','e','exploration',1000,1021, 51.60,-55.53,'L’Anse aux Meadows, Canada','Norse reach America','Vikings build a base at L’Anse aux Meadows in Newfoundland — timber dated by science to exactly 1021; America’s European discovery, 471 years before Columbus.'),
   E('cnut','p','politics',990,1035, 55.64,12.09,'Roskilde, Denmark','Cnut the Great','The Danish prince who conquered England (1016), inherited Denmark (1018) and took Norway (1028) — a North Sea empire run by law codes, coins and a fleet.'),
   E('stiklestad','e','religion',1030,1030, 63.80,11.30,'Stiklestad, Norway','Stiklestad — Olav & Norway’s conversion','King Olav Haraldsson falls in battle and is canonized a year later; “St. Olav” carries Christianity deep into Norway and Nordic law for centuries.'),
-  E('snorri','p','culture',1179,1241, 64.66,21.30,'Reykholt, Iceland','Snorri Sturluson','Icelandic chieftain who wrote the Prose Edda — almost everything we know of Norse myth — and the Heimskringla, the kings’ sagas; killed in his own cellar.'),
+  E('snorri','p','culture',1179,1241, 64.66,-21.30,'Reykholt, Iceland','Snorri Sturluson','Icelandic chieftain who wrote the Prose Edda — almost everything we know of Norse myth — and the Heimskringla, the kings’ sagas; killed in his own cellar.'),
 
   /* ═════════ MONARCHS OF DENMARK (917–2024) ═════════ */
   /* Reign spans per the Ukrainian-language royal list (uk.wikipedia
@@ -402,7 +402,7 @@
   E('gdl','e','empire',1236,1569, 54.69,25.28,'Vilnius, Lithuania','Grand Duchy of Lithuania','From the Baltic almost to the Black Sea: for two centuries Europe’s largest state — pagan-born, writing its laws in Ruthenian, taking Kyiv in 1362 — until the Union of Lublin merges it with Poland.'),
   E('gediminas','p','politics',1275,1341, 54.69,25.28,'Vilnius, Lithuania','Grand Duke Gediminas','Founder of Vilnius (first mentioned in his 1323 letters inviting merchants and craftspeople of every faith) and of the dynasty that will rule Lithuania, Poland and Hungary.'),
   E('borobudur','e','culture',800,825, -7.61,110.20,'Java, Indonesia','Borobudur built','The world’s largest Buddhist monument rises in central Java — 2,672 relief panels spiraling toward enlightenment.'),
-  E('bulgaria_cyrillic','e','science',885,885, 42.70,23.32,'Preslav, Bulgaria','Cyrillic script created','Disciples of Cyril and Methodius adapt Greek letters for Slavic — today used by 250 million people.'),
+  E('bulgaria_cyrillic','e','science',885,885, 43.16,26.82,'Preslav, Bulgaria','Cyrillic script created','Disciples of Cyril and Methodius adapt Greek letters for Slavic — today used by 250 million people.'),
   E('holy_roman','e','empire',962,1806, 50.78,6.08,'Aachen','Holy Roman Empire','Otto I’s empire of German princes and papal crowns will outlast everything around it — “neither holy, nor Roman, nor an empire”.'),
   E('song','e','empire',960,1279, 34.80,114.31,'Kaifeng, China','Song dynasty','The world’s most advanced economy: paper money, movable type, compass navigation, steel — and a flowering of landscape art.'),
   E('avicenna','p','science',980,1037, 39.77,64.42,'Bukhara','Ibn Sina (Avicenna)','The Canon of Medicine is Europe’s medical textbook for 600 years; a philosopher-physician who wrote 200+ books.'),
