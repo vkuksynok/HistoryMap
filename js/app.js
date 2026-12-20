@@ -1173,6 +1173,16 @@
   /* ══ service worker (installable offline app) ════════════════ */
   if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
     navigator.serviceWorker.register('sw.js').catch(() => {});
+    // the worker stores only the languages that are used: name the current one
+    // at start, after a worker update and after every language switch
+    const keepLang = () => {
+      if (I18N.lang === 'en' || !I18N.overlayReady(I18N.lang)) return;
+      const url = I18N.overlayUrl(I18N.lang);
+      navigator.serviceWorker.ready.then(r => r.active && r.active.postMessage({ keep: url })).catch(() => {});
+    };
+    keepLang();
+    navigator.serviceWorker.addEventListener('controllerchange', keepLang);
+    window.addEventListener('langchange', keepLang);
   }
 
   buildTourMenu();

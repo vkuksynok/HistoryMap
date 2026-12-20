@@ -25,6 +25,8 @@ Highlights:
   add, edit and delete events & figures directly on the map; see below.
 - **Installable PWA** — registers a service worker; after first load it also
   works from cache.
+- **11 languages, loaded on demand** — only the active translation is
+  downloaded; every language you have used stays available offline.
 
 The satellite tiles (`world_map/tiles/`) are served locally; the app has
 **zero external dependencies** (no CDN, no fonts, no libraries) and works

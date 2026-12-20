@@ -256,6 +256,8 @@
   function show(ov) {
     ov.classList.add('open');
     loadForm(null);
+    // the language tabs show every translation as a placeholder
+    I18N.loadAllOverlays().then(() => { if (langDraft) updatePlaceholders(); });
     renderSearch();
     persist();   // probe server mode + write mirror
   }

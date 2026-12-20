@@ -4,13 +4,16 @@
  * exposes t() for UI strings, localized fmtYear, Ukrainian plural
  * rules, and translation lookups for dataset entries (DATA_UK /
  * DATA_DE / DATA_ES / DATA_PT / DATA_SV / DATA_FI / DATA_FR /
- * DATA_IT / DATA_NO / DATA_DA, loaded from data_uk.js … data_da.js),
+ * DATA_IT / DATA_NO / DATA_DA in data_uk.js … data_da.js),
  * categories, tours and city labels.
+ * Only the active language's data_xx.js is loaded: the start language
+ * while the page is parsed, the others when they are first chosen.
  * setLang() applies data-i18n* attributes and dispatches
- * 'langchange' so dynamic components re-render.
+ * 'langchange' so dynamic components re-render; it returns a promise
+ * (true = switched) and is synchronous once the language is loaded.
  * The header language panel is a compact dropdown generated from
  * LANG_META below — adding a language needs no HTML/CSS change, just
- * a registry line (plus its STR block, data_xx.js + <script> tag,
+ * a registry line (plus its STR block, data_xx.js — no <script> tag —
  * and OVERLAYS / CITY_MAPS / fmtYearLocale entries).
  * ───────────────────────────────────────────────────────────────── */
 (function () {
@@ -29,6 +32,7 @@
       helpTitle: 'Help',
       zoomInTitle: 'Zoom in', zoomOutTitle: 'Zoom out', globeTitle: 'World view',
       langTitle: 'Мова / Language',
+      langLoadFail: 'Couldn’t load {lang} — check your connection and try again',
       attrib: 'Satellite imagery · zoom levels 0–4 & 7 · Created by Volodymyr Kuksynok',
       hint: 'Drag the map to pan · scroll to zoom · grab the timeline window below to travel through time',
       tourNext: 'Next ▸', tourStop: '✕ Exit',
@@ -150,6 +154,7 @@
       helpTitle: 'Довідка',
       zoomInTitle: 'Наблизити', zoomOutTitle: 'Віддалити', globeTitle: 'Весь світ',
       langTitle: 'Мова / Language',
+      langLoadFail: 'Не вдалося завантажити мову «{lang}» — перевірте з’єднання і спробуйте ще раз',
       attrib: 'Супутникові знімки · масштаби 0–4 і 7 · Створив Володимир Куксинок',
       hint: 'Перетягуйте карту · крутіть колесо для масштабу · рухайте золоте вікно на шкалі часу внизу, щоб подорожувати в часі',
       tourNext: 'Далі ▸', tourStop: '✕ Вийти',
@@ -271,6 +276,7 @@
       helpTitle: 'Hilfe',
       zoomInTitle: 'Vergrößern', zoomOutTitle: 'Verkleinern', globeTitle: 'Weltansicht',
       langTitle: 'Sprache / Language',
+      langLoadFail: '{lang} konnte nicht geladen werden — bitte Verbindung prüfen und erneut versuchen',
       attrib: 'Satellitenbilder · Zoomstufen 0–4 & 7 · Erstellt von Volodymyr Kuksynok',
       hint: 'Karte ziehen zum Verschieben · Scrollen zum Zoomen · das goldene Zeitfenster unten auf der Zeitleiste verschieben, um durch die Zeit zu reisen',
       tourNext: 'Weiter ▸', tourStop: '✕ Beenden',
@@ -392,6 +398,7 @@
       helpTitle: 'Ayuda',
       zoomInTitle: 'Acercar', zoomOutTitle: 'Alejar', globeTitle: 'Vista mundial',
       langTitle: 'Idioma / Language',
+      langLoadFail: 'No se pudo cargar {lang}: comprueba la conexión e inténtalo de nuevo',
       attrib: 'Imágenes satelitales · niveles 0–4 y 7 · Creado por Volodymyr Kuksynok',
       hint: 'Arrastra el mapa para desplazarte · usa la rueda para hacer zoom · mueve la ventana dorada de la línea de tiempo para viajar por el tiempo',
       tourNext: 'Siguiente ▸', tourStop: '✕ Salir',
@@ -513,6 +520,7 @@
       helpTitle: 'Ajuda',
       zoomInTitle: 'Aproximar', zoomOutTitle: 'Afastar', globeTitle: 'Todo o mundo',
       langTitle: 'Idioma / Language',
+      langLoadFail: 'Não foi possível carregar {lang}: verifique a conexão e tente de novo',
       attrib: 'Imagens de satélite · níveis de zoom 0–4 e 7 · Criado por Volodymyr Kuksynok',
       hint: 'Arraste o mapa para mover · role para dar zoom · arraste a janela dourada na linha do tempo abaixo para viajar no tempo',
       tourNext: 'Próximo ▸', tourStop: '✕ Sair',
@@ -634,6 +642,7 @@
       helpTitle: 'Hjälp',
       zoomInTitle: 'Zooma in', zoomOutTitle: 'Zooma ut', globeTitle: 'Världsvy',
       langTitle: 'Språk / Language',
+      langLoadFail: 'Det gick inte att ladda {lang} — kontrollera anslutningen och försök igen',
       attrib: 'Satellitbilder · zoomnivåer 0–4 och 7 · Skapad av Volodymyr Kuksynok',
       hint: 'Dra kartan för att panorera · rulla för att zooma · greppa tidsfönstret nedan för att resa genom tiden',
       tourNext: 'Nästa ▸', tourStop: '✕ Avsluta',
@@ -755,6 +764,7 @@
       helpTitle: 'Ohje',
       zoomInTitle: 'Lähennä', zoomOutTitle: 'Loitonna', globeTitle: 'Koko maailma',
       langTitle: 'Kieli / Language',
+      langLoadFail: 'Kielen {lang} lataus epäonnistui — tarkista yhteys ja yritä uudelleen',
       attrib: 'Satelliittikuvat · zoomaustasot 0–4 ja 7 · Luonut Volodymyr Kuksynok',
       hint: 'Raahaa karttaa siirtääksesi · rullaa lähentääksesi · tartu aikajanan kultaiseen ikkunaan alempana matkustaaksesi ajassa',
       tourNext: 'Seuraava ▸', tourStop: '✕ Lopeta',
@@ -876,6 +886,7 @@
       helpTitle: 'Aide',
       zoomInTitle: 'Zoom avant', zoomOutTitle: 'Zoom arrière', globeTitle: 'Vue mondiale',
       langTitle: 'Langue / Language',
+      langLoadFail: 'Impossible de charger {lang} — vérifiez la connexion et réessayez',
       attrib: 'Imagerie satellite · niveaux de zoom 0–4 et 7 · Créé par Volodymyr Kuksynok',
       hint: 'Faites glisser la carte pour la déplacer · molette pour zoomer · saisissez la fenêtre dorée de la frise ci-dessous pour voyager dans le temps',
       tourNext: 'Suivant ▸', tourStop: '✕ Quitter',
@@ -997,6 +1008,7 @@
       helpTitle: 'Aiuto',
       zoomInTitle: 'Zoom avanti', zoomOutTitle: 'Zoom indietro', globeTitle: 'Vista mondiale',
       langTitle: 'Lingua / Language',
+      langLoadFail: 'Impossibile caricare {lang}: controlla la connessione e riprova',
       attrib: 'Immagini satellitari · livelli di zoom 0–4 e 7 · Creato da Volodymyr Kuksynok',
       hint: 'Trascina la mappa per spostarti · rotella per lo zoom · afferra la finestra dorata della linea del tempo qui sotto per viaggiare nel tempo',
       tourNext: 'Avanti ▸', tourStop: '✕ Esci',
@@ -1118,6 +1130,7 @@
       helpTitle: 'Hjelp',
       zoomInTitle: 'Zoom inn', zoomOutTitle: 'Zoom ut', globeTitle: 'Verdensvisning',
       langTitle: 'Språk / Language',
+      langLoadFail: 'Kunne ikke laste inn {lang} — sjekk tilkoblingen og prøv igjen',
       attrib: 'Satellittbilder · zoomnivåer 0–4 og 7 · Laget av Volodymyr Kuksynok',
       hint: 'Dra kartet for å flytte · rull for å zoome · grip det gylne vinduet på tidslinjen nedenfor for å reise i tiden',
       tourNext: 'Neste ▸', tourStop: '✕ Avslutt',
@@ -1239,6 +1252,7 @@
       helpTitle: 'Hjælp',
       zoomInTitle: 'Zoom ind', zoomOutTitle: 'Zoom ud', globeTitle: 'Verdensvisning',
       langTitle: 'Sprog / Language',
+      langLoadFail: 'Kunne ikke indlæse {lang} — tjek forbindelsen, og prøv igen',
       attrib: 'Satellitbilleder · zoomniveauer 0–4 & 7 · Skabt af Volodymyr Kuksynok',
       hint: 'Træk kortet for at flytte · rul for at zoome · fat det gyldne tidsvindue på tidslinjen nederst for at rejse gennem tiden',
       tourNext: 'Næste ▸', tourStop: '✕ Afslut',
@@ -1351,7 +1365,7 @@
 
   /* single source of truth for the language panel. short = pill label,
    * native = menu label. To add a language: STR.xx block above,
-   * js/data_xx.js + <script> tag in index.html, CITY_xx in cities.js,
+   * js/data_xx.js (loaded on demand, no <script> tag), CITY_xx in cities.js,
    * OVERLAYS/CITY_MAPS/fmtYearLocale entries below — and one line here. */
   const LANG_META = [
     { code: 'en', short: 'EN',   native: 'English' },
@@ -1419,6 +1433,46 @@
 
   /* ── dataset translations (data_uk.js … data_no.js → DATA_*) ── */
   const OVERLAYS = { uk: 'DATA_UK', de: 'DATA_DE', es: 'DATA_ES', pt: 'DATA_PT', sv: 'DATA_SV', fi: 'DATA_FI', fr: 'DATA_FR', it: 'DATA_IT', no: 'DATA_NO', da: 'DATA_DA' };
+
+  /* ── loading overlays on demand ─────────────────────────────────
+   * Script elements rather than fetch(), so file:// keeps working. */
+  const overlayUrl = (code) => 'js/data_' + code + '.js';
+  const overlayReady = (code) => !OVERLAYS[code] || !!window[OVERLAYS[code]];
+  const loading = {};                    // code → promise while a file is on its way
+
+  /** load one language's texts; resolves to true once they are available */
+  function loadOverlay(code) {
+    if (overlayReady(code)) return Promise.resolve(true);
+    if (!loading[code]) {
+      loading[code] = new Promise((resolve) => {
+        const s = document.createElement('script');
+        s.src = overlayUrl(code);
+        s.onload = () => resolve(overlayReady(code));
+        s.onerror = () => { s.remove(); resolve(false); };
+        document.head.appendChild(s);
+      }).then((ok) => { delete loading[code]; return ok; });   // a failure may be retried
+    }
+    return loading[code];
+  }
+  /** every language at once — the marker editor and the self-test need them all */
+  const loadAllOverlays = () =>
+    Promise.all(Object.keys(OVERLAYS).map(loadOverlay)).then((r) => r.every(Boolean));
+
+  // The start language: a parser-blocking script, so the texts are there
+  // before app.js draws anything (no flash of English names).
+  if (!overlayReady(lang) && document.readyState === 'loading')
+    document.write('<script src="' + overlayUrl(lang) + '"><\/script>');
+  // If that failed (offline, never used before) entries show in English;
+  // fetch the texts as soon as the connection is back.
+  window.addEventListener('load', () => {
+    if (overlayReady(lang)) return;
+    window.addEventListener('online', () => {
+      if (overlayReady(lang)) return;
+      const l = lang;
+      loadOverlay(l).then((ok) => { if (ok && l === lang) announce(); });
+    });
+  });
+
   const ovl = (en) => {
     const o = OVERLAYS[lang] && window[OVERLAYS[lang]];
     return (o && o[en.id]) || null;
@@ -1478,13 +1532,36 @@
     }
   }
 
-  function setLang(l, persist) {
-    if (!LANGS.includes(l)) return;
+  const announce = () =>
+    window.dispatchEvent(new CustomEvent('langchange', { detail: { lang } }));
+
+  function switchLang(l, persist) {
     if (persist !== false) { try { localStorage.setItem('histmap.lang', l); } catch (e) {} }
     if (l === lang) { applyDOM(); return; }
     lang = l;
     applyDOM();
-    window.dispatchEvent(new CustomEvent('langchange', { detail: { lang } }));
+    announce();
+  }
+
+  let wanted = lang;                     // last language asked for, while its texts load
+
+  function setLang(l, persist) {
+    if (!LANGS.includes(l)) return Promise.resolve(false);
+    wanted = l;
+    if (overlayReady(l)) { switchLang(l, persist); return Promise.resolve(true); }
+    const meta = LANG_META.find(m => m.code === l);
+    const trg = document.querySelector('#langSwitch .lang-cur');
+    if (trg) trg.textContent = '🌐 ' + meta.short + ' …';
+    return loadOverlay(l).then((ok) => {
+      if (wanted !== l) return false;    // another language was chosen meanwhile
+      if (ok) switchLang(l, persist);
+      else {
+        wanted = lang;
+        applyDOM();                      // put the old label back
+        if (window.toast) window.toast(t('langLoadFail', { lang: meta.native }));
+      }
+      return ok;
+    });
   }
 
   /* ── language panel — compact dropdown generated from LANG_META ──
@@ -1540,7 +1617,7 @@
     entryName, entryPlace, entryDesc, entrySrc,
     entryField, overlayFor, visibleInLang,
     catLabel, tourField, cityName,
-    setLang,
+    setLang, overlayUrl, overlayReady, loadOverlay, loadAllOverlays,
     langMeta: LANG_META,
     keys: (l) => Object.keys(STR[l] || STR.en),   // selftest parity check
     get lang() { return lang; }

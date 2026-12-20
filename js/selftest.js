@@ -25,6 +25,31 @@
     const { CATS, ENTRIES } = HIST_DATA;
     const ids = new Set(ENTRIES.map(e => e.id));
 
+    /* ── on-demand translations ─────────────────────────────────────
+     *    looked at before anything else: the tests below need every
+     *    language, so all the files are loaded here */
+    const textLangs = I18N.langMeta.map(m => m.code).filter(c => c !== 'en');
+    const startLang = I18N.lang;
+    const atStart = textLangs.filter(c => I18N.overlayReady(c));
+    const [slow, last] = textLangs.filter(c => !atStart.includes(c));
+    const askSlow = I18N.setLang(slow, false);       // not loaded yet …
+    const langMeanwhile = I18N.lang;
+    const askLast = I18N.setLang(last, false);       // … and a second choice before it arrives
+    const switched = [await askSlow, await askLast, I18N.lang].join();
+    const lastName = I18N.entryName(ENTRIES.find(e => e.id === 'sumer_writing'));
+    I18N.setLang(startLang, false);
+    const allLoaded = await I18N.loadAllOverlays();
+    t('i18n: only the start language is loaded with the page', () => {
+      assert(atStart.join() === (startLang === 'en' ? '' : startLang), 'loaded at start: ' + (atStart.join() || 'none'));
+    });
+    t('i18n: a switch waits for the texts, the last choice wins', () => {
+      assert(langMeanwhile === startLang, 'language changed before its texts arrived');
+      assert(switched === 'false,true,' + last, 'got ' + switched);
+      assert(lastName === window['DATA_' + last.toUpperCase()].sumer_writing.n, 'names not translated after the switch');
+      assert(I18N.lang === startLang, 'start language restored');
+    });
+    t('i18n: every translation file loads', () => assert(allLoaded, 'a data_xx.js file is missing'));
+
     /* ── data integrity ─────────────────────────────────────────── */
     t('data: unique ids', () => {
       const seen = new Set();
