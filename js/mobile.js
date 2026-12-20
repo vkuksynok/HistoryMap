@@ -356,10 +356,11 @@
     /** momentum after a flick; v in px/ms (positive = finger moved right = back in time) */
     fling(v) {
       this.stopFling();
-      let last = performance.now();
+      let last = null;
       this._flingV = v;
       const step = (now) => {
-        const dt = Math.min(48, now - last);
+        // a frame timestamp can be older than performance.now(), so the first frame counts as 16 ms
+        const dt = last === null ? 16 : Math.min(48, now - last);
         last = now;
         v *= Math.exp(-dt / 325);
         this._flingV = v;
