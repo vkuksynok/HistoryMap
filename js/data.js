@@ -3114,6 +3114,95 @@
   E('oc_christchurch','e','disaster',2019,2019, -43.53,172.61,'Christchurch, New Zealand','The Christchurch mosque attack','A right-wing extremist murders 51 people at Friday prayers and streams it live; Prime Minister Ardern embraces the bereaved and never says his name. Within a month semi-automatic weapons are banned.'),
   E('oc_black_summer','e','disaster',2019,2020, -37.56,149.75,'Mallacoota, Australia','Black Summer','The bush burns for months; in Mallacoota thousands wait on the beach under a blood-red sky until the navy fetches them. 33 people die in the flames, and up to three billion animals perish or lose their home.'),
   E('oc_tuvalu','e','disaster',2021,2026, -8.52,179.20,'Funafuti, Tuvalu','Tuvalu against the sea','The foreign minister gives his speech to the climate conference standing knee-deep in the sea; the country copies itself into the internet, and more than a third of its people enter a ballot for Australian visas. The first arrive in 2025.'),
+  /* ═════════ CENTRAL ASIA, AFGHANISTAN, TIBET, MONGOLIA (3500 BC – 2026) ═════════ */
+  E('ct_botai','e','science',-3500,-3100, 53.30,67.65,'Botai, Kazakhstan','The horse people of Botai','In a steppe village of sunken houses nine bones out of ten are horse; traces of mare’s milk in the pots and wear on the teeth suggest that people here were already keeping horses, not only hunting them.'),
+  E('ct_gonur','e','empire',-2300,-1700, 38.21,62.04,'Gonur Depe, Turkmenistan','Gonur and the Oxus civilization','In the delta of the Murghab stands a fortified palace with canals, royal graves with wagons and mosaics, and seals known as far as the Indus; the world learns of this Bronze Age culture only when Viktor Sarianidi digs it up in the 1970s.'),
+  E('ct_tarim','e','science',-2100,-1700, 40.34,88.67,'Xiaohe, Xinjiang','The mummies of the Tarim','Desert salt preserves people in felt hats, buried under upturned boats with cheese round their necks; long taken for migrants from the west, they turn out by DNA in 2021 to be descendants of an ancient local population.'),
+  E('ct_tomyris','p','war',-560,-520, 44.85,65.50,'Syr Darya steppe, Kazakhstan','Tomyris','Queen of the Massagetae: when Cyrus the Great invades and her son dies in captivity, she destroys the Persian army and, says Herodotus, plunges the king’s head into a skin of blood so that he may drink his fill.'),
+  E('ct_issyk','e','culture',-400,-200, 43.35,77.45,'Issyk, Kazakhstan','The Golden Man of Issyk','A young Saka noble goes to the grave in a caftan sewn with some 4,000 gold plates and a hat of arrows and winged horses; found in 1969, the figure becomes a symbol of independent Kazakhstan.'),
+  E('ct_ai_khanoum','e','empire',-300,-145, 37.165,69.41,'Ai-Khanoum, Afghanistan','A Greek city on the Oxus','Gymnasium, theatre and the maxims of Delphi carved in stone, 4,000 km from Greece: the Greeks of Bactria live here for a century and a half until nomads burn the palace; war and looters in the 20th century finish the ruins off.'),
+  E('ct_xiongnu','e','empire',-209,48, 48.55,106.50,'Noin-Ula, Mongolia','The Xiongnu Empire','Modu, who trained his archers to shoot wherever his whistling arrow flew, turns it on his own father and unites the steppe; China pays him in silk and princesses and links its walls against him.'),
+  E('ct_heavenly_horses','e','war',-104,-101, 40.50,72.60,'Fergana, Uzbekistan','The war for the heavenly horses','Emperor Wu of Han wants the “blood-sweating” horses of Fergana; the first army starves on the way, the second, 60,000 strong, wins a few dozen of the finest steeds and opens Central Asia to China.'),
+  E('ct_tillya_tepe','e','culture',1,50, 36.70,65.79,'Sheberghan, Afghanistan','The gold of Tillya Tepe','Six nomad graves hold over 20,000 gold objects mixing Greek, Indian and Chinese taste; found in 1978, the hoard is hidden by museum staff in a Kabul vault, and they keep the secret through war and the Taliban until 2003.'),
+  E('ct_sogdian_letters','e','culture',313,313, 40.35,93.86,'Dunhuang, China','Miwnay’s letter','“I would rather be a dog’s or a pig’s wife than yours!” writes a Sogdian woman abandoned in Dunhuang with her daughter; the lost postbag, found in a watchtower in 1907, is the living voice of the Silk Road.'),
+  E('ct_kumarajiva','p','religion',344,413, 41.72,82.95,'Kucha, Xinjiang','Kumarajiva','Son of an Indian monk and a princess of Kucha, held captive by a warlord for some 17 years; in Chang’an he and hundreds of helpers render the sutras into Chinese so clear that they are chanted to this day.'),
+  E('ct_dunhuang','e','religion',366,1368, 40.04,94.80,'Dunhuang, China','The Thousand Buddhas of Dunhuang','A monk sees a thousand golden lights over a cliff and cuts the first cell; over a thousand years merchants, nuns and governors pay for hundreds of painted caves at the last oasis before the desert.'),
+  E('ct_turks','e','empire',552,744, 47.90,101.30,'Orkhon Valley, Mongolia','Turkic Khaganate','Bumin, whom his overlord had called “my blacksmith slave”, overthrows the Rouran; within a generation the Turks rule from Manchuria to the Black Sea and bargain with Byzantium over silk.'),
+  E('ct_bamiyan','e','religion',570,620, 34.832,67.827,'Bamiyan, Afghanistan','The Buddhas of Bamiyan','Two Buddhas, 38 and 55 metres tall, are cut into a cliff between the Hindu Kush ranges, painted and gilded; the pilgrim Xuanzang sees them shine in 630, among ten monasteries and thousands of monks.'),
+  E('ct_songtsen','p','politics',605,650, 29.655,91.117,'Lhasa, Tibet','Songtsen Gampo','Unites the tribes of the plateau, makes Lhasa the capital and sends a minister to India for an alphabet; Nepal and Tang China give him princesses, and tradition says the brides bring Buddhism with them.'),
+  E('ct_tibetan_empire','e','empire',618,842, 29.23,91.77,'Yarlung Valley, Tibet','Tibetan Empire','For two centuries Tibet is a great power: it holds the oases of the Silk Road, in 763 occupies the Tang capital for two weeks and in 822 swears peace with China on a pillar that still stands in Lhasa.'),
+  E('ct_arab_conquest','e','war',705,715, 39.585,64.01,'Paykend, Uzbekistan','The Arab conquest of Transoxiana','Qutayba ibn Muslim takes the merchants’ city of Paykend, Bukhara, Samarkand and Khwarazm, burns idols and pays people two dirhams to come to Friday prayers; when the caliph changes, his own soldiers kill him.'),
+  E('ct_orkhon','e','culture',732,735, 47.56,102.84,'Khöshöö Tsaidam, Mongolia','The stones that speak Turkic','Bilge Khagan has the memory of his brother Kul Tigin carved in runes, with a warning against the sweet words and soft silks of China; the Dane Vilhelm Thomsen deciphers the oldest long Turkic text in 1893.'),
+  E('ct_uyghur','e','empire',744,840, 47.43,102.66,'Karabalgasun, Mongolia','Uyghur Khaganate','The Uyghurs save the Tang dynasty from rebels, take payment in silk and in 763 adopt the faith of Mani; the Kyrgyz burn their capital in 840, and the refugees found new states in the oases of Turfan and Gansu.'),
+  E('ct_talas','e','war',751,751, 42.52,72.25,'Talas, Kyrgyzstan','Battle of Talas','An Arab and a Tang army meet in the steppe; the Karluks change sides and the Chinese are routed. Soon a rebellion at home pulls China out of Central Asia for a thousand years.'),
+  E('ct_rudaki','p','culture',858,941, 39.35,68.12,'Panjrud, Tajikistan','Rudaki','Father of Persian poetry and court singer of Bukhara; one song about the scent of the Muliyan stream makes the homesick emir jump on his horse without boots. He dies in his village, poor and blind.'),
+  E('ct_farabi','p','science',872,950, 42.80,68.20,'Otrar, Kazakhstan','Al-Farabi','The “Second Teacher” after Aristotle: writes about logic, music and the virtuous city ruled by a wise man; Avicenna understood Aristotle’s Metaphysics only after reading his short commentary.'),
+  E('ct_mahmud','p','politics',971,1030, 33.55,68.42,'Ghazni, Afghanistan','Mahmud of Ghazni','Son of a slave commander, one of the first rulers to be called sultan: raids India some seventeen times and turns the loot into libraries, mosques and a court with 400 poets.'),
+  E('ct_biruni','p','science',973,1048, 41.69,60.74,'Kath (Beruniy), Uzbekistan','Al-Biruni','Measures the radius of the Earth from one mountain and is off by less than 1%; taken to India with Mahmud’s army, he learns Sanskrit and writes about a foreign faith without abuse, a rarity in any age.'),
+  E('ct_kashgari','p','culture',1029,1101, 39.47,75.99,'Kashgar, Xinjiang','Mahmud al-Kashgari','Travels the steppe collecting words, songs and proverbs and in Baghdad compiles the first dictionary of the Turkic languages, with a round map of the world centred on the Turks’ homeland.'),
+  E('ct_milarepa','p','religion',1052,1135, 28.18,85.98,'Nyalam, Tibet','Milarepa','Kills his uncle’s guests with black magic to avenge his mother, then repents: his teacher makes him build and tear down towers. He lives in caves on nettles until, they say, he turns green, and sings his teachings.'),
+  E('ct_ghurids','e','empire',1148,1215, 34.396,64.516,'Jam, Afghanistan','The Ghurids and the Minaret of Jam','Highlanders burn Ghazni for seven days, conquer northern India and in a remote gorge raise a 65-metre brick minaret, all that remains of their lost capital; Europeans learn of it only in the 20th century.'),
+  E('ct_otrar','e','war',1218,1220, 42.853,68.303,'Otrar, Kazakhstan','Siege of Otrar','The governor kills a caravan of 450 merchants sent by Genghis Khan as spies, and the shah executes the envoy; in answer the Mongols come, take Otrar after five months and go on to destroy Bukhara, Samarkand and Gurganj.'),
+  E('ct_merv','e','disaster',1221,1221, 37.66,62.19,'Merv, Turkmenistan','The Mongols destroy Merv','One of the largest cities in the world, with ten libraries, surrenders to Tolui on a promise of mercy; the people are led out onto the plain and killed, each soldier being given hundreds to behead.'),
+  E('ct_secret_history','e','culture',1228,1240, 47.10,109.15,'Kherlen River, Mongolia','The Secret History of the Mongols','At a great assembly on the Kherlen an unknown author sets down the life of Genghis Khan for his family’s eyes only: the boy who feared dogs, the murder of his half-brother, the abduction of his wife.'),
+  E('ct_rubruck','e','exploration',1253,1255, 47.19,102.80,'Karakorum, Mongolia','William of Rubruck at the Great Khan’s court','A barefoot Franciscan rides from Crimea to Karakorum, finds there a Parisian goldsmith whose silver tree pours wine and kumis, and debates God before Möngke with Muslims and Buddhists; afterwards everybody drinks.'),
+  E('ct_khutulun','p','war',1260,1306, 43.95,79.00,'Ili Valley, Kazakhstan','Khutulun','Daughter of Kaidu Khan, fighter and wrestler: suitors stake a hundred horses against her, and Marco Polo writes that she won ten thousand. Her story later turns into the cold princess Turandot.'),
+  E('ct_plague','e','disaster',1338,1339, 42.82,74.70,'Kara-Djigach, Kyrgyzstan','The cradle of the Black Death','In a village of Christian traders near Issyk-Kul the gravestones suddenly multiply, and ten of them name the cause as “pestilence”; in 2022 DNA from the teeth of the dead reveals the ancestor of the plague that will kill half of Europe.'),
+  E('ct_tsongkhapa','p','religion',1357,1419, 29.758,91.475,'Ganden, Tibet','Tsongkhapa','A monk from the Kokonor region who studies with teachers of every school, demands strict discipline and founds Ganden monastery; from his disciples grows the “Yellow Hat” school of the Dalai Lamas.'),
+  E('ct_gawharshad','p','politics',1379,1457, 34.358,62.180,'Herat, Afghanistan','Gawhar Shad','Timur’s daughter-in-law makes Herat a capital of the arts and builds mosques and a college; past seventy she still decides who will sit on the throne and is executed for it. In 1885 her minarets are blown up for fear of the Russians.'),
+  E('ct_ulugh_beg','p','science',1394,1449, 39.675,67.006,'Samarkand, Uzbekistan','Ulugh Beg','Timur’s grandson prefers stars to war: with a sextant 40 metres in radius he catalogues 1,018 stars and measures the year to within a minute. His own son has him beheaded, and fanatics raze the observatory.'),
+  E('ct_navoi','p','culture',1441,1501, 34.340,62.205,'Herat, Afghanistan','Alisher Navoi','Vizier and poet who proves in Persian-speaking Herat that a Turkic tongue is fit for great verse; he spends his fortune on hospitals, schools and bridges and is revered as the father of Uzbek literature.'),
+  E('ct_kazakh_khanate','e','empire',1465,1847, 43.50,74.50,'Chu Valley, Kazakhstan','Kazakh Khanate','Janibek and Kerei lead their clans away from Khan Abulkhair to the river Chu; those who leave are called “Kazakhs”, free people. Out of the flight grows a nation of three hordes.'),
+  E('ct_babur','p','politics',1483,1530, 40.783,72.35,'Andijan, Uzbekistan','Babur','Ruler of Fergana at eleven, he takes Samarkand three times and loses it three times; then he conquers India and founds the Mughal dynasty, yet in his frank memoirs he longs for the melons of home.'),
+  E('ct_altan','e','religion',1578,1578, 36.60,100.60,'Qinghai Lake, China','The first “Dalai Lama”','Altan Khan of the Mongols meets the lama Sonam Gyatso and gives him a title meaning “ocean”; the Mongols become Buddhists, give up burial sacrifices, and the next incarnation is found, conveniently, in the khan’s own family.'),
+  E('ct_fifth_dalai','p','politics',1617,1682, 29.658,91.116,'Lhasa, Tibet','The Fifth Dalai Lama','With Mongol lances he unites Tibet under monks and starts building the Potala Palace; when he dies, his regent hides the death for 15 years and announces that the lama is in deep meditation.'),
+  E('ct_zanabazar','p','culture',1635,1723, 49.48,105.08,'Amarbayasgalant, Mongolia','Zanabazar','Named head of Mongolia’s Buddhists as a small child, he becomes the greatest sculptor of the steppe: his gilded Taras are tender as living women. He also invents the Soyombo script, whose first sign is now on the flag.'),
+  E('ct_durrani','e','empire',1747,1823, 31.62,65.71,'Kandahar, Afghanistan','Durrani Empire','After Nader Shah’s murder his Afghan guardsman Ahmad Shah, 25, is chosen king and crowned, legend says, with a wheat sheaf; he takes the Koh-i-Noor and builds a state from Khorasan to Kashmir, the root of today’s Afghanistan.'),
+  E('ct_dzungar','e','disaster',1755,1758, 44.60,82.50,'Dzungaria, Xinjiang','The Dzungar genocide','The Qianlong Emperor breaks the last great steppe empire and, after a revolt, orders the Dzungars exterminated; war and smallpox carry off most of the people, and settlers are brought to the empty pastures.'),
+  E('ct_torghut','e','disaster',1771,1771, 43.90,81.30,'Ili, Xinjiang','The exodus of the Kalmyks','Squeezed by Russia, some 170,000 Kalmyks leave the Volga in January for the land of their ancestors; frost, thirst and Kazakh raids kill more than half in seven months. Those on the west bank stay: the river has not frozen.'),
+  E('ct_kabul_1842','e','war',1839,1842, 34.30,70.03,'Gandamak, Afghanistan','The retreat from Kabul','The British put their own shah on the throne and in two years face an uprising; of 16,000 soldiers, servants and families who leave Kabul in January, one European rides into Jalalabad a week later: Dr Brydon.'),
+  E('ct_abai','p','culture',1845,1904, 48.95,79.20,'Zhidebai, Kazakhstan','Abai','A judge’s son who breaks with his domineering father and pours his bitterness into the “Book of Words”; he translates Pushkin and Lermontov into songs of the steppe and becomes the founder of written Kazakh literature.'),
+  E('ct_tashkent_1865','e','war',1865,1865, 41.31,69.28,'Tashkent, Uzbekistan','Russia takes Tashkent','General Chernyaev, with fewer than 2,000 men and against orders, storms a city of 100,000; St Petersburg scolds him and gives him a medal. Within twenty years Bukhara, Khiva and Kokand lose their independence.'),
+  E('ct_przhevalsky','p','exploration',1839,1888, 42.57,78.32,'Karakol, Kyrgyzstan','Nikolai Przhevalsky','Four expeditions through the Gobi, Tibet and the Tien Shan: a scholar, spy and imperialist who describes the wild horse and camel but never reaches Lhasa. He dies of typhus on the shore of Issyk-Kul.'),
+  E('ct_maiwand','e','war',1880,1880, 31.75,65.05,'Maiwand, Afghanistan','Battle of Maiwand','Ayub Khan’s Afghans crush a British brigade; tradition says that the girl Malalai turned the wavering fighters with a verse, her veil for a banner. More than a century later Malala Yousafzai is named after her.'),
+  E('ct_geok_tepe','e','war',1880,1881, 38.16,57.97,'Geok Tepe, Turkmenistan','Siege of Geok Tepe','General Skobelev blows up the clay wall of the Teke Turkmens and lets his cavalry chase the fugitives; about 15,000 people die, many of them women and children. The day has long been one of mourning in Turkmenistan.'),
+  E('ct_cave17','e','culture',1900,1908, 40.14,94.66,'Dunhuang, China','The library behind the wall','The monk Wang finds a cave walled up for 900 years with some 50,000 manuscripts, among them the oldest dated printed book, from 868; Aurel Stein and Paul Pelliot buy cartloads for a few coins and take them to London and Paris.'),
+  E('ct_younghusband','e','war',1903,1904, 28.92,89.60,'Gyantse, Tibet','The British march to Lhasa','Looking for Russians who are not there, Colonel Younghusband invades Tibet; at Guru machine guns mow down hundreds of men armed with matchlocks and amulets. On leaving Lhasa he has a mystical vision and later preaches peace.'),
+  E('ct_mongolia_1911','e','politics',1911,1915, 47.918,106.917,'Ulaanbaatar, Mongolia','Mongolia declares independence','As the Qing dynasty falls, the princes drive out the governor and enthrone the Bogd Khan, a half-blind lama fond of clocks and motor cars; Russia and China leave him only autonomy.'),
+  E('ct_tibet_1913','p','politics',1876,1933, 29.652,91.090,'Lhasa, Tibet','The Thirteenth Dalai Lama','Flees from the British to Mongolia and from the Chinese to India, comes back in 1913 and declares Tibet independent: he brings in an army, a post and a police. In his testament he warns that the monasteries will be destroyed.'),
+  E('ct_urkun','e','disaster',1916,1916, 41.42,78.42,'Bedel Pass, Kyrgyzstan','Urkun: the Revolt of 1916','The tsar drafts Muslims of Central Asia for labour behind the front, and the steppe rises; punitive troops drive the Kyrgyz over icy passes into China. Bones lie along the trail for decades.'),
+  E('ct_mongolia_1921','e','war',1921,1924, 50.31,106.50,'Altanbulag, Mongolia','Mongolian Revolution of 1921','Baron Ungern, a White general who dreams of restoring Genghis Khan’s empire, seizes the capital and drowns it in blood; Sükhbaatar’s partisans and the Red Army drive him out. In 1924 Mongolia becomes the second socialist state in the world.'),
+  E('ct_basmachi','e','war',1918,1926, 38.30,69.67,'Baljuvon, Tajikistan','The Basmachi revolt','After the Bolsheviks sack Kokand, horsemen fight Soviet power from Fergana to the Pamirs; the Ottoman ex-minister Enver Pasha comes to lead them and dies in 1922 in a charge against machine guns.'),
+  E('ct_amanullah','p','politics',1892,1960, 34.59,68.95,'Paghman, Afghanistan','Amanullah Khan','Wins Afghanistan’s independence from Britain in a month-long war in 1919, opens schools for girls, and Queen Soraya takes off her veil in public; in 1929 a revolt drives him out, and he dies in exile.'),
+  E('ct_hujum','e','culture',1927,1929, 40.47,71.72,'Margilan, Uzbekistan','Hujum: the assault on the veil','On 8 March thousands of women burn their horsehair veils in the squares on the Party’s call; the state gives orders but no protection, and some 2,000 women are killed by husbands, brothers and neighbours.'),
+  E('ct_famine','e','disaster',1930,1933, 49.41,75.47,'Karkaraly, Kazakhstan','Asharshylyk: the Kazakh famine','The Soviet state takes the nomads’ herds and forces them to settle; about 1.5 million people die, among them more than a third of all Kazakhs, and hundreds of thousands flee to China. For decades it is forbidden to speak of it.'),
+  E('ct_karlag','e','disaster',1931,1959, 49.67,72.68,'Dolinka, Kazakhstan','Karlag','A camp the size of a small country: about a million prisoners pass through the Karaganda steppe, and nearby 8,000 “wives of traitors to the Motherland” serve time. In 1954 at Kengir tanks crush an uprising, in which many Ukrainians took part.'),
+  E('ct_mongol_purge','e','disaster',1937,1939, 47.76,106.99,'Manzushir, Mongolia','The Great Repression in Mongolia','On Stalin’s orders Choibalsan’s troikas shoot some 20,000 to 35,000 people, about half of them lamas; almost all of more than 700 monasteries are blown up or burned. Prime minister Genden is shot in Moscow.'),
+  E('ct_ashgabat','e','disaster',1948,1948, 37.95,58.38,'Ashgabat, Turkmenistan','The Ashgabat earthquake','On an October night the city collapses in seconds; Soviet newspapers print a few lines without mentioning the dead. An eight-year-old orphan, Saparmurat Niyazov, will later rule the country.'),
+  E('ct_semipalatinsk','e','disaster',1949,1991, 50.44,77.80,'Semipalatinsk Test Site, Kazakhstan','Semipalatinsk Test Site','The USSR sets off 456 nuclear explosions next to villages whose people nobody warns; children are born ill for generations. In 1989 the poet Olzhas Suleimenov starts a mass protest, and in 1991 the site is closed.'),
+  E('ct_tibet_1950','e','war',1950,1951, 31.14,97.17,'Chamdo, Tibet','China takes Tibet','Mao’s army, 40,000 strong, breaks Tibet’s 8,000 soldiers at Chamdo in two weeks; in Beijing the delegates sign the Seventeen-Point Agreement, which promises autonomy. The Dalai Lama is fifteen.'),
+  E('ct_lhasa_1959','e','war',1959,1959, 29.654,91.087,'Lhasa, Tibet','Lhasa Uprising of 1959','Crowds surround the summer palace so that the Chinese cannot take the Dalai Lama away; a week later he slips out dressed as a soldier, and artillery shells the palace. Thousands perish, and most monasteries are destroyed in the years that follow.'),
+  E('ct_dalai14','p','religion',1935,2026, 36.34,101.93,'Taktser, China','The Fourteenth Dalai Lama','A farmer’s son recognized at the age of two; in exile since 1959, he seeks autonomy without violence and in 1989 receives the Nobel Peace Prize. In 2025, at 90, he declares that he will have a successor whom Beijing has no right to choose.'),
+  E('ct_aral','e','disaster',1960,2014, 43.77,59.03,'Moynaq, Uzbekistan','The death of the Aral Sea','The rivers are turned onto cotton fields, and the world’s fourth-largest lake shrinks to a tenth; fishing boats rust in the sand at Moynaq, and the wind carries salt and pesticides. In 2014 the eastern basin dries up completely.'),
+  E('ct_aitmatov','p','culture',1928,2008, 42.53,71.18,'Sheker, Kyrgyzstan','Chinghiz Aitmatov','His father is shot when he is nine; he writes “Jamila”, which Louis Aragon calls the most beautiful love story in the world, and gives us the word “mankurt”, a slave who has been robbed of memory.'),
+  E('ct_soviet_afghan','e','war',1979,1989, 34.53,69.17,'Kabul, Afghanistan','Soviet–Afghan War','Soviet commandos kill President Amin in his palace, and the “brief” operation lasts nine years: about a million Afghans die, five million flee. Some 15,000 Soviet soldiers fall, among them more than 2,300 from Ukraine.'),
+  E('ct_massoud','p','war',1953,2001, 35.27,69.47,'Panjshir, Afghanistan','Ahmad Shah Massoud','The “Lion of Panjshir” throws back Soviet offensives nine times and then holds the north against the Taliban; two days before 11 September 2001 al-Qaeda men posing as journalists blow him up with a camera.'),
+  E('ct_almaty_1986','e','politics',1986,1986, 43.238,76.945,'Almaty, Kazakhstan','Jeltoqsan: December in Alma-Ata','Moscow replaces the Kazakh leader Kunaev with a stranger, and thousands of young people go out into the frosty square; soldiers beat them with sapper’s spades. It is one of the first national protests of the perestroika years.'),
+  E('ct_mongolia_1990','e','politics',1990,1992, 47.920,106.925,'Ulaanbaatar, Mongolia','Mongolian Democratic Revolution','Young people go on hunger strike in the snow at 30 below, a rock band sings about the ring of the bell, and the Politburo resigns without a shot. In the first free elections almost everyone votes.'),
+  E('ct_tajik_war','e','war',1992,1997, 38.56,68.79,'Dushanbe, Tajikistan','The civil war in Tajikistan','Two rival squares in the capital turn into a war of regions and ideologies: tens of thousands die, more than half a million flee their homes. Peace gives the opposition 30% of posts, and Rahmon gradually takes them back.'),
+  E('ct_taliban','e','politics',1994,2001, 31.60,65.66,'Kandahar, Afghanistan','The first Taliban emirate','Students of religious schools promise order after the civil war and in 1996 take Kabul; women are banned from work and school, music and kites are forbidden, and Mullah Omar shelters bin Laden.'),
+  E('ct_buddhas_2001','e','disaster',2001,2001, 34.820,67.750,'Bamiyan, Afghanistan','The Taliban blow up the Buddhas','For weeks they fire artillery and lay dynamite, forcing local Hazaras to hang on ropes and drill holes; two giants that had stood for 1,400 years turn to rubble. The empty niches become a World Heritage Site.'),
+  E('ct_us_afghan','e','war',2001,2021, 34.946,69.265,'Bagram, Afghanistan','America’s longest war','After 11 September the USA topples the Taliban in two months, but the war lasts twenty years: some 176,000 people are killed, among them over 46,000 civilians and 2,400 American soldiers.'),
+  E('ct_niyazov','p','politics',1940,2006, 37.90,58.33,'Ashgabat, Turkmenistan','Saparmurat Niyazov (Turkmenbashi)','An orphan of the earthquake becomes “Father of all Turkmens”: he renames January after himself and April after his mother, closes hospitals outside the capital and puts up a golden statue that turns with the sun.'),
+  E('ct_andijan','e','disaster',2005,2005, 40.78,72.34,'Andijan, Uzbekistan','The Andijan massacre','Armed men free businessmen accused of extremism, and thousands come to the square to complain about poverty; troops fire on the crowd from armoured vehicles. President Karimov refuses an international inquiry.'),
+  E('ct_bishkek','e','politics',2005,2020, 42.876,74.604,'Bishkek, Kyrgyzstan','Three revolutions in Bishkek','Kyrgyz crowds storm the White House in 2005, 2010 and 2020 and drive out three presidents; in 2010 clashes in Osh between Kyrgyz and Uzbeks kill more than 400 people. The third time Sadyr Japarov comes to power straight from prison.'),
+  E('ct_north_aral','e','science',2005,2026, 46.10,60.77,'Kokaral, Kazakhstan','The Aral comes back','A 13-kilometre dam cuts off the small northern part of the dead sea, and the water rises faster than anyone hoped; fish and fishermen return. By August 2026 the volume reaches 23.4 cubic kilometres.'),
+  E('ct_uyghurs','e','disaster',2017,2022, 43.82,87.60,'Ürümqi, Xinjiang','The internment of the Uyghurs','China puts hundreds of thousands of Uyghurs and Kazakhs in “vocational” camps for a beard, prayer or a call abroad, takes children away and cuts births; in 2022 the UN Human Rights Office speaks of possible crimes against humanity.'),
+  E('ct_kabul_2021','e','politics',2021,2026, 34.565,69.212,'Kabul, Afghanistan','The Taliban return','Kabul falls without a fight, and people cling to departing planes; a bomb at the airport kills some 180. Girls are barred from school after the sixth grade, the only such ban in the world. In 2025 Russia is the first to recognize the regime.'),
+  E('ct_almaty_2022','e','politics',2022,2022, 43.245,76.960,'Almaty, Kazakhstan','Bloody January','A protest over the price of gas grows into a revolt against the old elite; President Tokayev orders troops to fire without warning and calls in Russian-led forces. 238 people die, and Nazarbayev loses his remaining power.'),
+  E('ct_border','e','politics',2025,2025, 39.87,70.95,'Batken, Kyrgyzstan','Kyrgyz–Tajik Border Treaty','After three decades of quarrels over water, pastures and roads, and after the battles of 2021 and 2022 that killed well over a hundred, the neighbours exchange plots of land and settle the whole border.'),
+  E('ct_afpak','e','war',2025,2026, 34.12,71.09,'Torkham, Afghanistan','War between Pakistan and the Taliban','Pakistan accuses its former protégés of sheltering militants and bombs Kabul in October 2025; after truces in Doha and Istanbul heavier fighting flares up in February 2026, and in April the sides talk in Ürümqi.'),
+  E('ct_kz_2026','e','politics',2026,2026, 51.13,71.43,'Astana, Kazakhstan','Kazakhstan’s new constitution','In a March referendum officially 87% vote for a new basic law: one chamber, the Kurultai, instead of two, and a vice-president. In August a new pro-government party wins the elections; critics see a tightening of Tokayev’s power.'),
   ];
 
   /* ── travel paths & source notes (attached by id) ─────────────── */
@@ -3140,6 +3229,8 @@
   byId.oc_tasman.path = [[-6.13,106.81],[-20.16,57.50],[-42.90,147.80],[-40.82,172.90],[-34.45,172.68],[-21.18,-175.12],[-17.80,178.00],[-3.00,152.00],[-6.13,106.81]];
   byId.oc_cook.path = [[50.37,-4.14],[14.90,-23.50],[-22.91,-43.17],[-55.98,-67.27],[-17.50,-149.49],[-38.67,178.02],[-34.00,151.22],[-15.46,145.25],[-6.13,106.81],[-34.80,20.00],[-15.93,-5.72],[14.90,-23.50],[50.37,-4.14],[14.90,-23.50],[-34.80,18.40],[-45.80,166.60],[-17.50,-149.49],[-27.15,-109.43],[-54.30,-36.50],[50.37,-4.14],[-17.50,-149.49],[21.95,-159.67],[49.60,-126.60],[65.60,-168.00],[19.48,-155.93]];
   byId.oc_hokulea.path = [[20.88,-156.68],[-14.97,-147.63],[-17.54,-149.57]];
+  byId.ct_rubruck.path = [[41.01,28.98],[44.84,34.97],[48.50,46.00],[47.10,51.90],[43.80,70.50],[45.90,82.00],[47.19,102.80]];
+  byId.ct_torghut.path = [[47.50,46.80],[48.60,52.00],[49.00,58.50],[48.00,66.00],[46.80,74.00],[43.90,81.30]];
 
   byId.pereiaslav.src = 'Encyclopedia of Ukraine; Magocsi, “A History of Ukraine”.';
   byId.holodomor.src = 'Demographic scholarship 3.5–5M+ (Rudnytsky et al.); recognized as genocide by Ukraine and many states.';
@@ -3350,6 +3441,39 @@
   byId.oc_ned_kelly.src = 'His exact date of birth is unknown.';
   byId.oc_stolen.src = 'An inquiry of 1997 estimated that between one in ten and one in three Aboriginal children were taken; the figures are disputed.';
   byId.oc_bougainville.src = 'Estimates of the dead range from a few thousand to 20,000.';
+  byId.ct_botai.src = 'Disputed: DNA shows that Botai horses are kin to Przewalski’s horse, not to today’s domestic ones, and some archaeologists think they were simply hunted.';
+  byId.ct_tomyris.src = 'Herodotus himself admits he knew several versions of Cyrus’s death; Tomyris’s years of life are approximate.';
+  byId.ct_issyk.src = 'Whether the buried person was a man or a woman has never been settled.';
+  byId.ct_kumarajiva.src = 'His dates are disputed: some scholars place his death in 409.';
+  byId.ct_songtsen.src = 'His birth year is uncertain, and historians doubt that the Nepalese princess existed.';
+  byId.ct_talas.src = 'The tale that Chinese prisoners brought papermaking to Samarkand is doubted: paper was known there earlier.';
+  byId.ct_farabi.src = 'His origin is disputed: medieval sources name both Farab on the Syr Darya and Faryab in Afghanistan.';
+  byId.ct_kashgari.src = 'His years of life are approximate; the dictionary was written in 1072–1077.';
+  byId.ct_milarepa.src = 'His dates vary by up to 12 years in Tibetan sources.';
+  byId.ct_merv.src = 'Chroniclers speak of 700,000 to 1.3 million killed; historians consider the figures greatly exaggerated.';
+  byId.ct_secret_history.src = 'The Year of the Rat in the text may be 1228, 1240 or 1252.';
+  byId.ct_kazakh_khanate.src = 'The date of 1465 rests on one chronicle; the years 1458–1471 are also proposed.';
+  byId.ct_dzungar.src = 'The Qing scholar Wei Yuan wrote that 40% died of smallpox, 30% were killed and 20% fled; the exact numbers are unknown.';
+  byId.ct_kabul_1842.src = 'Besides Brydon, some Indian sepoys and about a hundred hostages survived.';
+  byId.ct_maiwand.src = 'Malalai is unknown to British sources; the story was written down later.';
+  byId.ct_geok_tepe.src = 'Estimates range from 8,000 killed in the pursuit to more than 20,000 in all.';
+  byId.ct_tibet_1913.src = 'No major power recognized Tibet’s independence; China regards the period as part of its own history.';
+  byId.ct_urkun.src = 'Estimates of the dead run from about 100,000 to 270,000.';
+  byId.ct_basmachi.src = 'Separate bands fought on until the early 1930s.';
+  byId.ct_hujum.src = 'The number killed is an estimate; historians’ figures differ.';
+  byId.ct_famine.src = 'The exact toll is unknown: estimates run from 1.3 to 2.3 million, and whether it was genocide is debated.';
+  byId.ct_ashgabat.src = 'Estimates of the dead run from 10,000 to 110,000 and more; Turkmenistan speaks of 176,000.';
+  byId.ct_tibet_1950.src = 'China calls this a peaceful liberation; the Dalai Lama renounced the agreement in 1959 as signed under duress.';
+  byId.ct_lhasa_1959.src = 'The figures are disputed: Tibetan exiles speak of 87,000 killed in the region, citing a captured Chinese document.';
+  byId.ct_dalai14.src = 'China insists that the reincarnation must be approved by its government.';
+  byId.ct_soviet_afghan.src = 'Estimates of Afghan dead run from 560,000 to 2 million.';
+  byId.ct_massoud.src = 'His part in the shelling of Kabul in the civil war of 1992–1996 is still disputed.';
+  byId.ct_almaty_1986.src = 'Officially a handful died; other accounts speak of many more.';
+  byId.ct_tajik_war.src = 'Estimates of the dead range from about 20,000 to 100,000.';
+  byId.ct_us_afghan.src = 'The death toll is an estimate by Brown University’s Costs of War project.';
+  byId.ct_andijan.src = 'The government admits 187 dead; witnesses and human rights groups speak of many hundreds.';
+  byId.ct_uyghurs.src = 'Estimates reach a million or more. China denies abuses and calls the camps training centres that closed in 2019.';
+  byId.ct_afpak.src = 'The two sides give incompatible figures for the dead; the entry reflects the situation in spring 2026.';
   
   /* tag assignments (generated by _tmp_tags/tags_assign.ps1 - do not hand-edit) */
   const TAGGED = {
@@ -4072,6 +4196,33 @@
     'oc_png_1975': ['independence'],
     'oc_hokulea': ['journey'],
     'oc_bougainville': ['war'],
+    'ct_heavenly_horses': ['war'],
+    'ct_arab_conquest': ['war'],
+    'ct_talas': ['battle'],
+    'ct_otrar': ['siege', 'mongol'],
+    'ct_merv': ['mongol'],
+    'ct_secret_history': ['mongol'],
+    'ct_rubruck': ['journey', 'mongol'],
+    'ct_dzungar': ['genocide'],
+    'ct_kabul_1842': ['war'],
+    'ct_tashkent_1865': ['war'],
+    'ct_maiwand': ['battle'],
+    'ct_geok_tepe': ['siege'],
+    'ct_younghusband': ['war'],
+    'ct_mongolia_1911': ['independence'],
+    'ct_urkun': ['uprising'],
+    'ct_mongolia_1921': ['revolution'],
+    'ct_basmachi': ['uprising'],
+    'ct_semipalatinsk': ['cold_war'],
+    'ct_tibet_1950': ['war'],
+    'ct_lhasa_1959': ['uprising'],
+    'ct_soviet_afghan': ['war', 'cold_war'],
+    'ct_mongolia_1990': ['revolution'],
+    'ct_tajik_war': ['war'],
+    'ct_us_afghan': ['war'],
+    'ct_bishkek': ['revolution'],
+    'ct_border': ['treaty'],
+    'ct_afpak': ['war'],
   };
   for (const en of ENTRIES) if (TAGGED[en.id]) en.tags = TAGGED[en.id];
 
