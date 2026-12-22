@@ -2901,6 +2901,148 @@
   E('so_naledi','e','science',2013,2017, -26.02,27.71,'Rising Star Cave, South Africa','Homo naledi','Six slim women squeeze through a gap of 18 centimetres and bring up more than 1,500 bones of an unknown kind of human; with its tiny brain it was still alive when our own species already existed.'),
   E('so_cabo_delgado','e','war',2017,2025, -11.35,40.35,'Mocímboa da Praia, Mozambique','War in Cabo Delgado','Gas worth billions is found here, yet the young stay poor, and Islamists recruit them; they behead villagers and overrun the town of Palma in 2021. Hundreds of thousands flee, and Rwandan soldiers guard the gas.'),
   E('so_anc_2024','e','politics',2024,2024, -33.927,18.422,'Cape Town, South Africa','The ANC loses its majority','Thirty years after Mandela’s victory power cuts, unemployment and corruption have used up people’s patience: only 40 percent vote for the ANC, and it has to share power with old opponents. In the local elections of 2026 it gets just 31.'),
+  /* ═════════ LATIN AMERICA & THE CARIBBEAN (12500 BC – 2026) ═════════ */
+  E('la_maize','e','science',-8000,-4000, 16.95,-96.30,'Guilá Naquitz, Mexico','Squash, then maize','In a small cave in Oaxaca people sow squash 10,000 years ago; later, seed by seed, they turn a wild grass into maize, which one day feeds half the world.'),
+  E('la_monte_alban','e','empire',-500,800, 17.044,-96.768,'Monte Albán, Mexico','Monte Albán','The Zapotecs level a mountaintop and build their capital on it; among the pyramids stand slabs with some of the oldest writing in the Americas and carvings of slain captives.'),
+  E('la_pakal','p','politics',603,683, 17.484,-92.046,'Palenque, Mexico','Pakal the Great','King of the Maya city of Palenque at twelve, he rules for 68 years; in 1952 an archaeologist lifts a floor slab and finds his tomb deep under the pyramid, with a mask of jade.'),
+  E('la_chichen_itza','e','culture',800,1200, 20.683,-88.569,'Chichén Itzá, Mexico','Chichén Itzá','The Maya city lives by trade and draws its water from sinkholes; at the equinox the setting sun sends a serpent of light and shadow gliding down the steps of its pyramid.'),
+  E('la_nezahualcoyotl','p','culture',1402,1472, 19.513,-98.883,'Texcoco, Mexico','Nezahualcoyotl','As a boy he watches from a tree as his father is killed; he wins back his throne, builds aqueducts and gardens, and poems about how briefly we live on earth bear his name.'),
+  E('la_moctezuma','p','politics',1466,1520, 19.43,-99.13,'Tenochtitlan, Mexico','Moctezuma II','The Aztec ruler receives Cortés with gifts and lodges him in a palace, where the guests take him prisoner; soon he is dead, killed by his own people’s stones or by Spanish daggers.'),
+  E('la_malinche','p','politics',1500,1529, 18.14,-94.45,'Coatzacoalcos, Mexico','Malinche','Given to Cortés as a slave, she speaks Nahuatl and Maya and becomes his voice; no word between the Spaniards and Moctezuma passes without her. Mexico argues to this day: traitor or survivor?'),
+  E('la_epidemics','e','disaster',1520,1580, 19.317,-98.238,'Tlaxcala, Mexico','The great dying','Smallpox comes with the conquerors and reaches cities they have not yet seen; then follow measles and the mysterious cocoliztli. Within a lifetime most of Mexico’s people are dead.'),
+  E('la_guadalupe','e','religion',1531,1531, 19.485,-99.117,'Mexico City, Mexico','Our Lady of Guadalupe','On the hill of Tepeyac, tradition says, the Virgin appears to the Nahua Juan Diego and speaks his language; her dark-skinned image becomes Mexico’s emblem and draws millions of pilgrims a year.'),
+  E('la_las_casas','p','religion',1484,1566, 16.737,-92.637,'San Cristóbal de las Casas, Mexico','Bartolomé de las Casas','The priest owns a plantation with forced labourers until his own sermon text shocks him; he gives them up and spends fifty years accusing Spain of destroying the peoples of the Americas.'),
+  E('la_landa','e','disaster',1562,1562, 20.387,-89.39,'Maní, Mexico','The burning of the Maya books','Friar Diego de Landa has idols and Maya books thrown on the fire because he sees the devil in them; only four codices survive, and yet his own notes later help to decipher the script.'),
+  E('la_sor_juana','p','culture',1648,1695, 18.98,-98.83,'Nepantla, Mexico','Sor Juana Inés de la Cruz','She learns to read at three and becomes a nun so that she can study; her poems are printed in Spain. When a bishop rebukes her, she defends every woman’s right to learn.'),
+  E('la_us_mexican_war','e','war',1846,1848, 19.42,-99.18,'Chapultepec, Mexico','Mexican–American War','The United States provokes a war and marches as far as Mexico City, where young cadets die defending the castle; Mexico loses half its territory, from Texas to California.'),
+  E('la_caste_war','e','war',1847,1901, 19.58,-88.05,'Chan Santa Cruz, Mexico','Caste War of Yucatán','The Maya rise against landowners and almost drive them into the sea; later a talking cross in the jungle gives them courage, and for half a century they govern themselves.'),
+  E('la_juarez','p','politics',1806,1872, 17.32,-96.49,'Guelatao, Mexico','Benito Juárez','The Zapotec shepherd boy speaks no Spanish until he is twelve and becomes a lawyer and president; he takes power from the Church and governs from a carriage while a foreign emperor sits in the capital.'),
+  E('la_puebla','e','war',1862,1862, 19.06,-98.18,'Puebla, Mexico','Battle of Puebla','On the fifth of May a poorly armed Mexican force throws back the troops of Napoleon III; a year later the French take the city after all, but Cinco de Mayo remains.'),
+  E('la_maximilian','e','politics',1864,1867, 20.59,-100.41,'Querétaro, Mexico','Emperor Maximilian','France puts a Habsburg on a Mexican throne nobody has offered him in earnest; when the French withdraw, Juárez has him shot, and Manet paints the firing squad.'),
+  E('la_zapata','p','war',1879,1919, 18.77,-98.98,'Anenecuilco, Mexico','Emiliano Zapata','The villagers entrust the horse trainer with their old land deeds, and he makes war for them: the land belongs to those who work it. In 1919 he is lured into an ambush and shot.'),
+  E('la_kahlo','p','culture',1907,1954, 19.355,-99.162,'Coyoacán, Mexico','Frida Kahlo','A bus accident at eighteen shatters her body; in bed, with a mirror above her, she starts to paint herself, with thorns, monkeys and an open heart, and turns pain into a language of her own.'),
+  E('la_oil_1938','e','politics',1938,1938, 22.25,-97.86,'Tampico, Mexico','Mexico takes back its oil','President Cárdenas expropriates the British and American oil companies; people queue to help pay the compensation with wedding rings, chickens and piggy banks.'),
+  E('la_tlatelolco','e','disaster',1968,1968, 19.451,-99.137,'Mexico City, Mexico','Tlatelolco massacre','Ten days before the Olympic Games soldiers and hidden snipers fire on a student rally; the government speaks of a few dead, the square is washed clean, and the Games begin.'),
+  E('la_zapatistas','e','politics',1994,1994, 16.735,-92.64,'San Cristóbal de las Casas, Mexico','Zapatista uprising','On the day the free-trade treaty with the USA takes effect, masked Maya farmers occupy towns in Chiapas; the fighting lasts twelve days, their self-governed villages exist for decades.'),
+  E('la_drug_war','e','war',2006,2026, 24.81,-107.39,'Culiacán, Mexico','Mexico’s drug war','The president sends the army against the cartels, which split and fight on ever more brutally; hundreds of thousands die, and mothers dig in the fields for their missing children.'),
+  E('la_copan','e','culture',426,822, 14.84,-89.14,'Copán, Honduras','Copán, city of the stairway','The Maya carve the history of their kings into a stairway of some 2,000 glyphs; then the fields are exhausted, and the last king’s altar is left unfinished.'),
+  E('la_popol_vuh','e','religion',1554,1558, 15.03,-91.15,'Santa Cruz del Quiché, Guatemala','The Popol Vuh','After the conquest K’iche’ Maya write down their sacred book in Latin letters: gods who make people out of maize, and twins who outwit the lords of the underworld at a ball game.'),
+  E('la_garifuna','e','politics',1797,1797, 16.32,-86.54,'Roatán, Honduras','The Garifuna are deported','On Saint Vincent the descendants of Africans and Caribs have long defied the British; now more than 2,000 are left on an island off Honduras, and from there their language and drums spread along the coast.'),
+  E('la_walker','e','war',1855,1857, 11.93,-85.96,'Granada, Nicaragua','William Walker’s private war','An American adventurer lands with 57 men, makes himself president of Nicaragua and brings back slavery; Central America unites against him, and in retreat his men burn Granada down.'),
+  E('la_united_fruit','e','politics',1899,1954, 9.99,-83.03,'Limón, Costa Rica','The banana republics','The United Fruit Company owns land, railways, ports and whole governments; workers who strike face soldiers, and a new word for a state for sale enters the language.'),
+  E('la_sandino','p','war',1895,1934, 11.905,-86.094,'Niquinohomo, Nicaragua','Augusto César Sandino','With farmers and miners he fights the US Marines in the mountains for six years until they leave; after a dinner with the president the National Guard under Somoza murders him.'),
+  E('la_matanza','e','disaster',1932,1932, 13.745,-89.673,'Izalco, El Salvador','La Matanza','Coffee pickers, many of them Pipil, rise with machetes; the army shoots anyone who looks Indigenous, and for generations afterwards people hide their language and their dress.'),
+  E('la_costa_rica_army','e','politics',1948,1948, 9.93,-84.08,'San José, Costa Rica','Costa Rica abolishes its army','After a short civil war José Figueres takes a hammer to a barracks wall and gives the building to a museum; the money goes to schools, and the country has done without soldiers ever since.'),
+  E('la_guatemala_1954','e','politics',1954,1954, 14.63,-90.51,'Guatemala City, Guatemala','Coup in Guatemala','President Árbenz gives idle banana land to poor farmers; the CIA sends a small army and a radio station that fakes a great war, and he resigns. Decades of dictatorship follow.'),
+  E('la_guatemala_war','e','disaster',1960,1996, 15.405,-91.146,'Nebaj, Guatemala','Guatemala’s civil war and genocide','The army fights guerrillas and wipes out hundreds of Maya villages; 200,000 people are dead or missing. In 2013 a court convicts the former dictator Ríos Montt of genocide, but the verdict is overturned.'),
+  E('la_football_war','e','war',1969,1969, 14.43,-89.18,'Ocotepeque, Honduras','The Football War','After three heated World Cup qualifiers El Salvador invades Honduras; behind it lies a quarrel over land and 300,000 migrants. In a hundred hours some 3,000 people die.'),
+  E('la_sandinistas','e','politics',1979,1990, 12.136,-86.25,'Managua, Nicaragua','Sandinista Revolution','Rebels topple the Somoza dynasty and send young people out to teach the villages to read; the USA arms the Contras, and in 1990 the exhausted country votes for peace.'),
+  E('la_romero','p','religion',1917,1980, 13.72,-89.21,'San Salvador, El Salvador','Óscar Romero','The cautious archbishop finds his voice when a friend is murdered; on the radio he reads out the names of the dead and orders soldiers to stop killing. The next day he is shot at the altar.'),
+  E('la_salvador_war','e','war',1980,1992, 13.90,-88.11,'El Mozote, El Salvador','Civil war in El Salvador','Guerrillas fight an army paid for by Washington; in El Mozote soldiers kill almost a thousand villagers, half of them children. Rufina Amaya survives and tells the world.'),
+  E('la_menchu','p','politics',1959,2026, 15.45,-90.95,'Laj Chimel, Guatemala','Rigoberta Menchú','The K’iche’ woman loses her parents and brothers to the army, learns Spanish as a grown woman and tells her story to the world; in 1992 she receives the Nobel Peace Prize.'),
+  E('la_panama_1989','e','war',1989,1990, 8.95,-79.54,'Panama City, Panama','The USA invades Panama','Washington wants Noriega, once its own informer; the poor quarter of El Chorrillo burns, and the dictator hides in the Vatican’s embassy until blaring rock music helps to drive him out.'),
+  E('la_mitch','e','disaster',1998,1998, 12.545,-86.98,'Posoltega, Nicaragua','Hurricane Mitch','The storm stalls over Central America and it rains for days; a volcano’s flank buries whole villages, and more than 11,000 people die. Many of the survivors set out for the north.'),
+  E('la_bukele','e','politics',2022,2026, 13.59,-88.80,'Tecoluca, El Salvador','El Salvador’s state of exception','After a weekend with 87 murders President Bukele has more than 90,000 people locked up, many without evidence; the gangs vanish from the streets, and with them fair trials.'),
+  E('la_taino','e','culture',1000,1500, 18.295,-66.78,'Caguana, Puerto Rico','The Taíno','They play ball in stone-lined courts, sleep in hammocks and smoke tobacco; they are the first to meet Columbus. Within fifty years few are left, but hurricane, barbecue and canoe are their words.'),
+  E('la_santo_domingo','e','politics',1496,1502, 18.473,-69.883,'Santo Domingo, Dominican Republic','Santo Domingo is founded','Columbus’s brother founds what is now the oldest European city in the Americas; here stand the first cathedral, the first university and the first market for enslaved Africans.'),
+  E('la_montesinos','e','religion',1511,1511, 18.476,-69.882,'Santo Domingo, Dominican Republic','“Are these not men?”','On a Sunday in Advent the friar Antonio de Montesinos asks the colonists from the pulpit by what right they enslave the Indians; the outraged settlers demand his recall, and one listener is Las Casas.'),
+  E('la_port_royal','e','disaster',1692,1692, 17.937,-76.84,'Port Royal, Jamaica','Port Royal sinks','The pirates’ port, called the wickedest city on earth, slides into the sea in an earthquake; a pocket watch found by divers in 1959 has stopped at 11:43.'),
+  E('la_maroons','e','war',1728,1740, 18.07,-76.43,'Moore Town, Jamaica','First Maroon War','Escaped slaves in the Blue Mountains, led by Queen Nanny and by Cudjoe, wear down the British with ambushes; in the end the Crown must grant them land and freedom by treaty.'),
+  E('la_dessalines','p','politics',1758,1806, 19.45,-72.68,'Gonaïves, Haiti','Jean-Jacques Dessalines','His back is scarred by the whip; he defeats Napoleon’s army and proclaims Haiti’s independence on 1 January 1804. He orders the remaining French killed and is himself murdered two years later.'),
+  E('la_haiti_debt','e','politics',1825,1947, 18.54,-72.34,'Port-au-Prince, Haiti','Haiti pays for its freedom','French warships demand 150 million francs for the lost slaves and plantations; Haiti borrows the money in Paris and pays until 1947, while schools and roads go unbuilt.'),
+  E('la_marti','p','culture',1853,1895, 23.135,-82.36,'Havana, Cuba','José Martí','Sent to a quarry in chains at seventeen, the poet spends his life in exile rallying Cubans against Spain; he falls in one of his first fights. Guantanamera is sung to his verses.'),
+  E('la_war_1898','e','war',1898,1898, 20.02,-75.80,'Santiago de Cuba, Cuba','Spanish–American War','The battleship Maine explodes, the newspapers cry for war, and in a few months Spain loses its last great colonies; Cuba becomes independent under supervision, Puerto Rico American.'),
+  E('la_pelee','e','disaster',1902,1902, 14.742,-61.176,'Saint-Pierre, Martinique','Mount Pelée erupts','The mountain has been smoking for weeks, but an election is coming and people stay; a glowing cloud wipes out Saint-Pierre in minutes, with about 28,000 dead. One survivor sat in a prison cell.'),
+  E('la_garvey','p','politics',1887,1940, 18.435,-77.20,'Saint Ann’s Bay, Jamaica','Marcus Garvey','The printer tells Black people everywhere to be proud and founds a movement of millions and a shipping line to Africa; the ships fail and the USA deports him, but his ideas live on.'),
+  E('la_parsley','e','disaster',1937,1937, 19.55,-71.71,'Dajabón, Dominican Republic','The Parsley Massacre','Dictator Trujillo has Haitians on the border murdered with machetes; tradition says that soldiers held up parsley, and whoever could not roll the r in perejil had to die.'),
+  E('la_mirabal','e','politics',1960,1960, 19.38,-70.42,'Salcedo, Dominican Republic','The Mirabal sisters','Patria, Minerva and María Teresa resist Trujillo; his men beat them to death and push their car off a mountain road. Six months later he is shot, and 25 November is now the day against violence against women.'),
+  E('la_duvalier','e','politics',1957,1986, 18.55,-72.33,'Port-au-Prince, Haiti','The Duvaliers’ Haiti','The country doctor “Papa Doc” poses as a voodoo spirit and rules through his feared Tontons Macoutes; his son inherits the country at nineteen and flees to France in 1986.'),
+  E('la_castro','p','politics',1926,2016, 20.56,-75.93,'Birán, Cuba','Fidel Castro','The landowner’s son and lawyer leads a revolution, defies ten US presidents and rules for almost half a century; to some he brought doctors and schools, to others prison and exile.'),
+  E('la_bay_of_pigs','e','war',1961,1961, 22.07,-81.04,'Playa Girón, Cuba','Bay of Pigs','Some 1,400 exiled Cubans, trained by the CIA, land on a swampy coast; within three days they are beaten. Kennedy is humiliated, and Castro moves closer to Moscow.'),
+  E('la_che','p','war',1928,1967, -32.95,-60.64,'Rosario, Argentina','Che Guevara','On a motorcycle journey the medical student sees the continent’s poverty and becomes a revolutionary; he signs Cuban banknotes and death sentences, and is shot in Bolivia. His photograph conquers the T-shirts.'),
+  E('la_cesaire','p','culture',1913,2008, 14.87,-61.12,'Basse-Pointe, Martinique','Aimé Césaire','In Paris the poet from Martinique turns an insult into a proud word: négritude; for 56 years he is mayor of Fort-de-France, and one of his pupils is called Frantz Fanon.'),
+  E('la_marley','p','culture',1945,1981, 18.33,-77.33,'Nine Mile, Jamaica','Bob Marley','From a tin-roofed quarter of Kingston he carries reggae around the world; two days after being shot at he sings for peace, and in 1978 he joins the hands of two hostile politicians on stage.'),
+  E('la_grenada','e','war',1983,1983, 12.05,-61.75,'Saint George’s, Grenada','The USA invades Grenada','The island’s revolution devours its own leader, Maurice Bishop; six days later 7,000 American soldiers land on an island of 90,000 people, and even Thatcher is annoyed.'),
+  E('la_haiti_2010','e','disaster',2010,2010, 18.51,-72.63,'Léogâne, Haiti','Earthquake in Haiti','Thirty-five seconds are enough to bring down the capital, the palace and the hospitals; then UN soldiers bring in cholera, which kills almost 10,000 more, and much of the promised aid never arrives.'),
+  E('la_valdivia','e','culture',-3500,-1500, -1.95,-80.72,'Valdivia, Ecuador','The figures of Valdivia','On the coast of Ecuador people fire some of the oldest pottery in the Americas and shape hundreds of small women with elaborate hairstyles; what they were for nobody knows.'),
+  E('la_san_agustin','e','culture',1,900, 1.88,-76.29,'San Agustín, Colombia','The stone guardians of San Agustín','In the green mountains of the upper Magdalena stand hundreds of stone figures with the fangs of jaguars; they guard the graves of chiefs whose people left no name.'),
+  E('la_orellana','e','exploration',1541,1542, -0.46,-76.99,'Coca, Ecuador','Orellana sails down the Amazon','Sent ahead to find food, Francisco de Orellana cannot turn back against the current and drifts to the Atlantic; he reports great towns and women warriors, and so the river gets its name.'),
+  E('la_quinine','e','science',1630,1650, -4.0,-79.20,'Loja, Ecuador','The bark that cures malaria','Jesuits learn from healers in the Andes that the bark of the cinchona tree lowers fever; the powder saves lives in Rome and later enables Europe to conquer the tropics.'),
+  E('la_saamaka','e','politics',1762,1762, 4.30,-55.40,'Upper Suriname River, Suriname','Peace with the Saamaka','Escaped slaves in the rainforest force the Dutch to make peace, a century before slavery ends; their descendants win again in 2007, this time in court, for the right to their forest.'),
+  E('la_humboldt','e','exploration',1799,1804, -1.47,-78.82,'Chimborazo, Ecuador','Humboldt in the Americas','With barometer and bleeding gums Humboldt and Bonpland climb higher on Chimborazo than anyone on record; he measures everything and understands nature as one living web.'),
+  E('la_saenz','p','politics',1797,1856, -0.22,-78.51,'Quito, Ecuador','Manuela Sáenz','She leaves her husband for the revolution and for Bolívar; when assassins come at night, she stalls them, sword in hand, while he jumps out of the window. She dies poor and in exile.'),
+  E('la_boyaca','e','war',1819,1819, 5.45,-73.43,'Boyacá, Colombia','Battle of Boyacá','Bolívar leads his men in rags across the icy Andes in the rainy season, where no one expects them; at a small bridge they beat the Spaniards, and the road to Bogotá lies open.'),
+  E('la_ayacucho','e','war',1824,1824, -13.04,-74.13,'Ayacucho, Peru','Battle of Ayacucho','Before the battle brothers from both armies are allowed to embrace; then the 29-year-old Sucre defeats the last viceroy, and three centuries of Spanish rule in South America are over.'),
+  E('la_darwin','e','science',1835,1835, -0.90,-89.60,'San Cristóbal, Ecuador','Darwin on the Galápagos','The seasick young naturalist rides on giant tortoises and hears that each island has its own kind; only at home does he grasp what the birds in his boxes mean.'),
+  E('la_putumayo','e','disaster',1890,1912, -1.44,-72.79,'La Chorrera, Colombia','The rubber terror','For Europe’s tyres the Casa Arana drives the Witoto into the forest and flogs, starves and shoots those who bring too little; the diplomat Roger Casement brings the crimes to light.'),
+  E('la_thousand_days','e','war',1899,1902, 7.38,-73.20,'Palonegro, Colombia','Thousand Days’ War','Liberals and Conservatives tear Colombia apart, with children in the ranks; about 100,000 people die, and a year later the weakened country loses Panama.'),
+  E('la_banana_massacre','e','disaster',1928,1928, 11.007,-74.25,'Ciénaga, Colombia','Banana massacre','Workers of United Fruit ask for a six-day week and are waiting with their families at the station when the army opens fire; García Márquez, born nearby, later puts the silence into a novel.'),
+  E('la_bogotazo','e','politics',1948,1958, 4.60,-74.07,'Bogotá, Colombia','The Bogotazo and La Violencia','Jorge Eliécer Gaitán, hope of the poor, is shot in the street, and Bogotá burns; in the countryside neighbours kill each other for ten years over the colour of a party.'),
+  E('la_garcia_marquez','p','culture',1927,2014, 10.59,-74.19,'Aracataca, Colombia','Gabriel García Márquez','His grandmother tells of ghosts as if they were neighbours, and he learns to write that way; to post One Hundred Years of Solitude his wife pawns the heater. In 1982 he wins the Nobel Prize.'),
+  E('la_botero','p','culture',1932,2023, 6.25,-75.57,'Medellín, Colombia','Fernando Botero','He paints people, horses and fruit as round as balloons; when a bomb destroys one of his bronze birds, he has the wreck left standing and puts an unharmed one beside it.'),
+  E('la_farc','e','war',1964,2016, 3.10,-75.65,'Marquetalia, Colombia','War with the FARC','Farmers bombed by the army become a guerrilla force that lives off kidnapping and cocaine; after fifty years there is peace on paper, but new armed groups move into the empty valleys.'),
+  E('la_escobar','p','politics',1949,1993, 6.17,-75.43,'Rionegro, Colombia','Pablo Escobar','He controls most of the cocaine trade, builds housing and a private zoo and has judges, ministers and an airliner blown up; he is shot on a rooftop, and his hippos multiply to this day.'),
+  E('la_armero','e','disaster',1985,1985, 4.965,-74.905,'Armero, Colombia','Armero is buried','Geologists have warned, but no one evacuates; the volcano Nevado del Ruiz melts its ice, and mud kills about 23,000 people at night. The world watches the trapped girl Omayra die.'),
+  E('la_jonestown','e','disaster',1978,1978, 7.73,-59.88,'Jonestown, Guyana','Jonestown','In a jungle camp in Guyana the American preacher Jim Jones has his followers drink poison, children first; armed guards stand around, and more than 900 people die.'),
+  E('la_chavez','p','politics',1954,2013, 8.75,-69.93,'Sabaneta, Venezuela','Hugo Chávez','The paratrooper fails as a putschist and wins as a candidate; oil money pays for clinics and cheap food, he talks on television for hours, and court, army and press come under his control.'),
+  E('la_venezuela_crisis','e','politics',2014,2026, 10.49,-66.88,'Caracas, Venezuela','Venezuela’s collapse','Prices rise by the hour, shelves stay empty, and nearly eight million people leave; Maduro clings to power despite a stolen election until US forces seize him in January 2026.'),
+  E('la_chavin','e','religion',-900,-200, -9.593,-77.178,'Chavín de Huántar, Peru','The oracle of Chavín','Pilgrims cross the Andes to a temple of dark passages; conch horns boom, water roars under the floor, and by a shaft of light they face a stone god with fangs.'),
+  E('la_wari','e','empire',600,1000, -13.06,-74.20,'Huari, Peru','Wari Empire','Long before the Inca the Wari link the highlands with roads, terraces and knotted cords; they seal alliances with maize beer and later burn down their own brewery in a feast.'),
+  E('la_sipan','e','culture',250,300, -6.80,-79.60,'Sipán, Peru','The Lord of Sipán','In 1987 the police chase grave robbers and call the archaeologist Walter Alva; he sleeps at the site with a gun and uncovers an unlooted Moche ruler covered in gold and turquoise.'),
+  E('la_pachacuti','p','politics',1418,1471, -13.52,-71.98,'Cusco, Peru','Pachacuti','When enemies besiege Cusco his father flees, but the prince stays and wins, helped, legend says, by stones turned into warriors; he rebuilds the city and turns a small state into an empire.'),
+  E('la_machu_picchu','e','culture',1420,1530, -13.163,-72.545,'Machu Picchu, Peru','Machu Picchu','On a ridge in the clouds the Inca fit stones together without mortar for a royal estate; the Spaniards never find it, farmers always knew it, and in 1911 a boy leads Hiram Bingham there.'),
+  E('la_atahualpa','p','politics',1502,1533, -7.16,-78.51,'Cajamarca, Peru','Atahualpa','He has just won the war against his brother when Pizarro’s 168 men seize him; he fills a room with gold and two with silver as ransom, and the Spaniards strangle him all the same.'),
+  E('la_guaman_poma','p','culture',1535,1616, -14.23,-73.97,'Sondondo, Peru','Guaman Poma de Ayala','The old nobleman walks through the Andes and writes the king of Spain a letter of almost 1,200 pages, with 398 drawings of abuses; it probably never arrives and turns up in Copenhagen in 1908.'),
+  E('la_war_pacific','e','war',1879,1884, -18.48,-70.32,'Arica, Chile','War of the Pacific','Chile, Peru and Bolivia fight over the driest desert on earth because fertiliser lies in it; Chile takes Lima and the coast, and Bolivia, now without a sea, still keeps a navy.'),
+  E('la_bolivia_1952','e','politics',1952,1952, -16.50,-68.15,'La Paz, Bolivia','Bolivian National Revolution','Miners with dynamite defeat the army in three days; Indigenous people, until now barred from the square in front of the palace, get the vote, land and schools, and the tin mines go to the state.'),
+  E('la_yungay','e','disaster',1970,1970, -9.14,-77.74,'Yungay, Peru','The avalanche of Yungay','An earthquake tears ice and rock off Huascarán; three minutes later the town is gone. Those who run up to the cemetery survive, and so do children at a circus.'),
+  E('la_shining_path','e','war',1980,2000, -13.58,-74.35,'Chuschi, Peru','Shining Path','Maoists around a philosophy professor burn ballot boxes and murder villagers who will not follow them; the army murders too. Most of the dead speak Quechua, and Lima hardly notices.'),
+  E('la_fujimori','p','politics',1938,2024, -12.05,-77.04,'Lima, Peru','Alberto Fujimori','The unknown agronomist drives to victory on a tractor, beats inflation and Shining Path and sends tanks to parliament; he resigns by fax from Japan and goes to prison for death squads.'),
+  E('la_vargas_llosa','p','culture',1936,2025, -16.40,-71.54,'Arequipa, Peru','Mario Vargas Llosa','He turns his military school into a novel, and officers burn it; he loses an election to Fujimori, gives García Márquez a black eye and wins the Nobel Prize in 2010.'),
+  E('la_morales','p','politics',1959,2026, -18.90,-67.25,'Orinoca, Bolivia','Evo Morales','The llama herder and coca farmer becomes Bolivia’s first Indigenous president and nationalises the gas; he halves extreme poverty, clings to office and falls in 2019. In 2026 he is wanted by the courts.'),
+  E('la_capivara','e','culture',-10000,-4000, -8.83,-42.55,'Serra da Capivara, Brazil','The rock paintings of Capivara','On cliffs in the dry north-east thousands of small red figures hunt, dance and kiss; Niède Guidon fights for decades to save them, and wins a national park.'),
+  E('la_cabral','e','exploration',1500,1500, -16.45,-39.06,'Porto Seguro, Brazil','Cabral reaches Brazil','On the way to India Portugal’s fleet swings far out to the west and finds a coast; people with feathers and bows dance with the sailors on the beach. A red dyewood gives the land its name.'),
+  E('la_palmares','e','politics',1605,1695, -9.17,-36.08,'Serra da Barriga, Brazil','Quilombo dos Palmares','In the hills thousands of escaped slaves build a state of palm-thatched towns and hold out for almost a century; the day their leader Zumbi died is a national holiday today.'),
+  E('la_missions','e','religion',1609,1767, -27.13,-55.70,'Trinidad, Paraguay','The Jesuit missions','In thirty towns Jesuits and Guaraní share fields, print books and build violins, safe from slave hunters; then the king expels the order, and the forest grows over the churches.'),
+  E('la_aleijadinho','p','culture',1738,1814, -20.385,-43.50,'Ouro Preto, Brazil','Aleijadinho','The son of a slave woman becomes the greatest sculptor of colonial Brazil; when illness cripples his hands, he has hammer and chisel tied to them and carves twelve prophets.'),
+  E('la_tiradentes','p','politics',1746,1792, -21.11,-44.17,'São João del-Rei, Brazil','Tiradentes','A soldier who also pulls teeth dreams of a republic in the land of gold; the wealthy plotters are spared, he is hanged and quartered, and today Brazil has a holiday in his honour.'),
+  E('la_pedro_ii','p','politics',1825,1891, -22.91,-43.17,'Rio de Janeiro, Brazil','Pedro II of Brazil','Emperor at five, he reigns for 58 years, reads Hebrew and Sanskrit and tries out Bell’s telephone; a year after the end of slavery the army sends him into exile with a pillow of Brazilian soil.'),
+  E('la_machado','p','culture',1839,1908, -22.90,-43.19,'Rio de Janeiro, Brazil','Machado de Assis','The grandson of slaves, epileptic and self-taught, lets a dead man tell his own life story with a wink; many consider him Brazil’s greatest writer, and for a long time he was painted white.'),
+  E('la_triple_alliance','e','war',1864,1870, -27.06,-58.50,'Humaitá, Paraguay','War of the Triple Alliance','Paraguay takes on Brazil, Argentina and Uruguay at once; in the end boys with painted beards are fighting. More than half the population may have perished, and hardly any men are left.'),
+  E('la_canudos','e','war',1896,1897, -9.90,-39.10,'Canudos, Brazil','War of Canudos','The preacher Antônio Conselheiro gathers the poor in the drylands; the young republic takes them for monarchists and needs four expeditions to destroy the town. About 25,000 people die.'),
+  E('la_santos_dumont','p','science',1873,1932, -21.46,-43.55,'Palmira, Brazil','Alberto Santos-Dumont','He parks his airship outside his Paris flat and flies round the Eiffel Tower; in 1906 he makes Europe’s first public aeroplane flight. That aircraft drop bombs breaks his heart.'),
+  E('la_vargas','p','politics',1882,1954, -28.66,-56.0,'São Borja, Brazil','Getúlio Vargas','He seizes power in 1930, governs as a dictator and returns by election; workers get a minimum wage and holidays. Cornered by the generals, he shoots himself: I leave life to enter history.'),
+  E('la_brasilia','e','politics',1960,1960, -15.79,-47.88,'Brasília, Brazil','Brasília is inaugurated','In under four years a capital rises from the empty savanna, laid out like an aeroplane; Niemeyer’s palaces seem to float, and the workers who built them live in huts far outside.'),
+  E('la_pele','p','culture',1940,2022, -21.69,-45.25,'Três Corações, Brazil','Pelé','The boy who kicked a sock stuffed with paper is world champion at seventeen and the only man to win three World Cups; his government declares him a national treasure so that he cannot be sold.'),
+  E('la_brazil_dictatorship','e','politics',1964,1985, -23.55,-46.63,'São Paulo, Brazil','Military dictatorship in Brazil','Generals seize power with Washington’s blessing, torture opponents and build roads through the Amazon; singers hide their protest in love songs, until millions demand: direct elections now.'),
+  E('la_mendes','p','politics',1944,1988, -10.65,-68.50,'Xapuri, Brazil','Chico Mendes','The rubber tapper learns to read at eighteen and stands with his people in front of the chainsaws; a rancher’s son shoots him at his back door. Protected forests now carry his name.'),
+  E('la_lula','p','politics',1945,2026, -8.77,-36.62,'Caetés, Brazil','Lula da Silva','He shines shoes, loses a finger in a press and leads the metalworkers’ strikes; as president he lifts millions out of poverty, goes to prison and, once the verdict is quashed, wins again in 2022.'),
+  E('la_monte_verde','e','exploration',-12500,-12500, -41.50,-73.20,'Monte Verde, Chile','Monte Verde','Under a layer of peat lie tent pegs, medicinal plants and a child’s footprint; the camp is thought to be 14,500 years old and overturns the old picture of how the Americas were settled.'),
+  E('la_manos','e','culture',-7300,700, -47.15,-70.66,'Cueva de las Manos, Argentina','The Cave of Hands','In a canyon in Patagonia people spray paint through bone tubes around their hands; more than 800 wave from the rock, almost all of them left hands, because the right one held the tube.'),
+  E('la_chinchorro','e','religion',-5000,-1500, -18.50,-70.18,'Azapa Valley, Chile','The Chinchorro mummies','Fishing folk on the edge of the Atacama preserve their dead, children and unborn babies too, with clay, reeds and masks, 2,000 years before the Egyptians.'),
+  E('la_francia','p','politics',1766,1840, -25.28,-57.64,'Asunción, Paraguay','Doctor Francia','Paraguay’s “Supreme” seals off the country and forbids Spaniards to marry one another; no one starves and no one may contradict. The man who trusts nobody rolls his cigars himself.'),
+  E('la_san_martin','p','war',1778,1850, -29.47,-56.82,'Yapeyú, Argentina','José de San Martín','He leads 5,000 men and 10,000 mules over the Andes and frees Chile and Peru; after a talk with Bolívar behind closed doors he gives up all power and sails to Europe.'),
+  E('la_desert_campaign','e','war',1878,1885, -39.29,-65.66,'Choele Choel, Argentina','Conquest of the Desert','General Roca’s “desert” is inhabited: his army kills or drives out Mapuche and Tehuelche and shares out the land among a few; captured families are given away as servants in Buenos Aires.'),
+  E('la_selknam','e','disaster',1880,1910, -53.79,-67.70,'Tierra del Fuego, Argentina','Selk’nam genocide','Sheep farmers want Tierra del Fuego and pay hunters for each pair of ears; disease in the missions does the rest. Of about 4,000 people a few hundred remain, but their descendants are still here.'),
+  E('la_tango','e','culture',1880,1935, -34.635,-58.363,'Buenos Aires, Argentina','Tango','In the yards and brothels of the port immigrants and Afro-Argentines mix their homesickness into a dance; respectable families are horrified until Paris goes mad for it, and Gardel gives it a voice.'),
+  E('la_mistral','p','culture',1889,1957, -30.03,-70.71,'Vicuña, Chile','Gabriela Mistral','The village teacher who had little schooling herself writes of lost love and other women’s children; in 1945 she is the first Latin American to win the Nobel Prize in Literature.'),
+  E('la_borges','p','culture',1899,1986, -34.60,-58.38,'Buenos Aires, Argentina','Jorge Luis Borges','He writes of endless libraries, mirrors and labyrinths; just as he becomes director of the National Library he goes blind, and speaks of God’s irony in giving him books and night at once.'),
+  E('la_neruda','p','culture',1904,1973, -36.14,-71.82,'Parral, Chile','Pablo Neruda','The railwayman’s son writes love poems millions know by heart, flees over the Andes on horseback as a communist and wins the Nobel Prize; he dies twelve days after the coup.'),
+  E('la_peron','p','politics',1895,1974, -35.18,-59.09,'Lobos, Argentina','Juan Perón','Workers carry the imprisoned colonel to power; he gives them holidays and pensions, shuts down newspapers and shelters Nazis. Three times president, and every party argues over him still.'),
+  E('la_evita','p','politics',1919,1952, -34.998,-61.03,'Los Toldos, Argentina','Eva Perón','The poor girl from the pampas becomes an actress and then “Evita”, who hands out sewing machines and wins women the vote; she dies at 33, and her embalmed body goes on a sixteen-year odyssey.'),
+  E('la_world_cup','e','culture',1930,1930, -34.894,-56.153,'Montevideo, Uruguay','The first World Cup','Only four teams make the long voyage from Europe; in the final each side insists on its own ball, so they change at half-time, and Uruguay beats Argentina 4–2.'),
+  E('la_chaco_war','e','war',1932,1935, -22.78,-59.93,'Boquerón, Paraguay','Chaco War','Bolivia and Paraguay fight over a thorny wilderness in which oil is suspected; more soldiers die of thirst and disease than of bullets, about 100,000 in all. Oil is hardly found.'),
+  E('la_stroessner','e','politics',1954,1989, -25.30,-57.63,'Asunción, Paraguay','Stroessner’s Paraguay','For 35 years the general has himself re-elected under a state of siege and gives Nazis like Mengele a passport; in 1992 a lawyer finds the secret police’s “archive of terror” in a police station.'),
+  E('la_valdivia_quake','e','disaster',1960,1960, -39.81,-73.24,'Valdivia, Chile','The strongest earthquake ever','For ten minutes the ground heaves at magnitude 9.5; the sea draws back and returns as a wall, and the wave kills people even in Hawaii and Japan.'),
+  E('la_allende','p','politics',1908,1973, -33.05,-71.62,'Valparaíso, Chile','Salvador Allende','The doctor becomes the first Marxist elected president in Latin America; he gives children milk and takes over the copper mines. While jets bomb his palace he says goodbye on the radio.'),
+  E('la_chile_coup','e','politics',1973,1990, -33.443,-70.654,'Santiago, Chile','Pinochet’s dictatorship','Tanks roll on 11 September, stadiums become prisons, and the singer Víctor Jara is murdered; more than 3,000 people are killed. In 1988 the general loses his own referendum.'),
+  E('la_dirty_war','e','disaster',1976,1983, -34.538,-58.464,'Buenos Aires, Argentina','Argentina’s disappeared','The junta drugs prisoners and throws them from aircraft into the sea; mothers in white headscarves walk round the square every Thursday, and grandmothers still search for stolen babies.'),
+  E('la_falklands','e','war',1982,1982, -51.70,-57.85,'Stanley, Falkland Islands','Falklands War','Argentina’s junta occupies the windswept islands, and Thatcher sends a fleet; after 74 days and 907 dead the British flag flies again. The generals fall, and the claim remains.'),
+  E('la_mujica','p','politics',1935,2025, -34.90,-56.19,'Montevideo, Uruguay','José “Pepe” Mujica','The guerrilla spends almost fifteen years in prison, partly at the bottom of a well; as president he gives most of his salary away, drives an old Beetle and grows flowers.'),
+  E('la_maradona','p','culture',1960,2020, -34.70,-58.39,'Lanús, Argentina','Diego Maradona','From the mud of Villa Fiorito to the World Cup: in 1986 he scores against England within four minutes with the “hand of God” and with the goal of the century. Fame and cocaine destroy him.'),
+  E('la_francis','p','religion',1936,2025, -34.63,-58.46,'Buenos Aires, Argentina','Pope Francis','The former bouncer and chemist from Flores rides the metro as archbishop; in 2013 he becomes the first pope from the Americas, moves into a guest house and washes prisoners’ feet.'),
+  E('la_argentina_2001','e','politics',2001,2002, -34.609,-58.37,'Buenos Aires, Argentina','Argentina goes bankrupt','The banks freeze the savings, and people bang pots in the streets; the president flees by helicopter, five men hold the office in under two weeks, and half the country slides into poverty.'),
+  E('la_green_tide','e','politics',2015,2020, -34.61,-58.392,'Buenos Aires, Argentina','Ni una menos and the green scarves','After the murder of a pregnant 14-year-old hundreds of thousands shout: not one woman less; the green scarves spread across the continent, and in 2020 Argentina legalises abortion.'),
   ];
 
   /* ── travel paths & source notes (attached by id) ─────────────── */
@@ -2921,6 +3063,9 @@
   byId.trail_of_tears.path = [[35.15,-84.84],[36.16,-86.78],[37.07,-88.60],[37.31,-89.52],[37.95,-91.77],[35.92,-94.97]];
   byId.cn_xuanzang.path = [[34.27,108.87],[36.06,103.83],[40.14,94.66],[42.86,89.53],[41.72,82.96],[42.80,75.20],[39.65,66.96],[36.76,66.90],[34.83,67.82],[33.75,72.83],[34.08,74.80],[27.05,79.92],[25.14,85.44],[16.50,80.60],[25.14,85.44],[33.75,72.83],[39.47,75.99],[37.11,79.92],[40.14,94.66],[34.27,108.87]];
   byId.cn_long_march.path = [[25.88,116.03],[25.93,110.68],[27.73,106.93],[25.60,103.80],[29.91,102.23],[32.30,103.20],[34.30,104.00],[36.92,108.18],[36.60,109.49]];
+  byId.la_orellana.path = [[-0.23,-78.52],[-0.46,-76.99],[-3.75,-73.25],[-4.21,-69.94],[-3.12,-60.02],[-2.42,-54.71],[-0.10,-50.20],[10.80,-64.00]];
+  byId.la_san_martin.path = [[-32.89,-68.84],[-32.60,-70.35],[-32.98,-70.68],[-33.45,-70.67],[-33.05,-71.62],[-13.84,-76.25],[-12.05,-77.04],[-2.19,-79.89]];
+  byId.la_humboldt.path = [[10.46,-64.18],[10.49,-66.88],[1.92,-67.06],[8.12,-63.55],[23.13,-82.38],[10.40,-75.50],[4.71,-74.07],[-0.23,-78.52],[-1.47,-78.82],[-12.05,-77.04],[-2.19,-79.89],[16.85,-99.90],[19.43,-99.13],[23.13,-82.38],[39.95,-75.17]];
 
   byId.pereiaslav.src = 'Encyclopedia of Ukraine; Magocsi, “A History of Ukraine”.';
   byId.holodomor.src = 'Demographic scholarship 3.5–5M+ (Rudnytsky et al.); recognized as genocide by Ukraine and many states.';
@@ -3086,6 +3231,40 @@
   byId.so_mozambique_war.src = 'Between 600,000 and a million people died, most of hunger.';
   byId.so_gukurahundi.src = 'A church commission documented several thousand dead; 20,000 is the figure most often given.';
   byId.so_aids.src = 'Harvard researchers reckon that the delay cost more than 330,000 lives between 2000 and 2005.';
+  byId.la_moctezuma.src = 'The Spaniards blamed stones thrown from the crowd, Indigenous accounts the Spaniards; his year of birth is estimated.';
+  byId.la_malinche.src = 'Her dates are estimates.';
+  byId.la_epidemics.src = 'How many lived there before 1519 is disputed; estimates of the loss range up to 90 percent.';
+  byId.la_guadalupe.src = 'The first detailed accounts were printed only in 1648 and 1649.';
+  byId.la_sor_juana.src = 'Some researchers put her birth in 1651.';
+  byId.la_tlatelolco.src = 'Officially about 26 to 30 dead; most estimates speak of 200 to 300 or more.';
+  byId.la_drug_war.src = 'The state register lists more than 130,000 missing people in March 2026.';
+  byId.la_popol_vuh.src = 'The original is lost; a friar’s copy from about 1701 survives.';
+  byId.la_matanza.src = 'Estimates range from 10,000 to 40,000 dead.';
+  byId.la_guatemala_war.src = 'A UN-backed truth commission found that 83 percent of identified victims were Maya and 93 percent of the abuses were the work of the state.';
+  byId.la_salvador_war.src = 'About 75,000 people died; a UN commission blamed the state side for some 85 percent of the acts of violence.';
+  byId.la_panama_1989.src = 'Estimates of civilian dead range from about 200 to over 2,000.';
+  byId.la_bukele.src = 'Human rights groups count hundreds of deaths in custody.';
+  byId.la_haiti_debt.src = 'The sum was later cut to 90 million; the New York Times put the total payments at about 560 million of today’s dollars.';
+  byId.la_war_1898.src = 'A US naval study of 1976 considers an internal coal fire the likely cause of the explosion.';
+  byId.la_parsley.src = 'Estimates range from a few thousand to more than 20,000 dead.';
+  byId.la_duvalier.src = 'About 30,000 people are thought to have been murdered.';
+  byId.la_haiti_2010.src = 'Estimates range from about 100,000 to 316,000 dead.';
+  byId.la_putumayo.src = 'About 30,000 dead are usually given; estimates vary widely.';
+  byId.la_banana_massacre.src = 'The general admitted 47 dead; other estimates go beyond 1,000.';
+  byId.la_bogotazo.src = 'About 200,000 dead are usually given.';
+  byId.la_farc.src = 'A truth commission counts about 450,000 killed between 1985 and 2018, nearly half of them by paramilitaries.';
+  byId.la_pachacuti.src = 'His dates rest on later chronicles and are uncertain.';
+  byId.la_guaman_poma.src = 'His dates are estimates.';
+  byId.la_yungay.src = 'The earthquake killed about 70,000 people in all.';
+  byId.la_shining_path.src = 'The truth commission estimated 69,000 dead; it blamed Shining Path for 54 percent.';
+  byId.la_capivara.src = 'Claims that people lived here far more than 20,000 years ago are disputed.';
+  byId.la_aleijadinho.src = 'His year of birth is disputed, and little about his illness is certain.';
+  byId.la_triple_alliance.src = 'Estimates of Paraguay’s losses range from under 20 to almost 70 percent of the population.';
+  byId.la_brazil_dictatorship.src = 'A truth commission named 434 dead and missing and thousands of Indigenous victims.';
+  byId.la_monte_verde.src = 'A study in Science of March 2026 dates the site to 4,200–8,200 years ago; the excavators firmly disagree.';
+  byId.la_neruda.src = 'Whether he was poisoned is still disputed.';
+  byId.la_valdivia_quake.src = 'Estimates for Chile range from about 1,000 to 6,000 dead.';
+  byId.la_dirty_war.src = 'About 9,000 cases are documented; human rights groups speak of 30,000.';
   
   /* tag assignments (generated by _tmp_tags/tags_assign.ps1 - do not hand-edit) */
   const TAGGED = {
@@ -3751,6 +3930,44 @@
     'so_mozambique_war': ['war'],
     'so_namibia': ['independence'],
     'so_cabo_delgado': ['war'],
+    'la_us_mexican_war': ['war'],
+    'la_caste_war': ['uprising'],
+    'la_puebla': ['battle'],
+    'la_zapatistas': ['uprising'],
+    'la_drug_war': ['war'],
+    'la_walker': ['war'],
+    'la_matanza': ['uprising'],
+    'la_guatemala_1954': ['cold_war'],
+    'la_guatemala_war': ['genocide'],
+    'la_football_war': ['war'],
+    'la_sandinistas': ['revolution', 'cold_war'],
+    'la_salvador_war': ['war', 'cold_war'],
+    'la_panama_1989': ['war'],
+    'la_santo_domingo': ['founding'],
+    'la_maroons': ['war'],
+    'la_war_1898': ['war'],
+    'la_bay_of_pigs': ['war', 'cold_war'],
+    'la_grenada': ['war', 'cold_war'],
+    'la_orellana': ['journey'],
+    'la_saamaka': ['treaty'],
+    'la_humboldt': ['journey'],
+    'la_boyaca': ['battle'],
+    'la_ayacucho': ['battle', 'independence'],
+    'la_thousand_days': ['war'],
+    'la_farc': ['war'],
+    'la_war_pacific': ['war'],
+    'la_bolivia_1952': ['revolution'],
+    'la_shining_path': ['war'],
+    'la_cabral': ['journey'],
+    'la_triple_alliance': ['war'],
+    'la_canudos': ['war'],
+    'la_brazil_dictatorship': ['cold_war'],
+    'la_monte_verde': ['journey'],
+    'la_desert_campaign': ['war'],
+    'la_selknam': ['genocide'],
+    'la_chaco_war': ['war'],
+    'la_chile_coup': ['cold_war'],
+    'la_falklands': ['war'],
   };
   for (const en of ENTRIES) if (TAGGED[en.id]) en.tags = TAGGED[en.id];
 
