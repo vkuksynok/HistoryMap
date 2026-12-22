@@ -139,7 +139,7 @@
       edVisibleIn: 'Show in languages',
       edMissingName: 'No name for: {langs} — add a name or uncheck those languages',
       edHiddenBadge: 'hidden in {lang}',
-      closeTitle: 'Close', closeEscTitle: 'Close (Esc)'
+      closeTitle: 'Close', collapseTitle: 'Collapse', expandTitle: 'Expand', closeEscTitle: 'Close (Esc)'
     },
 
     uk: {
@@ -261,7 +261,7 @@
       edVisibleIn: 'Показувати мовами',
       edMissingName: 'Немає назви для: {langs} — додайте назву або зніміть ці мови',
       edHiddenBadge: 'приховано для {lang}',
-      closeTitle: 'Закрити', closeEscTitle: 'Закрити (Esc)'
+      closeTitle: 'Закрити', collapseTitle: 'Згорнути', expandTitle: 'Розгорнути', closeEscTitle: 'Закрити (Esc)'
     },
 
     de: {
@@ -383,7 +383,7 @@
       edVisibleIn: 'Anzeigen in Sprachen',
       edMissingName: 'Kein Name für: {langs} — Namen ergänzen oder diese Sprachen abwählen',
       edHiddenBadge: 'ausgeblendet in {lang}',
-      closeTitle: 'Schließen', closeEscTitle: 'Schließen (Esc)'
+      closeTitle: 'Schließen', collapseTitle: 'Einklappen', expandTitle: 'Ausklappen', closeEscTitle: 'Schließen (Esc)'
     },
 
     es: {
@@ -505,7 +505,7 @@
       edVisibleIn: 'Mostrar en idiomas',
       edMissingName: 'Falta nombre para: {langs} — añade un nombre o desmarca esos idiomas',
       edHiddenBadge: 'oculto en {lang}',
-      closeTitle: 'Cerrar', closeEscTitle: 'Cerrar (Esc)'
+      closeTitle: 'Cerrar', collapseTitle: 'Contraer', expandTitle: 'Expandir', closeEscTitle: 'Cerrar (Esc)'
     },
 
     pt: {
@@ -627,7 +627,7 @@
       edVisibleIn: 'Mostrar em idiomas',
       edMissingName: 'Falta nome para: {langs} — acrescente um nome ou desmarque esses idiomas',
       edHiddenBadge: 'oculto em {lang}',
-      closeTitle: 'Fechar', closeEscTitle: 'Fechar (Esc)'
+      closeTitle: 'Fechar', collapseTitle: 'Recolher', expandTitle: 'Expandir', closeEscTitle: 'Fechar (Esc)'
     },
 
     sv: {
@@ -749,7 +749,7 @@
       edVisibleIn: 'Visa på språk',
       edMissingName: 'Namn saknas för: {langs} — lägg till ett namn eller avmarkera språken',
       edHiddenBadge: 'dold på {lang}',
-      closeTitle: 'Stäng', closeEscTitle: 'Stäng (Esc)'
+      closeTitle: 'Stäng', collapseTitle: 'Fäll ihop', expandTitle: 'Fäll ut', closeEscTitle: 'Stäng (Esc)'
     },
 
     fi: {
@@ -871,7 +871,7 @@
       edVisibleIn: 'Näytä kielillä',
       edMissingName: 'Nimi puuttuu: {langs} — lisää nimi tai poista kyseiset kielet',
       edHiddenBadge: 'ei näy kielellä {lang}',
-      closeTitle: 'Sulje', closeEscTitle: 'Sulje (Esc)'
+      closeTitle: 'Sulje', collapseTitle: 'Pienennä', expandTitle: 'Laajenna', closeEscTitle: 'Sulje (Esc)'
     },
 
     fr: {
@@ -993,7 +993,7 @@
       edVisibleIn: 'Visible dans les langues',
       edMissingName: 'Nom manquant pour : {langs} — ajoutez un nom ou décochez ces langues',
       edHiddenBadge: 'masqué en {lang}',
-      closeTitle: 'Fermer', closeEscTitle: 'Fermer (Échap)'
+      closeTitle: 'Fermer', collapseTitle: 'Réduire', expandTitle: 'Développer', closeEscTitle: 'Fermer (Échap)'
     },
 
     it: {
@@ -1115,7 +1115,7 @@
       edVisibleIn: 'Visibile nelle lingue',
       edMissingName: 'Nome mancante per: {langs} — aggiungi un nome o deseleziona quelle lingue',
       edHiddenBadge: 'nascosto in {lang}',
-      closeTitle: 'Chiudi', closeEscTitle: 'Chiudi (Esc)'
+      closeTitle: 'Chiudi', collapseTitle: 'Comprimi', expandTitle: 'Espandi', closeEscTitle: 'Chiudi (Esc)'
     },
 
     no: {
@@ -1237,7 +1237,7 @@
       edVisibleIn: 'Vis på språk',
       edMissingName: 'Navn mangler for: {langs} — legg til et navn eller fjern avmerkingen for disse språkene',
       edHiddenBadge: 'skjult på {lang}',
-      closeTitle: 'Lukk', closeEscTitle: 'Lukk (Esc)'
+      closeTitle: 'Lukk', collapseTitle: 'Skjul', expandTitle: 'Vis', closeEscTitle: 'Lukk (Esc)'
     },
 
     da: {
@@ -1359,7 +1359,7 @@
       edVisibleIn: 'Vis på sprog',
       edMissingName: 'Intet navn til: {langs} — tilføj et navn eller fjern markeringen af disse sprog',
       edHiddenBadge: 'skjult på {lang}',
-      closeTitle: 'Luk', closeEscTitle: 'Luk (Esc)'
+      closeTitle: 'Luk', collapseTitle: 'Fold sammen', expandTitle: 'Fold ud', closeEscTitle: 'Luk (Esc)'
     }
   };
 

@@ -634,7 +634,7 @@
 
   // the list sheet: picking an entry closes it so the popup sheet is visible
   $('list').addEventListener('click', (ev) => {
-    if (isM() && ev.target.closest('.li')) $('sidepanel').classList.add('closed');
+    if (isM() && ev.target.closest('.li') && !$('sidepanel').classList.contains('closed')) $('btnPanel').click();
   });
   // selecting an entry scrolls its list row into view (app.js); while the
   // sheet is closed that row sits below the map, and the browser would
@@ -730,7 +730,9 @@
     if (!isM()) return flyTo(lat, lon, zoom, dur);
     const n = PROJ.fromLatLon(lat, lon);
     const z = clamp(zoom, map._minZoom(), 7);
-    const lift = map.container.clientHeight * 0.2 / (256 * Math.pow(2, z));
+    const pp = $('popup');                 // centre the pin in what the sheet leaves free
+    const sheet = pp.classList.contains('open') ? pp.offsetHeight + 8 : 0;
+    const lift = sheet / 2 / (256 * Math.pow(2, z));
     map.setView(n.nx, n.ny + lift, z, true, dur || 900);
   };
 

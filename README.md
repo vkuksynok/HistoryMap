@@ -96,13 +96,15 @@ directly from disk (file://), but a local server is faster and smoother.
 - **Contemporaries** — open any *figure* and press ✨ Contemporaries: the
   window slides to cover their lifetime and the map shows exactly the people
   who shared the planet with them (Michelangelo and Columbus while Leonardo
-  painted). Esc or the ✨ button exits.
+  painted). The card folds into a small strip in the map corner so it hides no
+  pins; click the strip to read it. Esc or the ✨ button exits.
 - **Search** — the box top-right filters the current window *and* offers an
   all-time dropdown: pick (or press Enter) to jump straight to any entry,
   any millennium.
 - **Side panel** — lists everything visible in the current window; filter by
   category chips, Events/Figures toggles, and the search box (also searches
-  descriptions and places).
+  descriptions and places). On wide screens it is docked beside the map; 📋
+  hides it, and the choice is remembered.
 - **Keyboard** — ← / → nudge time, Shift+← / → a full window, Home/End jump
   to the era edges, Space play, +/− zoom, Esc closes the popup and exits
   contemporaries mode.
@@ -129,8 +131,9 @@ time bar is rebuilt as three layers that all drive the same time window:
   pick a window span or jump to a whole period.
 
 The header is one row (🔍 search · 📋 list · ☰ tours/share/language/help),
-the entry popup and the list are bottom sheets, and on touch screens the
-first tap on a pile of pins fans it out — the next tap picks one.
+the entry popup and the list are bottom sheets (tap the popup's header to fold
+it), and on touch screens the first tap on a pile of pins fans it out — the
+next tap picks one.
 
 ## Data
 

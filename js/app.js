@@ -30,6 +30,7 @@
     clusterEls: new Map(),                // cell key -> cluster bubble el
     markerCell: new Map(),                // marker id -> cell key (for hover sync)
     contemp: null,                        // anchor figure for contemporaries mode
+    mini: false,                          // popup collapsed to its header strip
     fan: null,                            // active hover fan-out ({ids, els, timer})
     lastListRender: 0,
     listDirty: true,
@@ -124,7 +125,21 @@
     }
   } catch (e) { /* ignore */ }
 
-  if (matchMedia('(max-width: 980px)').matches) $('sidepanel').classList.add('closed');
+  // small screens: the list is a sheet over the map, so it always starts closed;
+  // on wide ones the panel is docked beside the map and keeps its last state
+  const NARROW = matchMedia('(max-width: 980px)');
+  let panelClosed = NARROW.matches;
+  try { panelClosed = panelClosed || localStorage.getItem('histmap.panel') === 'closed'; } catch (e) { /* storage blocked */ }
+  setPanel(!panelClosed);
+
+  function setPanel(open) {
+    $('sidepanel').classList.toggle('closed', !open);
+    syncDock();
+  }
+  // #main.docked narrows the map to the area beside the panel (style.css)
+  function syncDock() {
+    $('main').classList.toggle('docked', !$('sidepanel').classList.contains('closed'));
+  }
 
   buildChips();
   buildPeriodSel();
@@ -460,6 +475,12 @@
     }
   }
 
+  /* a closed panel is parked outside #main: scrolling to one of its rows
+   * would scroll #main itself and push the map out of view */
+  function revealRow(li) {
+    if (!$('sidepanel').classList.contains('closed')) li.scrollIntoView({ block: 'nearest' });
+  }
+
   /* list ⇄ marker hover sync */
   function hoverSync(id, on) {
     if (recentTouch()) return;             // a tap's emulated mouseenter/leave is not a hover
@@ -474,7 +495,7 @@
     const li = document.querySelector('.li[data-id="' + id + '"]');
     if (li) {
       li.classList.toggle('hl', on);
-      if (on) li.scrollIntoView({ block: 'nearest' });
+      if (on) revealRow(li);
     }
   }
 
@@ -599,12 +620,9 @@
     updateStackBadges();
     renderList();
     const li = document.querySelector(`.li[data-id="${CSS.escape(en.id)}"]`);
-    if (li) li.scrollIntoView({ block: 'nearest' });
+    if (li) revealRow(li);
     openPopup(en);
     if (fly) map.flyTo(en.lat, en.lon, Math.max(map.zoom, FLY_ZOOM));
-    // on a phone the list is a sheet that would cover the map and the popup
-    if ($('sidepanel').classList.contains('closed') && !document.documentElement.classList.contains('m'))
-      $('sidepanel').classList.remove('closed');
   }
 
   function openPopup(en) {
@@ -643,7 +661,9 @@
          <span class="pp-ic" style="background:${cat.color}22;color:${cat.color}">${en.t === 'p' ? '👤' : cat.icon}</span>
          <span class="pp-t"><b>${esc(entryName(en))}</b>
            <small>${yearsLabel(en)} · ${esc(entryPlace(en))} · ${esc(catLabel(cat))}</small></span>
-         <button class="pp-x" title="${t('closeTitle')}">×</button>
+         ${S.contemp ? `<button class="pp-x pp-exit" title="${t('exitContemporaries').replace('✨ ', '')}">✨</button>` : ''}
+         <button class="pp-x pp-fold"></button>
+         <button class="pp-x pp-close" title="${t('closeTitle')}">×</button>
        </div>
        ${tagChips ? `<div class="pp-tags">${tagChips}</div>` : ''}
        <p class="pp-desc">${esc(entryDesc(en))}</p>
@@ -651,21 +671,49 @@
        <div class="pp-foot">${extra}${en.t === 'p' ?
          `<button class="pp-ctmp">${S.contemp && S.contemp.id === en.id ? t('exitContemporaries') : t('contemporaries')}</button>` : ''}<button class="pp-zoom">${t('zoomTo')}</button></div>`;
     $('popup').classList.add('open');
-    $('popup').querySelector('.pp-x').onclick = closePopup;
+    $('popup').classList.toggle('docked', !!S.contemp);
+    $('popup').scrollTop = 0;
+    $('popup').querySelector('.pp-close').onclick = closePopup;
+    const exitBtn = $('popup').querySelector('.pp-exit');
+    if (exitBtn) exitBtn.onclick = exitContemp;
+    $('popup').querySelector('.pp-head').onclick = (ev) => {
+      if (!canFold() || ev.target.closest('.pp-close, .pp-exit')) return;
+      S.mini = !S.mini;
+      syncMini();
+    };
+    syncMini();
     const ctmpBtn = $('popup').querySelector('.pp-ctmp');
     if (ctmpBtn) ctmpBtn.onclick = () => toggleContemp(en);
     $('popup').querySelector('.pp-zoom').onclick = () => map.flyTo(en.lat, en.lon, Math.max(map.zoom, FLY_ZOOM));
     positionPopup();
   }
 
+  /* the popup can fold down to its header strip where it would otherwise
+   * hide pins: on phones (bottom sheet) and in contemporaries mode */
+  const canFold = () => !!S.contemp || document.documentElement.classList.contains('m');
+  function syncMini() {
+    const pp = $('popup'), b = pp.querySelector('.pp-fold');
+    pp.classList.toggle('mini', S.mini);
+    if (!b) return;
+    b.textContent = S.mini ? '▴' : '▾';
+    b.title = t(S.mini ? 'expandTitle' : 'collapseTitle');
+    b.setAttribute('aria-expanded', String(!S.mini));
+  }
+
+  function exitContemp() {
+    S.contemp = null;
+    S.mini = false;
+    onTimeChange(true);
+    if (S.selected) openPopup(S.selected);
+  }
+
   /* ── contemporaries: show every figure whose life overlapped the
    * anchor's — the window slides to cover their lifetime ────────── */
   function toggleContemp(en) {
-    if (S.contemp && S.contemp.id === en.id) S.contemp = null;
-    else {
-      S.contemp = en;
-      timeline.setWindow((en.y0 + en.y1) / 2, Math.min(800, Math.max(60, en.y1 - en.y0 + 40)));
-    }
+    if (S.contemp && S.contemp.id === en.id) { exitContemp(); return; }
+    S.contemp = en;
+    S.mini = true;                         // the map is the point here — keep the card out of its way
+    timeline.setWindow((en.y0 + en.y1) / 2, Math.min(800, Math.max(60, en.y1 - en.y0 + 40)));
     onTimeChange(true);
     openPopup(en);
     if (S.contemp) {
@@ -695,6 +743,7 @@
   function positionPopup() {
     const pp = $('popup');
     if (!pp.classList.contains('open') || !S.selected) return;
+    if (S.contemp) return;                 // docked in the map corner by CSS
     const el = S.markerEls.get(S.selected.id);
     if (!el) return;
     const r = el.getBoundingClientRect();
@@ -714,7 +763,7 @@
     S.selected = null;
     timeline.selected = null;
     timeline.draw();
-    if (S.contemp) { S.contemp = null; onTimeChange(true); }
+    if (S.contemp) { S.contemp = null; S.mini = false; onTimeChange(true); }
     for (const [, el] of S.markerEls) el.classList.remove('sel');
     updateClusters();
     updateStackBadges();
@@ -974,7 +1023,6 @@
       case '+': case '=': map.zoomBy(0.6); break;
       case '-': case '_': map.zoomBy(-0.6); break;
       case 'Escape':
-        if (S.contemp) { S.contemp = null; onTimeChange(true); }
         closePopup(); stopTour(); $('help').classList.remove('open');
         break;
     }
@@ -982,7 +1030,12 @@
 
   /* ══ misc UI ═════════════════════════════════════════════════ */
 
-  $('btnPanel').onclick = () => $('sidepanel').classList.toggle('closed');
+  $('btnPanel').onclick = () => {
+    const open = $('sidepanel').classList.contains('closed');
+    setPanel(open);
+    if (NARROW.matches) return;            // the sheet's state is not worth remembering
+    try { localStorage.setItem('histmap.panel', open ? 'open' : 'closed'); } catch (e) { /* storage blocked */ }
+  };
   $('btnHelp').onclick = () => $('help').classList.add('open');
   $('helpClose').onclick = () => $('help').classList.remove('open');
   $('help').addEventListener('click', (ev) => { if (ev.target === $('help')) $('help').classList.remove('open'); });

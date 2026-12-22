@@ -136,7 +136,7 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
 
 /* ═══ map ═════════════════════════════════════════════════════════ */
 
-#main { position: relative; overflow: hidden; }
+#main { position: relative; overflow: hidden; overflow: clip; }   /* clip: not even scripts can scroll it */
 #map { position: absolute; inset: 0; background: #04060a; }
 
 .tilemap { position: absolute; inset: 0; touch-action: none; overflow: hidden; }
@@ -308,6 +308,21 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
 }
 #sidepanel.closed { transform: translateX(calc(100% + 70px)); opacity: 0; }
 
+/* wide screens: the open panel sits beside the map, not on top of it — the
+   map cannot pan past the world's edge, so an overlay would permanently hide
+   the Far East */
+@media (min-width: 981px) {
+  #sidepanel {
+    top: 0; right: 0;
+    height: 100%;
+    border-width: 0 0 0 1px;
+    border-radius: 0;
+  }
+  #main.docked #map, #main.docked::after { right: 320px; }
+  #main.docked #maptools { right: 334px; }
+  #main.docked #hint { left: calc(50% - 160px); }
+}
+
 #chips {
   display: flex; flex-wrap: wrap; gap: 5px;
   padding: 10px;
@@ -398,6 +413,26 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
   background: #131a26;
 }
 .pp-x:hover { background: #1d2634; color: #fff; }
+
+/* fold / exit buttons — only where the popup can fold (canFold in app.js) */
+.pp-fold { display: none; }
+#popup.docked .pp-fold, html.m .pp-fold { display: block; }
+#popup.docked .pp-head, html.m .pp-head { cursor: pointer; }
+
+/* contemporaries mode: the card leaves its pin for the map corner */
+#popup.docked {
+  left: 12px !important; top: auto !important; bottom: 30px;
+  max-height: calc(100% - 60px);
+  overflow-y: auto;
+  transform: none !important;
+}
+#popup.docked.mini, html.m #popup.mini { padding: 7px 10px; }
+#popup.docked.mini > :not(.pp-head), html.m #popup.mini > :not(.pp-head) { display: none; }
+#popup.docked.mini .pp-head, html.m #popup.mini .pp-head { align-items: center; }
+#popup.docked.mini .pp-t :is(b, small), html.m #popup.mini .pp-t :is(b, small) {
+  display: block;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
 
 .pp-desc { margin: 10px 0; font-size: 12.5px; color: #c4cedd; line-height: 1.55; }
 .pp-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
@@ -1086,7 +1121,7 @@ html.m #popup {
   left: 8px !important; right: 8px;
   top: auto !important; bottom: 8px;
   width: auto; max-width: none;
-  max-height: 48%;
+  max-height: 42%;
   overflow-y: auto;
   overscroll-behavior: contain;
   border-radius: 14px;

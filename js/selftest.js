@@ -737,11 +737,60 @@
         const tags = [...document.querySelectorAll('#popup .pp-tag')].map(x => x.textContent.trim());
         assert(tags.some(x => x.toLowerCase().includes('napoleonic')), 'napoleonic badge, got: ' + tags.join(' | '));
         assert(tags.some(x => x.toLowerCase().includes('siege')), 'siege badge, got: ' + tags.join(' | '));
-        document.querySelector('#popup .pp-x').click();
+        document.querySelector('#popup .pp-close').click();
       } finally {
         I18N.setLang(prev, false);
       }
       A.timeline.setWindow(1500, 100);
+    });
+    t('app: the side panel never covers the map on wide screens', () => {
+      if (innerWidth <= 980) return;
+      const A = window.__atlas, sp = document.getElementById('sidepanel');
+      const wasClosed = sp.classList.contains('closed');
+      const width = () => document.getElementById('map').clientWidth;
+      if (wasClosed) document.getElementById('btnPanel').click();
+      const open = width();
+      document.getElementById('btnPanel').click();
+      const closed = width();
+      A.timeline.setWindow(1793, 4);
+      A.selectEntry(ENTRIES.find(e => e.id === 'nb_toulon'), false);
+      const stayed = sp.classList.contains('closed');
+      A.closePopup();
+      if (!wasClosed) document.getElementById('btnPanel').click();
+      A.timeline.setWindow(1500, 100);
+      assert(closed - open === sp.offsetWidth, 'map narrows by the panel width: ' + open + ' / ' + closed);
+      assert(stayed, 'selecting a pin must not reopen a closed panel');
+    });
+    t('app: selecting with the panel closed does not scroll the map away', () => {
+      const A = window.__atlas, main = document.getElementById('main');
+      const wasClosed = document.getElementById('sidepanel').classList.contains('closed');
+      if (!wasClosed) document.getElementById('btnPanel').click();
+      A.timeline.setWindow(1793, 60);
+      A.selectEntry(ENTRIES.find(e => e.id === 'nb_toulon'), false);
+      const off = document.getElementById('map').getBoundingClientRect().top - main.getBoundingClientRect().top;
+      const moved = main.scrollTop || main.scrollLeft || off;
+      A.closePopup();
+      if (!wasClosed) document.getElementById('btnPanel').click();
+      A.timeline.setWindow(1500, 100);
+      assert(!moved, '#main scrolled by ' + moved);
+    });
+    t('app: contemporaries mode folds the popup into a strip', () => {
+      const A = window.__atlas, pp = document.getElementById('popup');
+      const en = ENTRIES.find(e => e.t === 'p' && e.y0 > 1400 && e.y1 < 1800 && I18N.visibleInLang(e, I18N.lang));
+      A.timeline.setWindow((en.y0 + en.y1) / 2, 60);
+      A.selectEntry(en, false);
+      pp.querySelector('.pp-ctmp').click();
+      try {
+        assert(A.S.contemp === en && pp.classList.contains('docked'), 'popup docked');
+        assert(pp.offsetHeight < 70, 'strip height, got ' + pp.offsetHeight);
+        pp.querySelector('.pp-fold').click();
+        assert(getComputedStyle(pp.querySelector('.pp-desc')).display !== 'none', 'unfolds');
+        pp.querySelector('.pp-exit').click();
+        assert(!A.S.contemp && A.S.selected === en && !pp.classList.contains('docked'), 'exit keeps the selection');
+      } finally {
+        A.closePopup();
+        A.timeline.setWindow(1500, 100);
+      }
     });
     t('ui: tag chips relocalize on language switch', () => {
       const prev = I18N.lang;
