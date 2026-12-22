@@ -203,9 +203,7 @@
     const n = PROJ.fromLatLon(en.lat, en.lon);
     S.normCache.set(en.id, n);
     placeMarker(el, n);
-    void el.offsetWidth;                  // flush the pre-'on' style so the fade-in transition runs
-    el.classList.add('on');
-    return el;
+    return el;                            // the caller turns it 'on' (see onTimeChange)
   }
 
   function placeMarker(el, n) {
@@ -508,16 +506,27 @@
 
     const active = new Set();
     const activeObjs = [];
+    const fresh = [];                     // markers made in this pass
     for (const en of ENTRIES) {
       const inTime = en.y1 >= ws && en.y0 <= we;
       const on = inTime && passesFilters(en);
       if (on) {
         active.add(en.id);
         activeObjs.push(en);
-        if (!S.markerEls.has(en.id)) S.markerEls.set(en.id, makeMarker(en));
+        if (!S.markerEls.has(en.id)) {
+          const made = makeMarker(en);
+          S.markerEls.set(en.id, made);
+          fresh.push(made);
+        }
         const el = S.markerEls.get(en.id);
         el.classList.toggle('fresh', en.y0 >= ws);               // started inside window
       }
+    }
+    if (fresh.length) {
+      // flush the pre-'on' style once for the whole batch so the fade-in runs;
+      // a flush per marker would lay the page out again for every single pin
+      void fresh[0].offsetWidth;
+      for (const el of fresh) el.classList.add('on');
     }
     for (const [id, el] of S.markerEls) {
       if (!active.has(id)) {
@@ -537,7 +546,7 @@
     $('yearNow').textContent = fmtYear(Math.round(center));
     $('eraNow').textContent = t('era_' + eraKey(center));
     $('rangeNow').textContent = `${fmtYear(Math.round(ws))} — ${fmtYear(Math.round(we))}`;
-    const nE = [...active].filter(id => ENTRIES.find(e => e.id === id && e.t === 'e')).length;
+    const nE = activeObjs.filter(e => e.t === 'e').length;
     const nP = active.size - nE;
     $('countNow').textContent = I18N.lang === 'uk'
       ? `${nE} ${plural(nE, 'подія', 'події', 'подій')} · ${nP} ${plural(nP, 'постать', 'постаті', 'постатей')}`

@@ -16,6 +16,27 @@
   // the empire polygons and their labels (travel paths & city labels stay on).
   const SHOW_TERRITORIES = false;
 
+  // SVG path data for a route; a leg across the 180° meridian leaves the
+  // map at one edge and comes back at the other instead of crossing it all.
+  function pathData(path) {
+    const at = (lat, lon) => {
+      const n = PROJ.fromLatLon(lat, lon);
+      return n.nx.toFixed(5) + ',' + n.ny.toFixed(5);
+    };
+    let d = '', prev = null;
+    for (const [lat, lon] of path) {
+      if (prev && Math.abs(lon - prev[1]) > 180) {
+        const edge = prev[1] > 0 ? 180 : -180;
+        const run = lon + 2 * edge - prev[1];       // the short way round
+        const mid = prev[0] + (lat - prev[0]) * (edge - prev[1]) / run;
+        d += 'L' + at(mid, edge) + 'M' + at(mid, -edge);
+      }
+      d += (prev ? 'L' : 'M') + at(lat, lon);
+      prev = [lat, lon];
+    }
+    return d;
+  }
+
   class Overlay {
     constructor(worldEl) {
       this.svg = document.createElementNS(SVGNS, 'svg');
@@ -90,10 +111,7 @@
       for (const en of activeEntries) {
         if (!en.path) continue;
         live.add(en.id);
-        const pts = en.path.map(([lat, lon]) => {
-          const n = PROJ.fromLatLon(lat, lon);
-          return n.nx.toFixed(5) + ',' + n.ny.toFixed(5);
-        }).join(' ');
+        const pts = pathData(en.path);
         let rec = this.pathsOn.get(en.id);
         if (rec && rec.pts !== pts) {            // edited in the marker editor
           rec.g.remove(); rec.dot.remove();
@@ -101,8 +119,8 @@
         }
         if (!rec) {
           const cat = HIST_DATA.CATS[en.cat];
-          const g = document.createElementNS(SVGNS, 'polyline');
-          g.setAttribute('points', pts);
+          const g = document.createElementNS(SVGNS, 'path');
+          g.setAttribute('d', pts);
           g.setAttribute('class', 'ol-path');
           g.setAttribute('stroke', cat.color);
           const s0 = en.path[0];
@@ -175,5 +193,6 @@
     }
   }
 
+  Overlay.pathData = pathData;
   window.Overlay = Overlay;
 })();

@@ -615,6 +615,13 @@
       assert(document.querySelectorAll('.ol-path').length === 0, 'removed when out of window');
       A.timeline.setWindow(1500, 100);
     });
+    t('overlay: a route over the date line breaks at the map edge', () => {
+      const d = Overlay.pathData([[0, 170], [10, -170], [10, -160]]);
+      assert((d.match(/M/g) || []).length === 2, 'two pieces: ' + d);
+      const xs = d.split(/(?=M)/).map(p => p.slice(1).split('L').map(q => +q.split(',')[0]));
+      for (const p of xs) assert(Math.max(...p) - Math.min(...p) < 0.1, 'no leg across the map');
+      assert(!/M.*M/.test(Overlay.pathData([[0, 10], [10, 20]])), 'plain route stays whole');
+    });
     t('overlay: territories disabled (SHOW_TERRITORIES=false)', () => {
       assert(document.querySelectorAll('.ol-terr').length === 0, 'no polygons expected');
     });
