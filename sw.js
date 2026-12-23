@@ -1,5 +1,5 @@
 /* service worker — offline cache for the History Atlas */
-const SHELL = 'histmap-shell-v40';
+const SHELL = 'histmap-shell-v41';
 const TILES = 'histmap-tiles-v1';
 const LANGS = 'histmap-langs-v1';      // translations this device has used; survives app updates
 const isLang = (path) => /\/js\/data_[a-z]{2}\.js$/.test(path);

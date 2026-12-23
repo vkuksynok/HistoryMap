@@ -413,6 +413,7 @@ html.ready #main::before { content: none; }
 #popup { scrollbar-width: thin; scrollbar-color: #3a4a63 transparent; }
 #popup.open { opacity: 1; pointer-events: auto; }
 #popup.below { transform: translate(-50%, 0); }
+#popup.side { transform: none; }          /* phone held sideways: beside the pin */
 
 .pp-head { display: flex; align-items: flex-start; gap: 10px; }
 .pp-ic {
@@ -1044,6 +1045,47 @@ html.ready #main::before { content: none; }
   #tourbar { left: 8px; right: 8px; transform: none; max-width: none; bottom: 178px; flex-wrap: wrap; }
   #toast { bottom: 192px; max-width: calc(100vw - 32px); }
   #popup { width: min(300px, calc(100vw - 24px)); }
+}
+
+/* a phone held sideways (same condition as __SHORT_MQ in index.html): one-row
+   header, tighter controls and a lower timeline leave the height to the map */
+@media (max-height: 500px) and (orientation: landscape) {
+  #topbar { flex-wrap: nowrap; gap: 10px; padding: 3px 10px; }
+  .brand { min-width: 0; }
+  .brand .title, .now-count { display: none; }
+  .logo { font-size: 20px; }
+  .now { order: 0; flex: 0 1 auto; gap: 8px; min-width: 0; overflow: hidden; }
+  .now-year { font-size: 20px; }
+  .now-meta { font-size: 11.5px; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  .tools { flex: 1 1 0; gap: 6px; }
+  #search { flex: 1; width: auto; min-width: 60px; }
+  .iconbtn, .langsw { height: 36px; }
+  .iconbtn.wide { white-space: nowrap; }
+
+  #controls { flex-wrap: nowrap; overflow-x: auto; padding: 3px 8px 2px; scrollbar-width: none; }
+  #controls::-webkit-scrollbar { display: none; }
+  #controls > * { flex: none; }
+  #controls button { padding: 6px 11px; }
+  #controls .ctl-sep, #controls .spacer { display: none; }
+  #spanLabel { white-space: nowrap; }
+
+  #maptools { top: 8px; right: 10px; }
+  #maptools button { width: 40px; height: 40px; }
+  #popup { width: min(300px, 44vw); }
+  #hint { display: none; }
+  #tourMenu { top: 46px; max-height: calc(100dvh - 56px); overflow-y: auto; }
+  #tourbar { bottom: 136px; padding: 6px 10px; flex-wrap: nowrap; }
+  #tourNote { max-height: 3.6em; overflow-y: auto; }
+  #toast { bottom: 140px; }
+}
+@media (max-height: 500px) and (orientation: landscape) and (max-width: 720px) {
+  .now { flex: none; }
+  .now-meta { display: none; }
+}
+@media (max-height: 500px) and (orientation: landscape) and (max-width: 980px) {
+  /* the event list stands at the side instead of covering the whole map */
+  #sidepanel { top: 0; bottom: 0; right: 0; left: auto; width: min(320px, 48vw); height: auto; border-radius: 0; }
+  #sidepanel.closed { transform: translateX(calc(100% + 10px)); }
 }
 
 /* ── tag filters (side panel) ─────────────────────────────────── */

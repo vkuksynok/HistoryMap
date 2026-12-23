@@ -52,7 +52,9 @@
       this.viewStart = this.minYear;       // visible portion of the scale (view zoom)
       this.viewEnd = this.maxYear;
 
-      this.H = 118;
+      // a phone held sideways: a lower strip, the height belongs to the map
+      this._short = matchMedia(window.__SHORT_MQ);
+      this._short.addEventListener('change', () => this.resize());
       this.padX = 18;
       this._touch = matchMedia('(pointer:coarse)').matches;   // wider grab zones on touch
       this._bars = [];        // ribbon bars for hit-testing
@@ -226,6 +228,7 @@
     }
 
     resize() {
+      this.H = this._short.matches ? 90 : 118;
       const w = this.canvas.parentElement.clientWidth;
       const dpr = window.devicePixelRatio || 1;
       this.canvas.width = Math.round(w * dpr);
@@ -241,9 +244,11 @@
     /* ── geometry bands ───────────────────────────────────────── */
 
     _bands() {
-      const top = 24, bot = 64;                       // ribbon area
-      const sTop = 72, sBot = this.H - 22;            // window strip
-      return { top, bot, sTop, sBot, ruler: this.H - 16 };
+      const low = this._short.matches;
+      const lanes = low ? 5 : 9;
+      const top = low ? 21 : 24, bot = top + 4 + lanes * 4;   // ribbon area
+      const sTop = low ? 47 : 72, sBot = this.H - 22;         // window strip
+      return { top, bot, lanes, sTop, sBot, ruler: this.H - 16 };
     }
 
     /* ── drawing ──────────────────────────────────────────────── */
@@ -332,10 +337,12 @@
       // window edge year labels
       ctx.font = '9px system-ui, sans-serif';
       ctx.fillStyle = 'rgba(255,233,176,0.75)';
-      ctx.textAlign = 'left';
-      ctx.fillText(fmtYear(Math.round(this.winStart)), wx0 + 8, b.sBot - 9);
-      ctx.textAlign = 'right';
-      ctx.fillText(fmtYear(Math.round(this.winEnd)), wx1 - 8, b.sBot - 9);
+      if (b.lanes === 9 || wx1 - wx0 > 170) {          // the low strip has one line: no room beside the year
+        ctx.textAlign = 'left';
+        ctx.fillText(fmtYear(Math.round(this.winStart)), wx0 + 8, b.sBot - 9);
+        ctx.textAlign = 'right';
+        ctx.fillText(fmtYear(Math.round(this.winEnd)), wx1 - 8, b.sBot - 9);
+      }
       // golden arrows when the window lies (partly) outside the zoomed view —
       // click one to bring the view back to the window
       const ay = (b.sTop + b.sBot) / 2;
@@ -406,7 +413,7 @@
      * dimmed into this._rib — only when the visible range, language or data change */
     _ribbon() {
       const rev = HIST_DATA.rev || 0;
-      const key = [this.viewStart, this.viewEnd, this._cw, this.canvas.width, I18N.lang, rev, this.entries.length].join();
+      const key = [this.viewStart, this.viewEnd, this._cw, this.canvas.width, this.H, I18N.lang, rev, this.entries.length].join();
       if (key === this._ribKey) return;
       this._ribKey = key;
       if (!this._sorted || this._sortRev !== rev || this._sorted.length !== this.entries.length) {
@@ -419,7 +426,7 @@
       const ctx = rib.getContext('2d'), dpr = this._cw > 0 ? rib.width / this._cw : 1;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.globalAlpha = 0.28;
-      const top = this._bands().top, maxLanes = 9;
+      const { top, lanes: maxLanes } = this._bands();
       const lanes = [];                    // last x-end per lane
       this._bars.length = 0;
       for (const en of this._sorted) {
@@ -453,7 +460,7 @@
         const era = ERAS.find(e => this.yearToX(e.y0) - 3 <= px && px <= this.yearToX(e.y1) + 3);
         if (era) return { mode: 'era', era };
       }
-      if (py >= b.sTop - (this._touch ? 10 : 6) && py <= b.sBot + (this._touch ? 8 : 4)) {
+      if (py >= b.sTop - (b.lanes < 9 ? 3 : this._touch ? 10 : 6) && py <= b.sBot + (this._touch ? 8 : 4)) {
         const W = this.canvas.clientWidth;
         if (this.winStart < this.viewStart - 0.5 && px <= this.padX + 16) return { mode: 'fitwin' };
         if (this.winEnd > this.viewEnd + 0.5 && px >= W - this.padX - 16) return { mode: 'fitwin' };

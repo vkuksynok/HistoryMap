@@ -123,7 +123,9 @@ directly from disk (file://), but a local server is faster and smoother.
 ### On a phone (portrait)
 
 Phones held upright (viewport ≤ 700 px wide, portrait) get their own layout;
-desktop, tablet and landscape layouts are unchanged. The desktop ruler would
+desktop and tablet layouts are unchanged. (Held sideways, a phone keeps the
+desktop controls in a compact form: one-row header, lower timeline, the card
+beside its pin.) The desktop ruler would
 squeeze 14 000 years into ~350 px there (a 100-year window ≈ 10 px), so the
 time bar is rebuilt as three layers that all drive the same time window:
 

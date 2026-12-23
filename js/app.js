@@ -133,6 +133,7 @@
 
   // the panel's first state is set in js/boot.js, before the map measures itself
   const NARROW = matchMedia('(max-width: 980px)');
+  const SHORT = matchMedia(window.__SHORT_MQ);   // a phone held sideways: the card stands beside its pin
 
   function setPanel(open) {
     $('sidepanel').classList.toggle('closed', !open);
@@ -665,6 +666,11 @@
    * stand in for the height of all the others */
   const ROWS_OVER = 15;                    // spare rows above and below
   let listRows = [], rowFrom = 0, rowTo = 0, rowH = 0, listTop = 0;
+  // the card may have another width now; a frame later js/mobile.js has settled the layout
+  window.addEventListener('resize', () => requestAnimationFrame(() => {
+    if (!S.selected) return;
+    measurePopup();
+  }));
   window.addEventListener('resize', () => { rowH = 0; S._listKey = ''; S.listDirty = true; });   // phone rows are taller
 
   const rowHTML = (en) => {
@@ -742,6 +748,7 @@
   function flyToPin(en) {
     const z = Math.max(map.zoom, FLY_ZOOM);
     if (document.documentElement.classList.contains('m') || S.contemp) { map.flyTo(en.lat, en.lon, z); return; }
+    if (SHORT.matches) { map.setView(normOf(en).nx, normOf(en).ny, z, true, 900); return; }
     const n = normOf(en);
     const low = Math.max(0, Math.min(popupH + 34 - map.H / 2, map.H / 2 - 60));    // px below the middle
     map.setView(n.nx, n.ny - low / (256 * Math.pow(2, z)), z, true, 900);
@@ -825,7 +832,8 @@
     if (exitBtn) exitBtn.onclick = exitContemp;
     $('popup').querySelector('.pp-head').onclick = (ev) => {
       if (!canFold() || ev.target.closest('.pp-close, .pp-exit')) return;
-      if (String(getSelection())) return;    // the end of selecting the title, not a tap
+      const sel = getSelection();            // the end of selecting the title is not a tap
+      if (String(sel) && ev.currentTarget.contains(sel.anchorNode)) return;
       S.mini = !S.mini;
       syncMini();
     };
@@ -835,9 +843,7 @@
     $('popup').querySelector('.pp-zoom').onclick = () => flyToPin(en);
     for (const b of $('popup').querySelectorAll('.pp-also button'))
       b.onclick = () => jumpToEntry(ENTRIES.find(e => e.id === b.dataset.id));
-    $('popup').style.setProperty('--pp-max', 'none');
-    popupH = $('popup').offsetHeight;
-    positionPopup();
+    measurePopup();
   }
 
   /* the popup can fold down to its header strip where it would otherwise
@@ -904,17 +910,35 @@
     const r = el.getBoundingClientRect();
     const c = $('map').getBoundingClientRect();
     const x = r.left - c.left + r.width / 2;
+    pp.classList.toggle('side', SHORT.matches);
+    if (SHORT.matches) {
+      const bar = tour ? $('tourbar').getBoundingClientRect() : null;      // a tour's bar lies on the map
+      const low = bar && bar.height ? Math.min(c.height, bar.top - c.top) : c.height;
+      const gap = r.width / 2 + 10, room = low - 16, h = Math.min(popupH, room);
+      const left = x - gap - popupW >= 8 ? x - gap - popupW : x + gap;
+      pp.classList.remove('below');
+      pp.style.setProperty('--pp-max', popupH > room ? room + 'px' : 'none');
+      pp.style.left = clamp(left, 8, c.width - popupW - 8) + 'px';
+      pp.style.top = clamp((r.top + r.bottom) / 2 - c.top - h / 2, 8, low - h - 8) + 'px';
+      return;
+    }
     const above = r.top - c.top - 8, under = r.bottom - c.top + 8;
     // over the pin if the card fits there, else on the roomier side; what does not fit scrolls
     const below = above < popupH + 8 && c.height - under > above;
-    const room = Math.max(150, (below ? c.height - under : above) - 8);
+    const room = Math.min(c.height - 16, Math.max(150, (below ? c.height - under : above) - 8));
     pp.classList.toggle('below', below);
     pp.style.setProperty('--pp-max', popupH > room ? room + 'px' : 'none');
     pp.style.left = clamp(x, 170, c.width - 170) + 'px';
-    pp.style.top = (below ? Math.min(under, c.height - Math.min(popupH, room) - 8)
-                          : Math.max(Math.min(popupH, room) + 8, above)) + 'px';
+    const h = Math.min(popupH, room);      // stays on the map even when the pin has left it
+    pp.style.top = (below ? clamp(under, 8, c.height - h - 8) : clamp(above, h + 8, c.height - 8)) + 'px';
   }
-  let popupH = 0;                          // natural height of the open card
+  let popupH = 0, popupW = 0;              // natural size of the open card
+  function measurePopup() {
+    const pp = $('popup');
+    pp.style.setProperty('--pp-max', 'none');
+    popupH = pp.offsetHeight; popupW = pp.offsetWidth;
+    positionPopup();
+  }
 
   function closePopup() {
     $('popup').classList.remove('open');
@@ -1387,7 +1411,7 @@
    * The address describes the whole view:
    *   y w vs ve      time window and visible part of the scale
    *   lat lon z      map
-   *   e ctmp         open entry, contemporaries mode
+   *   e ctmp         open entry; whose contemporaries are shown
    *   cat show kind ev q   filters, only when they are set
    *   lang           language
    * It follows every change (replaceState); opening an entry adds a step to the
@@ -1402,7 +1426,7 @@
     const ll = PROJ.toLatLon(to.cx, to.cy);
     const p = new URLSearchParams();
     if (S.selected) p.set('e', S.selected.id);
-    if (S.contemp) p.set('ctmp', '1');
+    if (S.contemp) p.set('ctmp', S.contemp.id);
     p.set('y', Math.round(timeline.center));
     p.set('w', Math.round(timeline.width));
     if (timeline.viewStart > timeline.minYear + 1 || timeline.viewEnd < timeline.maxYear - 1) {
@@ -1445,7 +1469,8 @@
     if (!p.get('e')) return;
     const en = ENTRIES.find(e => e.id === p.get('e'));
     if (!en || !visibleInLang(en, I18N.lang)) { toast(t('linkMissing')); return; }
-    if (p.has('ctmp') && en.t === 'p') { S.contemp = en; S.mini = true; onTimeChange(true); }
+    const anchor = p.has('ctmp') && ENTRIES.find(e => e.id === p.get('ctmp') && e.t === 'p');
+    if (anchor) { S.contemp = anchor; S.mini = true; onTimeChange(true); }
     if (p.has('y') && S.active.has(en.id)) selectEntry(en, !p.has('lat'), false);
     else jumpToEntry(en, false);
   }

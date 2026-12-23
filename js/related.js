@@ -17,7 +17,7 @@
   function keysOf(en) {
     let k = keys.get(en);
     if (k) return k;
-    const full = en.name.replace(/\s*\(.*?\)/g, '').trim();
+    const full = (en.name || '').replace(/\s*\(.*?\)/g, '').trim();
     let short = '';
     if (en.t === 'p') {
       const w = full.split(' ');
@@ -36,7 +36,7 @@
   /* alone: a surname counts only without a first name before it — "Neil
    * Armstrong" says nothing about Louis Armstrong */
   function mentions(text, word, alone) {
-    if (!word) return false;
+    if (!word || !text) return false;
     for (let i = text.indexOf(word); i !== -1; i = text.indexOf(word, i + 1)) {
       if (letter.test(text.charAt(i - 1)) || letter.test(text.charAt(i + word.length))) continue;
       if (alone && /\p{Lu}[\p{L}’.-]* $/u.test(text.slice(0, i))) continue;

@@ -415,7 +415,9 @@
     /* ── map behaviour ──────────────────────────────────────────── */
     t('map: dynamic zoom floor holds', () => {
       const m = window.__atlas.map;
-      assert(m._minZoom() > 0, 'floor must be positive on a sized viewport');
+      // 0 where the map is lower than the 256 px world of zoom 0 (phone held sideways)
+      if (Math.min(m.container.clientWidth, m.container.clientHeight) > 256)
+        assert(m._minZoom() > 0, 'floor must be positive on a sized viewport');
       m.zoomBy(-9);
       approx(m.zoom, m._minZoom(), 0.001, 'zoom pins to floor');
       assert(m.worldSize() >= Math.min(m.container.clientWidth, m.container.clientHeight) - 1,
@@ -428,6 +430,7 @@
 
     t('app: markers render for a populated window', () => {
       const A = window.__atlas;
+      A.map.setView(0.55, 0.42, Math.max(A.map._minZoom(), 2));   // at the floor a small map has only a few bubbles
       A.timeline.setWindow(1500, 100);
       assert(A.S.active.size > 100, 'expected many entries at 1500, got ' + A.S.active.size);
       assert(document.querySelectorAll('.marker.on, .cluster').length > 5, 'pins or bubbles on the map');
@@ -1047,7 +1050,15 @@
         assert(/uk\.wikipedia\.org/.test(pp.querySelector('.pp-src a').href), 'source is a link');
         A.closePopup();
       });
+      t('app: a contemporaries link keeps whose contemporaries they are', () => {
+        A.jumpToEntry(byId('leonardo'));
+        document.querySelector('.pp-ctmp').click();
+        A.selectEntry([...A.S.active.values()].find(e => e.id !== 'leonardo'), false);
+        assert(param('ctmp') === 'leonardo' && param('e') !== 'leonardo', location.search);
+        A.closePopup();
+      });
       t('data: related entries exist and never repeat', () => {
+        HIST_RELATED({ id: 'zz', t: 'e', cat: 'war', y0: 1500, y1: 1500, lat: 0, lon: 0 }, ENTRIES, HIST_DATA.TAGS, () => true);   // texts missing
         for (const e of ENTRIES.filter((x, i) => i % 40 === 0)) {
           const r = HIST_RELATED(e, ENTRIES, HIST_DATA.TAGS, () => true);
           assert(new Set(r).size === r.length && !r.includes(e) && r.length <= 4, e.id);
@@ -1094,6 +1105,23 @@
     /* ── phone layout (js/mobile.js) — the gesture tests run only when the
      *    page is in the portrait-phone layout (open ?selftest=1 on a phone
      *    or in a ≤700 px portrait viewport) ─────────────────────────── */
+    t('app: a phone held sideways leaves the map room, the card stays beside its pin', () => {
+      if (!matchMedia(window.__SHORT_MQ).matches) return;
+      const A = window.__atlas;
+      const m = document.getElementById('map').getBoundingClientRect();
+      assert(m.height >= innerHeight * 0.45, 'map is only ' + Math.round(m.height) + ' px of ' + innerHeight);
+      A.timeline.setWindow(1793, 4);
+      const en = ENTRIES.find(e => e.id === 'nb_toulon');
+      const n = PROJ.fromLatLon(en.lat, en.lon);
+      A.map.setView(n.nx, n.ny, 5);
+      A.selectEntry(en, false);
+      const p = document.getElementById('popup').getBoundingClientRect();
+      const d = A.S.markerEls.get(en.id).querySelector('.dot').getBoundingClientRect();
+      A.closePopup();
+      A.timeline.setWindow(1500, 100);
+      assert(p.top >= m.top && p.bottom <= m.bottom + 0.5 && p.left >= 0 && p.right <= innerWidth, 'card sticks out of the map');
+      assert(p.right <= d.left || p.left >= d.right, 'card covers its pin');
+    });
     const M = window.__mobile;
     t('mobile: phone UI exists and shows only in the phone layout', () => {
       assert(M, 'window.__mobile missing');

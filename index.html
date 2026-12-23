@@ -20,7 +20,8 @@
 <link rel="stylesheet" href="css/style.css">
 <script>window.__errs=[];window.addEventListener('error',function(e){__errs.push(e.message+' @ '+(e.filename||'')+':'+(e.lineno||''))});</script>
 <!-- phone (portrait) layout flag — set before first paint; js/mobile.js keeps it in sync -->
-<script>window.__MOBILE_MQ='(max-width: 700px) and (orientation: portrait)';if(matchMedia(__MOBILE_MQ).matches)document.documentElement.classList.add('m');</script>
+<script>window.__SHORT_MQ='(max-height: 500px) and (orientation: landscape)';   // phone held sideways: also in css/style.css
+window.__MOBILE_MQ='(max-width: 700px) and (orientation: portrait)';if(matchMedia(__MOBILE_MQ).matches)document.documentElement.classList.add('m');</script>
 </head>
 <body>
 
