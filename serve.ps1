@@ -62,7 +62,7 @@ while ($listener.IsListening) {
 
     # ── static files ────────────────────────────────────────────
     $path = [Uri]::UnescapeDataString($req.Url.AbsolutePath)
-    if ($path -eq '/') { $path = '/index.html' }
+    if ($path.EndsWith('/')) { $path += 'index.html' }
     $file = Join-Path $root ($path -replace '/', '\')
     $full = [IO.Path]::GetFullPath($file)
     # separator in the check so a sibling dir like "history_map_evil" can't pass

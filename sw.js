@@ -1,5 +1,5 @@
 /* service worker — offline cache for the History Atlas */
-const SHELL = 'histmap-shell-v41';
+const SHELL = 'histmap-shell-v42';
 const TILES = 'histmap-tiles-v1';
 const LANGS = 'histmap-langs-v1';      // translations this device has used; survives app updates
 const isLang = (path) => /\/js\/data_[a-z]{2}\.js$/.test(path);
@@ -37,6 +37,7 @@ self.addEventListener('message', (ev) => {
 self.addEventListener('fetch', (ev) => {
   const url = new URL(ev.request.url);
   if (url.origin !== location.origin) return;
+  if (url.pathname.includes('/history/')) return;   // the text pages for search engines are not part of the app
   if (url.pathname.includes('/tiles/')) {
     // cache-first for tiles
     ev.respondWith(

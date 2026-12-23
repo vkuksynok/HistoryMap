@@ -1122,6 +1122,15 @@
       assert(p.top >= m.top && p.bottom <= m.bottom + 0.5 && p.left >= 0 && p.right <= innerWidth, 'card sticks out of the map');
       assert(p.right <= d.left || p.left >= d.right, 'card covers its pin');
     });
+    // the text pages for search engines are written by tools/build_pages.js
+    const hub = await fetch('history/' + I18N.lang + '/index.html').then(r => r.ok ? r.text() : '').catch(() => '');
+    const p17 = await fetch('history/' + I18N.lang + '/17th-century.html').then(r => r.ok ? r.text() : '').catch(() => '');
+    t('text pages: up to date with the data', () => {
+      const n = +(hub.match(/data-n="(\d+)"/) || [])[1], want = ENTRIES.filter(e => I18N.visibleInLang(e)).length;
+      assert(n === want, 'pages hold ' + n + ' entries, the atlas ' + want + ' — run node tools/build_pages.js');
+      const en = ENTRIES.find(e => e.id === 'konotop');
+      assert(p17.includes('id="konotop"') && p17.includes(I18N.entryName(en)), 'Konotop missing on the 17th-century page');
+    });
     const M = window.__mobile;
     t('mobile: phone UI exists and shows only in the phone layout', () => {
       assert(M, 'window.__mobile missing');

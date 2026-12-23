@@ -588,6 +588,7 @@ html.ready #main::before { content: none; }
 .help-card li { margin: 5px 0; }
 .help-card ul ul { padding-left: 16px; margin: 3px 0; }
 .help-card .fine { color: #6d7a8d; font-size: 12px; }
+.help-card .fine a { color: #ffd97a; }
 .help-card .fine.credit { color: #8fa0b5; }
 .help-card .fine.credit b { color: #c7d3e2; font-weight: 600; }
 .help-card .pp-x { position: absolute; top: 14px; right: 14px; }

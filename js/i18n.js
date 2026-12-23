@@ -21,6 +21,7 @@
 
   const STR = {
     en: {
+      textPages: 'All events as text',
       docTitle: 'Atlas of World History — simultaneous events on the map',
       brandTitle: 'ATLAS OF WORLD HISTORY',
       brandSub: 'what happened & who lived — at the same time',
@@ -149,6 +150,7 @@
     },
 
     uk: {
+      textPages: 'Усі події текстом',
       docTitle: 'Атлас світової історії — одночасні події на карті',
       brandTitle: 'АТЛАС СВІТОВОЇ ІСТОРІЇ',
       brandSub: 'що відбувалося і хто жив — водночас',
@@ -277,6 +279,7 @@
     },
 
     de: {
+      textPages: 'Alle Ereignisse als Text',
       docTitle: 'Atlas der Weltgeschichte — gleichzeitige Ereignisse auf der Karte',
       brandTitle: 'ATLAS DER WELTGESCHICHTE',
       brandSub: 'was geschah & wer lebte — zur gleichen Zeit',
@@ -405,6 +408,7 @@
     },
 
     es: {
+      textPages: 'Todos los acontecimientos en texto',
       docTitle: 'Atlas de Historia Mundial — eventos simultáneos en el mapa',
       brandTitle: 'ATLAS DE HISTORIA MUNDIAL',
       brandSub: 'qué pasaba y quién vivía — al mismo tiempo',
@@ -533,6 +537,7 @@
     },
 
     pt: {
+      textPages: 'Todos os acontecimentos em texto',
       docTitle: 'Atlas da História Mundial — eventos simultâneos no mapa',
       brandTitle: 'ATLAS DA HISTÓRIA MUNDIAL',
       brandSub: 'o que acontecia e quem vivia — ao mesmo tempo',
@@ -661,6 +666,7 @@
     },
 
     sv: {
+      textPages: 'Alla händelser som text',
       docTitle: 'Världshistoriens atlas — samtidiga händelser på kartan',
       brandTitle: 'VÄRLDSHISTORIENS ATLAS',
       brandSub: 'vad som hände och vem som levde — samtidigt',
@@ -789,6 +795,7 @@
     },
 
     fi: {
+      textPages: 'Kaikki tapahtumat tekstinä',
       docTitle: 'Maailmanhistorian atlas — samanaikaiset tapahtumat kartalla',
       brandTitle: 'MAAILMANHISTORIAN ATLAS',
       brandSub: 'mitä tapahtui ja kuka eli — yhtä aikaa',
@@ -917,6 +924,7 @@
     },
 
     fr: {
+      textPages: 'Tous les événements en texte',
       docTitle: 'Atlas de l’histoire du monde — événements simultanés sur la carte',
       brandTitle: 'ATLAS DE L’HISTOIRE DU MONDE',
       brandSub: 'ce qui s’est passé et qui vivait — en même temps',
@@ -1045,6 +1053,7 @@
     },
 
     it: {
+      textPages: 'Tutti gli eventi in testo',
       docTitle: 'Atlante della storia del mondo — eventi simultanei sulla mappa',
       brandTitle: 'ATLANTE DELLA STORIA DEL MONDO',
       brandSub: 'cosa succedeva e chi viveva — allo stesso tempo',
@@ -1173,6 +1182,7 @@
     },
 
     no: {
+      textPages: 'Alle hendelser som tekst',
       docTitle: 'Verdenshistoriens atlas — samtidige hendelser på kartet',
       brandTitle: 'VERDENSHISTORIENS ATLAS',
       brandSub: 'hva skjedde og hvem levde — samtidig',
@@ -1301,6 +1311,7 @@
     },
 
     da: {
+      textPages: 'Alle begivenheder som tekst',
       docTitle: 'Verdenshistoriens atlas — samtidige begivenheder på kortet',
       brandTitle: 'VERDENSHISTORIENS ATLAS',
       brandSub: 'hvad der skete & hvem der levede — på samme tid',

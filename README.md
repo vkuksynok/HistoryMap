@@ -205,6 +205,11 @@ Science & Tech · Culture & Arts · Exploration · Disasters.
   desktop `Timeline` stays the single source of truth for the time window.
 - `js/selftest.js` — the `?selftest=1` regression suite (its phone-gesture
   tests run when the page is in the phone layout).
+- `tools/build_pages.js` — writes `history/**` and `sitemap.xml`: every entry as
+  plain HTML, one page per century (per decade from 1800) and language, for
+  search engines and chat bots, which mostly do not run scripts. **Run
+  `node tools/build_pages.js` after every change to the data and commit the
+  result** (`--check` only tells whether the pages are up to date).
 - `sw.js` + `manifest.webmanifest` — installable PWA; tiles cached on demand.
 - `serve.ps1` — static server (+ `POST /api/save` for the editor); tiles are
   served `immutable` for a year, everything else revalidates.
