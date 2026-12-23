@@ -628,6 +628,8 @@
     closeMenu();
   }, true);
   $('search').addEventListener('input', syncSearchBtn);
+  window.addEventListener('searchset', syncSearchBtn);
+  syncSearchBtn();                         // a link may bring a search with it
   $('search').addEventListener('keydown', (ev) => {
     if (isM() && ev.key === 'Enter') setTimeout(() => { if (!$('search').value) closeMenu(); }, 0);
   });

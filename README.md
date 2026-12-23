@@ -86,7 +86,15 @@ directly from disk (file://), but a local server is faster and smoother.
 - **Markers** — circles are events, rounded squares are historical figures
   (colored by category). A pulsing ring means it *began* inside the current
   window. Click a marker (or a list item) for details; the popup shows a
-  person's age in the currently displayed year.
+  person's age in the currently displayed year. Its text can be selected; below
+  it are related entries (picked by `js/related.js` from mentions, tags, place
+  and time), a Wikipedia link and *Report a mistake* (a prepared GitHub issue).
+- **Links and Back** — the address always describes the view: open entry (`e`),
+  time (`y`, `w`), map (`lat`, `lon`, `z`), filters (`cat`, `show`, `kind`,
+  `ev`, `q`) and `lang`. `?e=konotop` alone is enough to open an entry. Each
+  opened entry is a step in the browser history, so Back returns to the last one.
+- **Tours** — ◂ and Next move between stops, ⏸ (or Space) pauses; touching the
+  map, the card or the timeline pauses too, ▶ goes on from the same stop.
 - **Clusters** — at low zoom, nearby pins collapse into gold count bubbles
   (Kyiv alone stacks 16 markers at year 1500). Click a bubble to drill in;
   above zoom 5 every pin shows individually and hovering lifts it above the
@@ -103,7 +111,8 @@ directly from disk (file://), but a local server is faster and smoother.
   any millennium.
 - **Side panel** — lists everything visible in the current window; filter by
   category chips, Events/Figures toggles, and the search box (also searches
-  descriptions and places). On wide screens it is docked beside the map; 📋
+  descriptions and places). *Filters ▾* unfolds the category and tag chips and
+  shows how many are set. On wide screens it is docked beside the map; 📋
   hides it, and the choice is remembered.
 - **Keyboard** — ← / → nudge time, Shift+← / → a full window, Home/End jump
   to the era edges, Space play, +/− zoom, Esc closes the popup and exits

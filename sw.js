@@ -1,5 +1,5 @@
 /* service worker — offline cache for the History Atlas */
-const SHELL = 'histmap-shell-v39';
+const SHELL = 'histmap-shell-v40';
 const TILES = 'histmap-tiles-v1';
 const LANGS = 'histmap-langs-v1';      // translations this device has used; survives app updates
 const isLang = (path) => /\/js\/data_[a-z]{2}\.js$/.test(path);
@@ -8,7 +8,7 @@ const shellFiles = [
   './js/i18n.js', './js/projection.js', './js/data.js',
   './js/map.js', './js/boot.js', './js/timeline.js',
   './js/app.js', './js/mobile.js', './js/territories.js', './js/cities.js', './js/tours.js',
-  './js/overlay.js', './js/editor.js',
+  './js/overlay.js', './js/related.js', './js/editor.js',
   './manifest.webmanifest', './icon192.png', './icon512.png'
 ];
 

@@ -979,6 +979,103 @@
         A.timeline.setWindow(1500, 100);
       }
     });
+    /* ── links, Back, tours, card (address bar and history) ───────── */
+    {
+      const A = window.__atlas, byId = (id) => ENTRIES.find(e => e.id === id);
+      const param = (k) => new URLSearchParams(location.search).get(k);
+      const back = () => new Promise(r => { window.addEventListener('popstate', () => setTimeout(r, 0), { once: true }); history.back(); });
+      const chip = (k) => document.querySelector('#chips [data-k="' + k + '"]');
+      const langWas = I18N.lang;
+
+      A.closePopup();
+      A.timeline.setWindow(1500, 100);
+      A.jumpToEntry(byId('leonardo'));
+      const first = [param('e'), param('lang')];
+      const y1 = A.timeline.center;
+      chip('tag:kind:battle').click();
+      A.jumpToEntry(byId('konotop'));
+      const second = [param('e'), param('kind')];
+      await back();
+      const b1 = [A.S.selected && A.S.selected.id, Math.round(A.timeline.center), [...A.S.tagKinds].join()];
+      await back();
+      const b2 = [A.S.selected, Math.round(A.timeline.center), A.S.tagKinds.size];
+      t('app: the address names the open entry, the filters and the language', () => {
+        assert(first.join() === 'leonardo,' + langWas, 'after the first entry: ' + first);
+        assert(second.join() === 'konotop,battle', 'after the second: ' + second);
+      });
+      t('app: Back returns to the previous entry, then to the map', () => {
+        assert(b1[1] === Math.round(y1), 'year of the first entry: ' + b1[1] + ' / ' + y1);
+        assert(b2[0] === null && b2[1] === 1500 && b2[2] === 0, 'start view: ' + b2);
+        assert(!document.getElementById('popup').classList.contains('open'), 'card closed');
+      });
+
+      t('app: an entry asked for by name shows up in spite of the filters', () => {
+        chip('war').click();
+        A.jumpToEntry(byId('konotop'));
+        assert(A.S.active.has('konotop') && A.S.markerEls.has('konotop'), 'its pin is on the map');
+        assert(A.S.cats.has('war') && chip('war').classList.contains('on'), 'filter off, chip agrees');
+      });
+      t('app: filters fold away and count what is set', () => {
+        const more = chip('__more'), box = document.getElementById('chipsMore'), wasOpen = !box.hidden;
+        if (wasOpen) more.click();
+        assert(box.hidden && chip('__all').hidden, 'folded, nothing to reset');
+        chip('religion').click();
+        const prev = I18N.lang;
+        I18N.setLang(prev === 'de' ? 'fr' : 'de', false);
+        assert(!chip('religion').classList.contains('on'), 'chip stays off after a language switch');
+        I18N.setLang(prev, false);
+        assert(/1/.test(chip('__more').textContent) && !chip('__all').hidden, 'one filter: ' + chip('__more').textContent);
+        chip('__all').click();
+        assert(A.S.cats.has('religion') && chip('__all').hidden, 'reset');
+        chip('__more').click();
+        assert(!document.getElementById('chipsMore').hidden && chip('__more').getAttribute('aria-expanded') === 'true', 'unfolds');
+        if (!wasOpen) chip('__more').click();
+      });
+      t('app: the card links to related entries, sources and a report form', () => {
+        A.jumpToEntry(byId('konotop'));
+        const pp = document.getElementById('popup');
+        const also = [...pp.querySelectorAll('.pp-also button')].map(b => b.dataset.id);
+        assert(also.length > 0 && also.length <= 4 && !also.includes('konotop'), 'related: ' + also);
+        const href = [...pp.querySelectorAll('.pp-links a')].map(a => a.href);
+        assert(href[0].includes(I18N.lang + '.wikipedia.org'), href[0]);
+        assert(/\/issues\/new\?title=/.test(href[1]) && href[1].includes('konotop'), href[1]);
+        assert([...pp.querySelectorAll('a')].every(a => a.rel === 'noopener' && a.target === '_blank'), 'new tab');
+        assert(getComputedStyle(pp.querySelector('.pp-desc')).userSelect === 'text', 'text can be selected');
+        pp.querySelector('.pp-also button').click();
+        assert(A.S.selected.id === also[0], 'opens the related entry');
+        A.jumpToEntry(ENTRIES.find(e => /uk\.wikipedia «/.test(I18N.entrySrc(e)) && I18N.visibleInLang(e, I18N.lang)));
+        assert(/uk\.wikipedia\.org/.test(pp.querySelector('.pp-src a').href), 'source is a link');
+        A.closePopup();
+      });
+      t('data: related entries exist and never repeat', () => {
+        for (const e of ENTRIES.filter((x, i) => i % 40 === 0)) {
+          const r = HIST_RELATED(e, ENTRIES, HIST_DATA.TAGS, () => true);
+          assert(new Set(r).size === r.length && !r.includes(e) && r.length <= 4, e.id);
+        }
+      });
+      t('ui: the Period menu says what it is', () => {
+        assert(document.getElementById('periodSel').options[0].textContent === I18N.t('periodPh'), 'placeholder text');
+      });
+      t('tours: pause, back and the visitor’s own steps', () => {
+        const $ = (id) => document.getElementById(id);
+        A.startTour(TOURS[0]);
+        try {
+          assert(A.tour.i === 0 && $('tourPrev').disabled, 'starts at the first stop');
+          $('tourNext').click(); $('tourNext').click(); $('tourPrev').click();
+          assert(A.tour.i === 1 && /^2 /.test($('tourStep').textContent), 'one stop back: ' + $('tourStep').textContent);
+          $('tourPause').click();
+          assert(A.tour.paused, 'paused');
+          $('tourPause').click();
+          assert(!A.tour.paused, 'resumed');
+          document.getElementById('main').dispatchEvent(new Event('pointerdown'));
+          assert(A.tour.paused && A.tour.i === 1, 'touching the map pauses');
+        } finally { $('tourStop').click(); }
+        assert(!A.tour, 'stopped');
+      });
+      A.closePopup();
+      A.timeline.setWindow(1500, 100);
+      await settle();
+    }
     t('ui: tag chips relocalize on language switch', () => {
       const prev = I18N.lang;
       try {

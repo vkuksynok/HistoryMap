@@ -714,9 +714,15 @@
     return $('list').children[i - rowFrom + 1] || null;
   }
 
+  let tour = null;                         // the running tour, see startTour()
+
   /* ══ selection & popup ═══════════════════════════════════════ */
 
-  function selectEntry(en, fly) {
+  /** @param {boolean} step  false: part of a tour or of a link, not a step to go Back over */
+  function selectEntry(en, fly, step = true) {
+    if (tour && step) { pauseTour(); clearTimeout(tour.select); }     // looking around by oneself
+    step = step && !tour && !(S.selected && S.selected.id === en.id);
+    if (step && !leaving) writeURL(false);      // leave the current view as it is now
     S.selected = en;
     timeline.selected = en;
     timeline.draw();
@@ -725,7 +731,38 @@
     const li = listRow(en.id);
     if (li) revealRow(li);
     openPopup(en);
-    if (fly) map.flyTo(en.lat, en.lon, Math.max(map.zoom, FLY_ZOOM));
+    if (fly) flyToPin(en);
+    if (step) writeURL(true); else syncURL();
+  }
+
+  let leaving = false;                     // jumpToEntry has already saved the view it leaves
+
+  /* fly so that the card fits above its pin (the phone version keeps the pin
+   * above the bottom sheet: js/mobile.js) */
+  function flyToPin(en) {
+    const z = Math.max(map.zoom, FLY_ZOOM);
+    if (document.documentElement.classList.contains('m') || S.contemp) { map.flyTo(en.lat, en.lon, z); return; }
+    const n = normOf(en);
+    const low = Math.max(0, Math.min(popupH + 34 - map.H / 2, map.H / 2 - 60));    // px below the middle
+    map.setView(n.nx, n.ny - low / (256 * Math.pow(2, z)), z, true, 900);
+  }
+
+  /* ── card links ── */
+  const wikiURL = (lang, title) =>        // opens the article of that name, else a search
+    `https://${lang}.wikipedia.org/w/index.php?search=${encodeURIComponent(title)}`;
+  const extLink = (url, text, title) =>
+    `<a href="${esc(url)}" target="_blank" rel="noopener"${title ? ` title="${esc(title)}"` : ''}>${text}</a>`;
+
+  // sources name Wikipedia pages as: uk.wikipedia «A», «B» / en.wikipedia “C”
+  const srcHTML = (src) => esc(src).replace(
+    /\b([a-z]{2})\.wikipedia:?\s*((?:[«“][^»”]+[»”](?:,\s*)?)+)/g,
+    (all, lang, list) => all.slice(0, all.length - list.length) + list.replace(/([«“])([^»”]+)([»”])/g,
+      (m, a, name, b) => a + extLink(wikiURL(lang, name.replace(/&#39;/g, "'").replace(/&amp;/g, '&')), name) + b));
+
+  function reportURL(en) {
+    const link = location.origin + location.pathname + '?e=' + encodeURIComponent(en.id) + '&lang=' + I18N.lang;
+    return REPO + '/issues/new?title=' + encodeURIComponent(`[${en.id}] ${entryName(en)}`) +
+      '&body=' + encodeURIComponent(`${entryName(en)} (${yearsLabel(en)}, ${entryPlace(en)})\n${link}\n\n`);
   }
 
   function openPopup(en) {
@@ -761,6 +798,7 @@
     const tagChips = (en.tags || []).filter(k => TAGS[k])
       .map(k => { const tg = TAGS[k]; return `<span class="pp-tag">${tg.icon} ${esc(catLabel(tg))}</span>`; })
       .join('');
+    const more = HIST_RELATED(en, ENTRIES, TAGS, o => visibleInLang(o, I18N.lang));
     $('popup').innerHTML =
       `<div class="pp-head">
          <span class="pp-ic" style="background:${cat.color}22;color:${cat.color}">${en.t === 'p' ? '👤' : cat.icon}</span>
@@ -772,9 +810,13 @@
        </div>
        ${tagChips ? `<div class="pp-tags">${tagChips}</div>` : ''}
        <p class="pp-desc">${esc(entryDesc(en))}</p>
-       ${en.src ? `<div class="pp-src">📖 ${esc(entrySrc(en))}</div>` : ''}
+       ${en.src ? `<div class="pp-src">📖 ${srcHTML(entrySrc(en))}</div>` : ''}
+       ${more.length ? `<div class="pp-also"><small>${t('seeAlso')}</small>${more.map(o =>
+         `<button data-id="${esc(o.id)}" title="${esc(entryName(o))}"><span style="color:${CATS[o.cat].color}">${o.t === 'p' ? '👤' : CATS[o.cat].icon}</span><b>${esc(entryName(o))}</b><i>${yearsLabel(o)}</i></button>`).join('')}</div>` : ''}
        <div class="pp-foot">${extra}${en.t === 'p' ?
-         `<button class="pp-ctmp">${S.contemp && S.contemp.id === en.id ? t('exitContemporaries') : t('contemporaries')}</button>` : ''}<button class="pp-zoom">${t('zoomTo')}</button></div>`;
+         `<button class="pp-ctmp">${S.contemp && S.contemp.id === en.id ? t('exitContemporaries') : t('contemporaries')}</button>` : ''}<button class="pp-zoom">${t('zoomTo')}</button></div>
+       <div class="pp-links">${extLink(wikiURL(I18N.lang, entryName(en)), t('wikiLink') + ' ↗', t('wikiTitle'))}${
+         extLink(reportURL(en), t('reportLink') + ' ↗', t('reportTitle'))}</div>`;
     $('popup').classList.add('open');
     $('popup').classList.toggle('docked', !!S.contemp);
     $('popup').scrollTop = 0;
@@ -783,13 +825,18 @@
     if (exitBtn) exitBtn.onclick = exitContemp;
     $('popup').querySelector('.pp-head').onclick = (ev) => {
       if (!canFold() || ev.target.closest('.pp-close, .pp-exit')) return;
+      if (String(getSelection())) return;    // the end of selecting the title, not a tap
       S.mini = !S.mini;
       syncMini();
     };
     syncMini();
     const ctmpBtn = $('popup').querySelector('.pp-ctmp');
     if (ctmpBtn) ctmpBtn.onclick = () => toggleContemp(en);
-    $('popup').querySelector('.pp-zoom').onclick = () => map.flyTo(en.lat, en.lon, Math.max(map.zoom, FLY_ZOOM));
+    $('popup').querySelector('.pp-zoom').onclick = () => flyToPin(en);
+    for (const b of $('popup').querySelectorAll('.pp-also button'))
+      b.onclick = () => jumpToEntry(ENTRIES.find(e => e.id === b.dataset.id));
+    $('popup').style.setProperty('--pp-max', 'none');
+    popupH = $('popup').offsetHeight;
     positionPopup();
   }
 
@@ -810,6 +857,7 @@
     S.mini = false;
     onTimeChange(true);
     if (S.selected) openPopup(S.selected);
+    syncURL();
   }
 
   /* ── contemporaries: show every figure whose life overlapped the
@@ -855,15 +903,18 @@
     if (!el) return;
     const r = el.getBoundingClientRect();
     const c = $('map').getBoundingClientRect();
-    let x = r.left - c.left + r.width / 2;
-    let y = r.top - c.top - 8;
-    // flip below the pin when the popup (with its tag badges) won't fit above
-    const need = pp.offsetHeight || 280;
-    pp.classList.toggle('below', y < Math.min(need + 16, c.height - 60));
-    if (pp.classList.contains('below')) y = r.bottom - c.top + 8;
+    const x = r.left - c.left + r.width / 2;
+    const above = r.top - c.top - 8, under = r.bottom - c.top + 8;
+    // over the pin if the card fits there, else on the roomier side; what does not fit scrolls
+    const below = above < popupH + 8 && c.height - under > above;
+    const room = Math.max(150, (below ? c.height - under : above) - 8);
+    pp.classList.toggle('below', below);
+    pp.style.setProperty('--pp-max', popupH > room ? room + 'px' : 'none');
     pp.style.left = clamp(x, 170, c.width - 170) + 'px';
-    pp.style.top = Math.max(8, y) + 'px';
+    pp.style.top = (below ? Math.min(under, c.height - Math.min(popupH, room) - 8)
+                          : Math.max(Math.min(popupH, room) + 8, above)) + 'px';
   }
+  let popupH = 0;                          // natural height of the open card
 
   function closePopup() {
     $('popup').classList.remove('open');
@@ -873,6 +924,7 @@
     if (S.contemp) { S.contemp = null; S.mini = false; onTimeChange(true); }
     syncPins(false);
     S.listDirty = true;                    // its row is no longer the selected one
+    syncURL();
   }
 
   const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
@@ -882,35 +934,38 @@
   function buildChips() {
     const wrap = $('chips');
     const tagRow = (group, cls) => {
-      const on = group === 'kind' ? S.tagKinds : S.tagEvs;
       return `<div class="tagrow"><span class="tagrow-l">${esc(catLabel(TAG_GROUPS[group]))}</span>` +
         Object.entries(TAGS).filter(([, tg]) => tg.group === group)
           .map(([k, tg]) =>
-            `<button class="chip ${cls}${on.has(k) ? ' on' : ''}" data-k="tag:${group}:${k}" title="${esc(catLabel(tg))}">
+            `<button class="chip ${cls}" data-k="tag:${group}:${k}" title="${esc(catLabel(tg))}">
                <span>${tg.icon}</span>${esc(catLabel(tg))}</button>`).join('') +
         `</div>`;
     };
     wrap.innerHTML =
-      `<button class="chip tchip${S.showEvents ? ' on' : ''}" data-k="__e">${t('chipEvents')}</button>` +
-      `<button class="chip tchip${S.showPersons ? ' on' : ''}" data-k="__p">${t('chipFigures')}</button>` +
-      `<span class="chip-sep"></span>` +
+      `<button class="chip tchip" data-k="__e">${t('chipEvents')}</button>` +
+      `<button class="chip tchip" data-k="__p">${t('chipFigures')}</button>` +
+      `<button class="chip morechip" data-k="__more" aria-controls="chipsMore"></button>` +
+      `<button class="chip allchip" data-k="__all">${t('chipReset')}</button>` +
+      `<div id="chipsMore">` +
       Object.entries(CATS).map(([k, c]) =>
-        `<button class="chip cchip on" data-k="${k}" style="--c:${c.color}">
+        `<button class="chip cchip" data-k="${k}" style="--c:${c.color}">
            <span>${c.icon}</span>${esc(catLabel(c))}</button>`).join('') +
-      `<span class="chip-sep"></span><button class="chip allchip" data-k="__all">${t('chipReset')}</button>` +
-      tagRow('kind', 'gchip') + tagRow('ev', 'echip');
+      tagRow('kind', 'gchip') + tagRow('ev', 'echip') + `</div>`;
+    syncChips();
     // onclick (not addEventListener): buildChips reruns on every langchange,
     // a second listener would double-toggle every click
     wrap.onclick = (ev) => {
       const chip = ev.target.closest('.chip');
       if (!chip) return;
       const k = chip.dataset.k;
-      if (k === '__all') {
-        S.cats = new Set(Object.keys(CATS));
-        S.showEvents = S.showPersons = true;
-        S.tagKinds.clear();
-        S.tagEvs.clear();
-      } else if (k === '__e') S.showEvents = !S.showEvents;
+      if (k === '__more') {
+        chipsOpen = !chipsOpen;
+        try { localStorage.setItem('histmap.filters', chipsOpen ? 'open' : 'closed'); } catch (e) { /* storage blocked */ }
+        syncChips();
+        return;
+      }
+      if (k === '__all') clearFilters();
+      else if (k === '__e') S.showEvents = !S.showEvents;
       else if (k === '__p') S.showPersons = !S.showPersons;
       else if (k.startsWith('tag:')) {
         const [, group, key] = k.split(':');
@@ -919,16 +974,45 @@
       }
       else if (S.cats.has(k)) S.cats.delete(k);
       else S.cats.add(k);
-      for (const c of wrap.querySelectorAll('.cchip'))
-        c.classList.toggle('on', S.cats.has(c.dataset.k));
-      wrap.querySelector('[data-k="__e"]').classList.toggle('on', S.showEvents);
-      wrap.querySelector('[data-k="__p"]').classList.toggle('on', S.showPersons);
-      for (const c of wrap.querySelectorAll('.gchip, .echip')) {
-        const [, group, key] = c.dataset.k.split(':');
-        c.classList.toggle('on', (group === 'kind' ? S.tagKinds : S.tagEvs).has(key));
-      }
+      syncChips();
       onTimeChange(true);
+      syncURL();
     };
+  }
+
+  // the category and tag chips are folded away by default: open, they leave
+  // room for three rows of the list
+  let chipsOpen = false;
+  try { chipsOpen = localStorage.getItem('histmap.filters') === 'open'; } catch (e) { /* storage blocked */ }
+
+  function clearFilters() {
+    S.cats = new Set(Object.keys(CATS));
+    S.showEvents = S.showPersons = true;
+    S.tagKinds.clear();
+    S.tagEvs.clear();
+  }
+
+  /** the chips show the state of the filters, whoever changed it */
+  function syncChips() {
+    const wrap = $('chips');
+    const on = (k) => {
+      if (k === '__e') return S.showEvents;
+      if (k === '__p') return S.showPersons;
+      if (!k.startsWith('tag:')) return S.cats.has(k);
+      const [, group, key] = k.split(':');
+      return (group === 'kind' ? S.tagKinds : S.tagEvs).has(key);
+    };
+    for (const c of wrap.querySelectorAll('.tchip, .cchip, .gchip, .echip')) {
+      c.classList.toggle('on', on(c.dataset.k));
+      c.setAttribute('aria-pressed', String(on(c.dataset.k)));
+    }
+    const inside = Object.keys(CATS).length - S.cats.size + S.tagKinds.size + S.tagEvs.size;
+    const more = wrap.querySelector('.morechip');
+    more.textContent = t('filtersBtn') + (inside ? ' · ' + inside : '') + (chipsOpen ? ' ▴' : ' ▾');
+    more.classList.toggle('on', inside > 0);
+    more.setAttribute('aria-expanded', String(chipsOpen));
+    $('chipsMore').hidden = !chipsOpen;
+    wrap.querySelector('.allchip').hidden = !inside && S.showEvents && S.showPersons;
   }
 
   /* ══ search ══════════════════════════════════════════════════ */
@@ -968,14 +1052,24 @@
     drop.classList.add('open');
   }
 
-  function jumpToEntry(en) {
+  function jumpToEntry(en, step = true) {
     if (!en) return;
+    if (step && !tour && !(S.selected && S.selected.id === en.id)) writeURL(false);   // before the view changes
     $('search').value = '';
     S.search = '';
+    window.dispatchEvent(new Event('searchset'));
     drop.classList.remove('open');
+    if (S.contemp && S.contemp.id !== en.id) { S.contemp = null; S.mini = false; }
+    if (!passesFilters(en)) {              // asked for by name: it has to be seen
+      clearFilters();
+      syncChips();
+      toast(t('filtersOff'));
+    }
     const span = Math.min(800, Math.max(60, en.y1 - en.y0 + 40));
     timeline.setWindow((en.y0 + en.y1) / 2, span);
-    selectEntry(en, true);
+    onTimeChange(true);
+    leaving = true;
+    try { selectEntry(en, true, step); } finally { leaving = false; }
   }
 
   drop.addEventListener('pointerdown', (ev) => {
@@ -993,10 +1087,11 @@
     S.search = ev.target.value.trim();
     onTimeChange(true);
     renderSearchDrop();
+    syncURL();
   });
   $('search').addEventListener('keydown', (ev) => {
     if (ev.key === 'Escape') {
-      ev.target.value = ''; S.search = ''; onTimeChange(true); renderSearchDrop(); ev.target.blur();
+      ev.target.value = ''; S.search = ''; onTimeChange(true); renderSearchDrop(); syncURL(); ev.target.blur();
     } else if (ev.key === 'Enter') {
       const hits = allTimeMatches(S.search);
       if (hits.length) jumpToEntry(hits[0]);
@@ -1038,7 +1133,7 @@
     const sel = $('periodSel');
     if (!sel) return;
     sel.innerHTML =
-      `<option value="" hidden></option>` +
+      `<option value="" hidden>${esc(t('periodPh'))}</option>` +
       `<option value="__all">${esc(t('allHistory'))}</option>` +
       Timeline.ERAS.map(e => `<option value="${e.key}">${esc(t('era_' + e.key))}</option>`).join('');
     sel.selectedIndex = 0;                 // action menu — no persistent state to keep in sync
@@ -1133,6 +1228,8 @@
     const btn = ev.target.closest && ev.target.closest('button');
     if (ev.key === ' ' && btn && btn !== clickedBtn) return;
     const w = timeline.width;
+    if (tour && ev.key === ' ') { $('tourPause').click(); ev.preventDefault(); return; }
+    if (/^(Arrow(Left|Right)|Home|End|[-+=_])$/.test(ev.key)) pauseTour();
     switch (ev.key) {
       case 'ArrowLeft': stepYears(ev.shiftKey ? -w : -w / 4); ev.preventDefault(); break;
       case 'ArrowRight': stepYears(ev.shiftKey ? w : w / 4); ev.preventDefault(); break;
@@ -1192,7 +1289,6 @@
 
   /* ══ guided tours ════════════════════════════════════════════ */
 
-  let tour = null;   // { def, i, timer }
 
   function buildTourMenu() {
     $('tourMenu').innerHTML = TOURS.map((tr, i) =>
@@ -1209,63 +1305,182 @@
     startTour(TOURS[+b.dataset.i]);
   });
 
+  /* { def, i, timer (next stop), select (its pin opens a moment later), paused } */
+  const TOUR_STEP_MS = 7000;
+
   function startTour(def) {
     stopTour();
-    tour = { def, i: -1, timer: 0 };
+    if (S.playing) togglePlay();
+    writeURL(false);
+    writeURL(true);                        // Back leaves the tour for the view before it
+    if (S.contemp) closePopup();
+    tour = { def, i: 0, timer: 0, select: 0, paused: false };
     $('tourbar').classList.add('open');
-    $('tourTitle').textContent = tourField(def, 'name');
-    nextTourStep();
+    showTourStep(0);
   }
 
-  function nextTourStep() {
+  function showTourStep(i) {
     if (!tour) return;
-    tour.i++;
-    if (tour.i >= tour.def.steps.length) { stopTour(); return; }
+    if (i >= tour.def.steps.length) { stopTour(); return; }
+    tour.i = Math.max(0, i);
     const s = tour.def.steps[tour.i];
+    clearTimeout(tour.select);
     timeline.setWindow(s.y, s.w || 20, false);
     onTimeChange(true);
     if (isFinite(s.lat) && isFinite(s.lon)) {
       const n = PROJ.fromLatLon(s.lat, s.lon);
       map.setView(n.nx, n.ny, s.z || 4, true, 900);
     }
-    if (s.id) {
-      const en = ENTRIES.find(e => e.id === s.id);
-      if (en) setTimeout(() => { if (tour) selectEntry(en, false); }, 800);
-    }
-    $('tourNote').textContent = tourField(s, 'note');
-    $('tourStep').textContent = (tour.i + 1) + ' / ' + tour.def.steps.length;
+    const en = s.id && ENTRIES.find(e => e.id === s.id);
+    if (en) tour.select = setTimeout(() => selectEntry(en, false, false), 800);
+    drawTourBar();
+    armTour();
+  }
+
+  function armTour() {
     clearTimeout(tour.timer);
-    tour.timer = setTimeout(nextTourStep, 7000);
+    if (!tour.paused) tour.timer = setTimeout(() => showTourStep(tour.i + 1), TOUR_STEP_MS);
+  }
+
+  function drawTourBar() {
+    if (!tour) return;
+    $('tourTitle').textContent = tourField(tour.def, 'name');
+    $('tourNote').textContent = tourField(tour.def.steps[tour.i], 'note');
+    $('tourStep').textContent = (tour.i + 1) + ' / ' + tour.def.steps.length;
+    $('tourPrev').disabled = tour.i === 0;
+    $('tourPause').textContent = tour.paused ? '▶' : '⏸';
+    $('tourPause').title = t(tour.paused ? 'tourResumeTitle' : 'tourPauseTitle');
+    $('tourPause').setAttribute('aria-label', $('tourPause').title);
+  }
+
+  function pauseTour() {
+    if (!tour || tour.paused) return;
+    tour.paused = true;
+    clearTimeout(tour.timer);
+    drawTourBar();
   }
 
   function stopTour() {
     if (!tour) return;
     clearTimeout(tour.timer);
+    clearTimeout(tour.select);
     tour = null;
     $('tourbar').classList.remove('open');
   }
 
-  $('tourNext').onclick = () => tour && nextTourStep();
+  $('tourPrev').onclick = () => tour && showTourStep(tour.i - 1);
+  $('tourNext').onclick = () => tour && showTourStep(tour.i + 1);
+  $('tourPause').onclick = () => {
+    if (!tour) return;
+    if (!tour.paused) { pauseTour(); return; }
+    tour.paused = false;
+    showTourStep(tour.i);                  // back to the stop, wherever the visitor has wandered
+  };
   $('tourStop').onclick = stopTour;
+  // whoever takes the map, the card or the time into their own hands is reading:
+  // the tour waits until ▶
+  for (const id of ['main', 'timebar'])
+    for (const type of ['pointerdown', 'wheel'])
+      $(id).addEventListener(type, pauseTour, { capture: true, passive: true });
 
-  /* ══ URL sharing & toast ═════════════════════════════════════ */
+  /* ══ address bar: links, Back and Forward ═════════════════════
+   * The address describes the whole view:
+   *   y w vs ve      time window and visible part of the scale
+   *   lat lon z      map
+   *   e ctmp         open entry, contemporaries mode
+   *   cat show kind ev q   filters, only when they are set
+   *   lang           language
+   * It follows every change (replaceState); opening an entry adds a step to the
+   * browser history, so Back returns to the entry – and the view – before it. */
 
+  const REPO = 'https://github.com/vkuksynok/HistoryMap';
   let urlTimer = 0;
+  let linkDone = false;                    // the link the page was opened with has been carried out
+
+  function viewURL() {
+    const to = map._anim ? map._anim.to : map;           // in flight: where it is going
+    const ll = PROJ.toLatLon(to.cx, to.cy);
+    const p = new URLSearchParams();
+    if (S.selected) p.set('e', S.selected.id);
+    if (S.contemp) p.set('ctmp', '1');
+    p.set('y', Math.round(timeline.center));
+    p.set('w', Math.round(timeline.width));
+    if (timeline.viewStart > timeline.minYear + 1 || timeline.viewEnd < timeline.maxYear - 1) {
+      p.set('vs', Math.round(timeline.viewStart));       // share the zoomed scale too
+      p.set('ve', Math.round(timeline.viewEnd));
+    }
+    p.set('lat', Math.max(-78, Math.min(78, ll.lat)).toFixed(2));
+    p.set('lon', ll.lon.toFixed(2));
+    p.set('z', to.zoom.toFixed(1));
+    if (S.cats.size < Object.keys(CATS).length) p.set('cat', [...S.cats].join(','));
+    if (!S.showEvents || !S.showPersons) p.set('show', S.showEvents ? 'e' : S.showPersons ? 'p' : '');
+    if (S.tagKinds.size) p.set('kind', [...S.tagKinds].join(','));
+    if (S.tagEvs.size) p.set('ev', [...S.tagEvs].join(','));
+    if (S.search) p.set('q', S.search);
+    p.set('lang', I18N.lang);
+    return location.pathname + '?' + p.toString().replace(/%2C/g, ',');
+  }
+
+  function writeURL(push) {
+    clearTimeout(urlTimer);
+    if (!linkDone) return;
+    try { history[push ? 'pushState' : 'replaceState'](null, '', viewURL()); }
+    catch (e) { /* the browser limits how often this may be called */ }
+  }
+
+  function readFilters(p) {
+    const list = (k, known) => new Set((p.get(k) || '').split(',').filter(x => known(x)));
+    S.cats = p.has('cat') ? list('cat', k => CATS[k]) : new Set(Object.keys(CATS));
+    S.showEvents = !p.has('show') || p.get('show') === 'e';
+    S.showPersons = !p.has('show') || p.get('show') === 'p';
+    S.tagKinds = list('kind', k => TAGS[k] && TAGS[k].group === 'kind');
+    S.tagEvs = list('ev', k => TAGS[k] && TAGS[k].group === 'ev');
+    S.search = (p.get('q') || '').trim();
+    $('search').value = S.search;
+    window.dispatchEvent(new Event('searchset'));        // js/mobile.js marks its 🔍 button
+  }
+
+  /** opens the entry an address names; an address without a view flies to it */
+  function openLinked(p) {
+    if (!p.get('e')) return;
+    const en = ENTRIES.find(e => e.id === p.get('e'));
+    if (!en || !visibleInLang(en, I18N.lang)) { toast(t('linkMissing')); return; }
+    if (p.has('ctmp') && en.t === 'p') { S.contemp = en; S.mini = true; onTimeChange(true); }
+    if (p.has('y') && S.active.has(en.id)) selectEntry(en, !p.has('lat'), false);
+    else jumpToEntry(en, false);
+  }
+
+  window.addEventListener('popstate', () => {
+    clearTimeout(urlTimer);
+    const p = new URLSearchParams(location.search);
+    const num = (k) => p.has(k) ? parseFloat(p.get(k)) : NaN;
+    if (!isFinite(num('y'))) return;
+    stopTour();
+    if (S.playing) togglePlay();
+    $('popup').classList.remove('open');
+    drop.classList.remove('open');
+    S.selected = timeline.selected = S.contemp = null;
+    S.mini = false;
+    readFilters(p);
+    syncChips();
+    timeline._anim = timeline._viewAnim = null;
+    timeline.setViewRange(isFinite(num('vs')) ? num('vs') : timeline.minYear,
+                          isFinite(num('ve')) ? num('ve') : timeline.maxYear);
+    timeline.setWindow(num('y'), num('w') || 100, false);
+    onTimeChange(true);
+    timeline.draw();
+    if (isFinite(num('lat')) && isFinite(num('lon'))) {
+      const n = PROJ.fromLatLon(num('lat'), num('lon'));
+      map.setView(n.nx, n.ny, num('z') || map.zoom, true, 500);
+    }
+    openLinked(p);
+  });
+
   function syncURL() {
     clearTimeout(urlTimer);
     urlTimer = setTimeout(() => {
-      if (map._anim) { syncURL(); return; }        // don't snapshot mid-flight
-      const ll = PROJ.toLatLon(map.cx, map.cy);
-      const lat = Math.max(-78, Math.min(78, ll.lat));
-      const p = new URLSearchParams({
-        y: Math.round(timeline.center), w: Math.round(timeline.width),
-        lat: lat.toFixed(2), lon: ll.lon.toFixed(2), z: map.zoom.toFixed(1)
-      });
-      if (timeline.viewStart > timeline.minYear + 1 || timeline.viewEnd < timeline.maxYear - 1) {
-        p.set('vs', Math.round(timeline.viewStart));       // share the zoomed scale too
-        p.set('ve', Math.round(timeline.viewEnd));
-      }
-      history.replaceState(null, '', '?' + p.toString());
+      if (map._anim) syncURL();                    // don't snapshot mid-flight
+      else writeURL(false);
     }, 700);
   }
 
@@ -1279,17 +1494,8 @@
   window.toast = toast;   // used by editor.js too
 
   $('btnShare').onclick = async () => {
-    syncURL();
-    clearTimeout(urlTimer); urlTimer = 0;
-    const ll = PROJ.toLatLon(map.cx, map.cy);
-    const lat = Math.max(-78, Math.min(78, ll.lat));    // same clamp as syncURL
-    const zoomed = timeline.viewStart > timeline.minYear + 1 ||
-                   timeline.viewEnd < timeline.maxYear - 1;
-    const url = location.origin + location.pathname + '?y=' + Math.round(timeline.center) +
-      '&w=' + Math.round(timeline.width) +
-      (zoomed ? '&vs=' + Math.round(timeline.viewStart) + '&ve=' + Math.round(timeline.viewEnd) : '') +
-      '&lat=' + lat.toFixed(2) +
-      '&lon=' + ll.lon.toFixed(2) + '&z=' + map.zoom.toFixed(1);
+    writeURL(false);
+    const url = location.origin + viewURL();
     try {
       await navigator.clipboard.writeText(url);
       toast(t('linkCopied'));
@@ -1377,9 +1583,12 @@
     $('btnSpeed').textContent = speedLabel();
     spanLabel();
     if (S.search) renderSearchDrop();
+    drawTourBar();
+    syncURL();
   });
 
   /* ══ first draw — last, when everything above is defined ═══════ */
+  readFilters(qp);
   buildChips();
   buildPeriodSel();
   buildList();
@@ -1388,7 +1597,15 @@
   onTimeChange(true);
   document.documentElement.classList.add('ready');   // takes the loading bar away
 
+  // the entry named in the link: after js/mobile.js, which keeps its pin above the sheet
+  document.addEventListener('DOMContentLoaded', () => {
+    openLinked(qp);
+    linkDone = true;
+    syncURL();
+  });
+
   console.log('History Atlas ready —', ENTRIES.length, 'entries, projection:', PROJ.name);
   window.__atlas = { map, timeline, S, selectEntry, onTimeChange,     // debugging/testing hook,
-                     togglePlay, closePopup, jumpToEntry, applyEra };  // also drives js/mobile.js
+                     togglePlay, closePopup, jumpToEntry, applyEra, startTour,
+                     get tour() { return tour; } };  // also drives js/mobile.js
 })();

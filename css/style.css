@@ -358,8 +358,11 @@ html.ready #main::before { content: none; }
 .cchip:not(.on) { opacity: .38; text-decoration: line-through; }
 .tchip.on { color: #ffe9b0; border-color: #e8b64c66; background: rgba(232,182,76,.08); }
 .tchip:not(.on) { opacity: .38; }
-.chip-sep { width: 1px; background: #222c3e; margin: 2px 3px; }
-.allchip { color: #6d7a8d; }
+.allchip { color: #8b98a9; }
+.morechip { margin-left: auto; color: #8b98a9; }
+.morechip.on { color: #ffe9b0; border-color: #e8b64c66; background: rgba(232,182,76,.08); }
+.chip[hidden], #chipsMore[hidden] { display: none; }
+#chipsMore { display: flex; flex-wrap: wrap; gap: 5px; width: 100%; padding-top: 4px; }
 
 #list { flex: 1; overflow-y: auto; overflow-anchor: none; padding: 6px; }
 #list::-webkit-scrollbar { width: 9px; }
@@ -399,12 +402,15 @@ html.ready #main::before { content: none; }
   border: 1px solid #3a4a63;
   border-radius: 12px;
   padding: 12px 14px;
+  max-height: var(--pp-max, none);       /* positionPopup: the room beside the pin */
+  overflow-y: auto;
   z-index: 20;
   transform: translate(-50%, -100%);
   box-shadow: 0 10px 34px rgba(0,0,0,.6);
   opacity: 0; pointer-events: none;
   transition: opacity .18s;
 }
+#popup { scrollbar-width: thin; scrollbar-color: #3a4a63 transparent; }
 #popup.open { opacity: 1; pointer-events: auto; }
 #popup.below { transform: translate(-50%, 0); }
 
@@ -450,6 +456,24 @@ html.ready #main::before { content: none; }
 }
 
 .pp-desc { margin: 10px 0; font-size: 12.5px; color: #c4cedd; line-height: 1.55; }
+/* the text can be selected and copied */
+.pp-t :is(b, small), .pp-desc, .pp-src { user-select: text; -webkit-user-select: text; }
+.pp-desc, .pp-src { cursor: text; }
+#popup a { color: #9cc3f0; text-decoration: none; }
+#popup a:hover { text-decoration: underline; }
+.pp-also { border-top: 1px solid #1d2634; padding: 7px 0 4px; }
+.pp-also small { display: block; margin-bottom: 2px; font-size: 10.5px; color: #8b98a9; }
+.pp-also button {
+  display: flex; align-items: baseline; gap: 7px;
+  width: calc(100% + 12px); margin: 0 -6px;
+  padding: 3px 6px;
+  border-radius: 6px;
+  font-size: 12px; text-align: left;
+}
+.pp-also button:hover { background: #1a2333; }
+.pp-also b { flex: 0 1 auto; min-width: 0; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pp-also i { flex: none; margin-left: auto; font-style: normal; font-size: 10.5px; color: #8b98a9; }
+.pp-links { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 14px; margin-top: 9px; font-size: 11px; }
 .pp-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .pp-age { font-size: 11px; color: #e8b64c; font-style: italic; }
 .pp-zoom {
@@ -750,7 +774,7 @@ html.ready #main::before { content: none; }
 #tourTitle { color: #e8b64c; font-size: 13px; white-space: nowrap; }
 #tourNote { flex: 1; font-size: 12.5px; color: #c4cedd; line-height: 1.4; }
 .tour-step { color: #6d7a8d; font-size: 11px; white-space: nowrap; }
-#tourNext, #tourStop {
+#tourbar button {
   padding: 5px 11px;
   border-radius: 8px;
   border: 1px solid #3a4a63;
@@ -759,7 +783,8 @@ html.ready #main::before { content: none; }
 }
 #tourNext { color: #ffe9b0; }
 #tourStop { color: #c07070; }
-#tourNext:hover, #tourStop:hover { background: #1a2333; }
+#tourbar button:hover { background: #1a2333; }
+#tourbar button:disabled { opacity: .35; pointer-events: none; }
 
 #toast {
   position: fixed;
@@ -1150,6 +1175,9 @@ html.m .pp-x { width: 34px; height: 34px; font-size: 19px; }
 html.m .pp-t b { font-size: 16px; }
 html.m .pp-desc { font-size: 13.5px; }
 html.m .pp-foot { flex-wrap: wrap; }
+html.m .pp-also button { padding: 8px 6px; font-size: 13px; }
+html.m .pp-links { margin-top: 6px; font-size: 12.5px; }
+html.m .pp-links a { padding: 7px 0; }
 html.m .pp-zoom, html.m .pp-ctmp { padding: 9px 12px; font-size: 12.5px; }
 
 /* event list → bottom sheet above the popup */
@@ -1177,7 +1205,9 @@ html.m #tourbar {
   padding: 9px 12px;
 }
 html.m #tourNote { flex-basis: 100%; order: 3; }
-html.m #tourNext, html.m #tourStop { padding: 8px 12px; }
+html.m #tourbar button { padding: 8px 12px; }
+html.m #tourTitle { display: none; }                 /* the four buttons need the row */
+html.m .tour-step { margin-right: auto; }
 html.m #toast {                                      /* under the header: the bottom belongs to the sheets */
   top: calc(var(--hdr, 52px) + 10px); bottom: auto;
   width: max-content;
