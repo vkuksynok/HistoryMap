@@ -25,10 +25,10 @@
     selected: null,
     playing: false,
     speed: 30,                            // years / second
-    markerEls: new Map(),                 // id -> element
-    normCache: new Map(),                 // id -> {nx, ny}
+    active: new Map(),                    // id -> entry: everything in the time window that passes the filters
+    markerEls: new Map(),                 // id -> element: only the pins that can be seen (see syncPins)
     clusterEls: new Map(),                // cell key -> cluster bubble el
-    markerCell: new Map(),                // marker id -> cell key (for hover sync)
+    syncedAt: null,                       // map centre of the last syncPins
     contemp: null,                        // anchor figure for contemporaries mode
     mini: false,                          // popup collapsed to its header strip
     fan: null,                            // active hover fan-out ({ids, els, timer})
@@ -37,6 +37,8 @@
     _listKey: ''
   };
 
+  const LABEL_Z = 3.6;                     // pins carry their names from this zoom on
+  const PIN_PAD = 240;                     // px around the map kept filled with pins, so a pan has them ready
   const FLY_ZOOM = 5.2;
   const CLUSTER_Z = 5.0, CLUSTER_CELL = 90;   // low-zoom clustering (layer px per cell)
   const FAN_GAP = 32;                      // px: dots closer than this count as a pile (dot = 26px)
@@ -73,14 +75,21 @@
 
   let overlay = null;
 
-  const map = new TileMap($('map'), {
+  // js/boot.js has already put the map on screen (at the saved or linked place)
+  const map = window.__bootMap;
+  map.cb = {
     onZoomChange: () => {
-      repositionMarkers(); updateClusters(); updateStackBadges(); positionPopup(); syncLabelMode();
-      if (overlay) overlay.layout(map.worldSize(), map.zoom);
+      syncPins(false); positionPopup();
+      map.markerLayer.classList.toggle('show-labels', map.zoom >= LABEL_Z);
+      overlay.layout(map.worldSize(), map.zoom);
     },
-    onPan: () => positionPopup(),
-    onMoveEnd: () => saveState()
-  });
+    onPan: () => {
+      unspread();
+      if (pannedFar()) syncPins(false);
+      positionPopup();
+    },
+    onMoveEnd: () => { syncPins(false); saveState(); }
+  };
 
   const timeline = new Timeline($('timeline'), {
     entries: ENTRIES,
@@ -93,33 +102,25 @@
 
   overlay = new Overlay(map.worldEl);
 
-  /* URL state (?y=&w=&vs=&ve=&lat=&lon=&z=) overrides the saved view */
+  /* URL state (?y=&w=&vs=&ve=) overrides the saved time window;
+   * the map's own part (lat, lon, z) is read by js/boot.js */
   const qp = new URLSearchParams(location.search);
   const urlView = qp.has('y') ? {
     y: parseFloat(qp.get('y')),
     w: parseFloat(qp.get('w')),
     vs: parseFloat(qp.get('vs')),
-    ve: parseFloat(qp.get('ve')),
-    lat: parseFloat(qp.get('lat')), lon: parseFloat(qp.get('lon')),
-    z: parseFloat(qp.get('z'))
+    ve: parseFloat(qp.get('ve'))
   } : null;
 
   /* restore saved view */
   try {
     if (urlView && isFinite(urlView.y)) {
-      if (isFinite(urlView.lat) && isFinite(urlView.lon)) {
-        const n = PROJ.fromLatLon(urlView.lat, urlView.lon);
-        map.setView(n.nx, n.ny, isFinite(urlView.z) ? urlView.z : 3, false);
-      } else if (isFinite(urlView.z)) {
-        map.setView(map.cx, map.cy, urlView.z, false);   // zoom-only link
-      }
       timeline.setWindow(urlView.y, isFinite(urlView.w) ? urlView.w : 100, false);
       if (isFinite(urlView.vs) && isFinite(urlView.ve))
         timeline.setViewRange(urlView.vs, urlView.ve);
     } else {
       const sv = JSON.parse(localStorage.getItem('histmap.view') || 'null');
       if (sv) {
-        map.setView(sv.cx, sv.cy, sv.zoom);
         timeline.setWindow(sv.center, sv.width, false);
         if (isFinite(sv.vs) && isFinite(sv.ve))
           timeline.setViewRange(sv.vs, sv.ve);
@@ -127,28 +128,19 @@
     }
   } catch (e) { /* ignore */ }
 
-  // small screens: the list is a sheet over the map, so it always starts closed;
-  // on wide ones the panel is docked beside the map and keeps its last state
+  // the panel's first state is set in js/boot.js, before the map measures itself
   const NARROW = matchMedia('(max-width: 980px)');
-  let panelClosed = NARROW.matches;
-  try { panelClosed = panelClosed || localStorage.getItem('histmap.panel') === 'closed'; } catch (e) { /* storage blocked */ }
-  setPanel(!panelClosed);
 
   function setPanel(open) {
     $('sidepanel').classList.toggle('closed', !open);
     syncDock();
+    if (open) renderList();                // a closed panel is not kept up to date
   }
   // #main.docked narrows the map to the area beside the panel (style.css)
   function syncDock() {
     $('main').classList.toggle('docked', !$('sidepanel').classList.contains('closed'));
   }
 
-  buildChips();
-  buildPeriodSel();
-  buildList();
-  overlay.layout(map.worldSize(), map.zoom);
-  syncLabelMode();
-  onTimeChange(true);
 
   /* ══ markers ═════════════════════════════════════════════════ */
 
@@ -211,11 +203,20 @@
     return best < NO_MATCH ? best : rest.some(s => s.includes(q)) ? 4 : NO_MATCH;
   }
 
+  /* map position of an entry; editing one replaces its object, so nothing goes stale */
+  const norms = new WeakMap();
+  function normOf(en) {
+    let n = norms.get(en);
+    if (!n) norms.set(en, n = PROJ.fromLatLon(en.lat, en.lon));
+    return n;
+  }
+
   function makeMarker(en) {
     const cat = CATS[en.cat];
     const el = document.createElement('div');
     el.className = `marker c-${en.cat} t-${en.t}`;
     el.dataset.id = en.id;
+    el._en = en;
     el.innerHTML =
       `<div class="dot" style="border-color:${cat.color};color:${cat.color}">${en.t === 'p' ? '👤' : cat.icon}</div>` +
       `<div class="label" style="--c:${cat.color}">${esc(entryName(en))}</div>`;
@@ -233,79 +234,117 @@
     el.addEventListener('mouseenter', () => hoverSync(en.id, true));
     el.addEventListener('mouseleave', () => hoverSync(en.id, false));
     map.markerLayer.appendChild(el);
-    const n = PROJ.fromLatLon(en.lat, en.lon);
-    S.normCache.set(en.id, n);
-    placeMarker(el, n);
-    return el;                            // the caller turns it 'on' (see onTimeChange)
+    return el;                            // the caller places it and turns it 'on' (see syncPins)
   }
 
-  function placeMarker(el, n) {
-    const p = map.normToLayer(n.nx, n.ny);
-    el.style.left = p.x + 'px';
-    el.style.top = p.y + 'px';
-  }
+  /* ── pins on the map ─────────────────────────────────────────────
+   * S.active holds every entry of the time window — up to thousands. Only the
+   * pins that can be seen get an element: inside the map plus PIN_PAD around
+   * it, and not swallowed by a cluster. At low zoom nearby pins collapse into
+   * a counted bubble; clicking drills in. Above CLUSTER_Z every pin is shown
+   * individually (hover-lift handles the rest). The selected pin always has
+   * its element — the popup hangs on it.
+   * fade: pins leave and enter with the time window (true) or just because the
+   * map moved (false: no animation). ──────────────────────────────── */
 
-  function repositionMarkers() {
-    for (const [id, el] of S.markerEls) {
-      const n = S.normCache.get(id);
-      if (n) placeMarker(el, n);
-    }
-  }
+  const cellKey = (n, k) => Math.floor(n.nx / k) + ':' + Math.floor(n.ny / k);
 
-  /* ── marker clustering — at low zoom, nearby pins collapse into a
-   * counted bubble; clicking drills in. Above CLUSTER_Z every pin is
-   * shown individually (hover-lift handles the rest). ─────────── */
-
-  function updateClusters() {
-    unspread();                            // zoom/time/selection change ends any fan-out
-    for (const el of S.markerEls.values()) el.classList.remove('clu-off');
-    S.markerCell.clear();
-    if (map.zoom >= CLUSTER_Z) { clearClusters(); return; }
-
+  // has the map slid so far that the prepared margin is about to run out?
+  function pannedFar() {
+    if (!S.syncedAt) return true;
     const ws = map.worldSize();
-    const k = CLUSTER_CELL / ws;                       // cell size in norm units
-    const cells = new Map();
-    for (const [id, el] of S.markerEls) {
-      if (el.classList.contains('sel')) continue;      // selection always solo
-      const n = S.normCache.get(id);
-      if (!n) continue;
-      const key = Math.floor(n.nx / k) + ':' + Math.floor(n.ny / k);
-      if (!cells.has(key)) cells.set(key, []);
-      cells.get(key).push({ id, el, n });
-    }
+    return Math.abs(map.cx - S.syncedAt.cx) * ws > PIN_PAD / 2 ||
+           Math.abs(map.cy - S.syncedAt.cy) * ws > PIN_PAD / 2;
+  }
 
-    const keep = new Set();
-    for (const [key, arr] of cells) {
-      if (arr.length < 2) continue;
-      keep.add(key);
-      let cx = 0, cy = 0;
-      for (const it of arr) { cx += it.n.nx; cy += it.n.ny; it.el.classList.add('clu-off'); S.markerCell.set(it.id, key); }
-      cx /= arr.length; cy /= arr.length;
-      let cEl = S.clusterEls.get(key);
-      if (!cEl) {
-        cEl = document.createElement('div');
-        cEl.className = 'cluster';
-        cEl.addEventListener('pointerdown', (ev) => ev.stopPropagation());
-        cEl.addEventListener('click', (ev) => {
-          ev.stopPropagation();
-          map.setView(cEl._c.cx, cEl._c.cy, Math.min(map.zoom + 1.4, 5.6), true, 600);
-        });
-        map.markerLayer.appendChild(cEl);
-        S.clusterEls.set(key, cEl);
+  function syncPins(fade) {
+    unspread();                            // zoom/time/selection change ends any fan-out
+    S.syncedAt = { cx: map.cx, cy: map.cy };
+    const ws = map.worldSize();
+    const hw = (map.W / 2 + PIN_PAD) / ws, hh = (map.H / 2 + PIN_PAD) / ws;
+    const seen = (nx, ny) => Math.abs(nx - map.cx) <= hw && Math.abs(ny - map.cy) <= hh;
+    const selId = S.selected ? S.selected.id : null;
+    const want = new Map();                // id -> entry
+    const keep = new Set();                // cluster keys
+
+    if (map.zoom < CLUSTER_Z) {
+      const k = CLUSTER_CELL / ws;                     // cell size in norm units
+      const cells = new Map();
+      for (const [id, en] of S.active) {
+        if (id === selId) continue;                    // selection always solo
+        const n = normOf(en), key = cellKey(n, k);
+        const c = cells.get(key);
+        if (c) { c.n++; c.x += n.nx; c.y += n.ny; }
+        else cells.set(key, { n: 1, x: n.nx, y: n.ny, en });
       }
-      cEl._c = { cx, cy };
-      cEl.textContent = arr.length;
-      cEl.style.left = (cx * ws) + 'px';
-      cEl.style.top = (cy * ws) + 'px';
+      for (const [key, c] of cells) {
+        const cx = c.x / c.n, cy = c.y / c.n;
+        if (!seen(cx, cy)) continue;
+        if (c.n === 1) want.set(c.en.id, c.en);
+        else { keep.add(key); placeCluster(key, c.n, cx, cy, ws); }
+      }
+    } else {
+      for (const [id, en] of S.active) {
+        const n = normOf(en);
+        if (seen(n.nx, n.ny)) want.set(id, en);
+      }
     }
+    if (selId !== null && S.active.has(selId)) want.set(selId, S.active.get(selId));
+
     for (const [key, cEl] of S.clusterEls) {
       if (!keep.has(key)) { cEl.remove(); S.clusterEls.delete(key); }
     }
+    for (const [id, el] of S.markerEls) {
+      if (want.get(id) === el._en) continue;           // still wanted (and not edited)
+      S.markerEls.delete(id);
+      if (fade && !S.active.has(id)) {
+        el.classList.remove('on', 'sel', 'hl', 'piled');   // dying markers must not glow on the way out
+        setTimeout(() => el.remove(), 350);
+      } else el.remove();
+    }
+    const made = [], ws0 = timeline.winStart;
+    for (const [id, en] of want) {
+      let el = S.markerEls.get(id);
+      if (!el) {
+        S.markerEls.set(id, el = makeMarker(en));
+        made.push(el);
+      }
+      if (el._ws !== ws) {                 // a pin only moves inside its layer when the zoom changes
+        const n = normOf(en);
+        el._ws = ws;
+        el.style.left = (el._px = n.nx * ws) + 'px';
+        el.style.top = (el._py = n.ny * ws) + 'px';
+      }
+      el.classList.toggle('fresh', en.y0 >= ws0);      // started inside window
+      el.classList.toggle('sel', id === selId);
+    }
+    if (made.length) {
+      // flush the pre-'on' style once for the whole batch so the fade-in runs;
+      // a flush per marker would lay the page out again for every single pin
+      if (fade) void made[0].offsetWidth;
+      for (const el of made) el.classList.add('on');
+    }
+    updateStackBadges();
+    declutterLabels();
   }
 
-  function clearClusters() {
-    for (const cEl of S.clusterEls.values()) cEl.remove();
-    S.clusterEls.clear();
+  function placeCluster(key, count, cx, cy, ws) {
+    let cEl = S.clusterEls.get(key);
+    if (!cEl) {
+      cEl = document.createElement('div');
+      cEl.className = 'cluster';
+      cEl.addEventListener('pointerdown', (ev) => ev.stopPropagation());
+      cEl.addEventListener('click', (ev) => {
+        ev.stopPropagation();
+        map.setView(cEl._c.cx, cEl._c.cy, Math.min(map.zoom + 1.4, 5.6), true, 600);
+      });
+      map.markerLayer.appendChild(cEl);
+      S.clusterEls.set(key, cEl);
+    }
+    cEl._c = { cx, cy };
+    if (cEl._n !== count) cEl.textContent = cEl._n = count;
+    cEl.style.left = (cx * ws) + 'px';
+    cEl.style.top = (cy * ws) + 'px';
   }
 
   /* ── hover fan-out ("spiderfy") — above the cluster zoom every pin is
@@ -320,12 +359,9 @@
     while (queue.length) {
       const cur = queue.shift();
       out.push(cur);
-      const x1 = parseFloat(cur.style.left) || 0, y1 = parseFloat(cur.style.top) || 0;
       for (const [id2, el2] of S.markerEls) {
         if (seen.has(id2)) continue;
-        if (!el2.classList.contains('on') || el2.classList.contains('clu-off')) continue;
-        const x2 = parseFloat(el2.style.left) || 0, y2 = parseFloat(el2.style.top) || 0;
-        if (Math.hypot(x2 - x1, y2 - y1) < FAN_GAP) { seen.add(id2); queue.push(el2); }
+        if (Math.hypot(el2._px - cur._px, el2._py - cur._py) < FAN_GAP) { seen.add(id2); queue.push(el2); }
       }
     }
     return out;
@@ -428,9 +464,6 @@
       const g = FAN_GAP;
       const cells = new Map(), live = [];
       for (const el of S.markerEls.values()) {
-        if (!el.classList.contains('on') || el.classList.contains('clu-off')) continue;
-        el._px = parseFloat(el.style.left) || 0;
-        el._py = parseFloat(el.style.top) || 0;
         live.push(el);
         const key = Math.floor(el._px / g) + ':' + Math.floor(el._py / g);
         if (!cells.has(key)) cells.set(key, []);
@@ -478,23 +511,17 @@
     }
   }
 
-  function syncLabelMode() {
-    map.markerLayer.classList.toggle('show-labels', map.zoom >= 3.6);
-    declutterLabels();
-  }
-
   /* greedy label collision avoidance (screen-space bboxes) */
   function declutterLabels() {
     const els = [...S.markerEls.values()];
-    if (map.zoom < 3.6 || els.length > 220) {
+    if (map.zoom < LABEL_Z || els.length > 500) {
       els.forEach(e => e.classList.remove('lbl-off')); return;
     }
     const items = els.map(el => {
-      const lab = el.querySelector('.label');
+      if (!el._lw) el._lw = el.querySelector('.label').textContent.length * 6.2 + 22;
       return {
         el, sel: el.classList.contains('sel'),
-        x: parseFloat(el.style.left) || 0, y: parseFloat(el.style.top) || 0,
-        w: lab.textContent.length * 6.2 + 22
+        x: el._px, y: el._py, w: el._lw
       };
     }).sort((a, b) => (b.sel - a.sel) || (a.y - b.y));
     const taken = [];
@@ -520,10 +547,11 @@
     if (on) spreadFrom(m);                 // pile under the cursor (or under a list hover) fans open
     else scheduleFanCollapse(id);
     // if the marker is inside a cluster, light the bubble up too
-    const ck = S.markerCell.get(id);
-    const cEl = ck && S.clusterEls.get(ck);
+    const en = S.active.get(id);
+    const cEl = en && map.zoom < CLUSTER_Z &&
+      S.clusterEls.get(cellKey(normOf(en), CLUSTER_CELL / map.worldSize()));
     if (cEl) cEl.classList.toggle('hl', on);
-    const li = document.querySelector('.li[data-id="' + id + '"]');
+    const li = on ? listRow(id) : document.querySelector('.li.hl');
     if (li) {
       li.classList.toggle('hl', on);
       if (on) revealRow(li);
@@ -537,50 +565,24 @@
     const center = timeline.center;
     const now = performance.now();
 
-    const active = new Set();
     const activeObjs = [];
-    const fresh = [];                     // markers made in this pass
+    S.active.clear();
     for (const en of ENTRIES) {
-      const inTime = en.y1 >= ws && en.y0 <= we;
-      const on = inTime && passesFilters(en);
-      if (on) {
-        active.add(en.id);
-        activeObjs.push(en);
-        if (!S.markerEls.has(en.id)) {
-          const made = makeMarker(en);
-          S.markerEls.set(en.id, made);
-          fresh.push(made);
-        }
-        const el = S.markerEls.get(en.id);
-        el.classList.toggle('fresh', en.y0 >= ws);               // started inside window
-      }
+      if (en.y1 < ws || en.y0 > we || !passesFilters(en)) continue;
+      S.active.set(en.id, en);
+      activeObjs.push(en);
     }
-    if (fresh.length) {
-      // flush the pre-'on' style once for the whole batch so the fade-in runs;
-      // a flush per marker would lay the page out again for every single pin
-      void fresh[0].offsetWidth;
-      for (const el of fresh) el.classList.add('on');
-    }
-    for (const [id, el] of S.markerEls) {
-      if (!active.has(id)) {
-        el.classList.remove('on', 'sel', 'hl', 'piled');   // dying markers must not glow on the way out
-        const dead = el;
-        setTimeout(() => { if (!dead.classList.contains('on')) { dead.remove(); if (S.markerEls.get(id) === dead) S.markerEls.delete(id); } }, 350);
-        S.markerEls.delete(id);
-      }
-    }
-    if (S.selected && !active.has(S.selected.id)) closePopup();
+    if (S.selected && !S.active.has(S.selected.id)) closePopup();
 
     overlay.update(ws, we, center, activeObjs, map.zoom);
-    updateClusters();
-    updateStackBadges();
+    syncPins(true);
 
     /* header */
     $('yearNow').textContent = fmtYear(Math.round(center));
     $('eraNow').textContent = t('era_' + eraKey(center));
     $('rangeNow').textContent = `${fmtYear(Math.round(ws))} — ${fmtYear(Math.round(we))}`;
     const nE = activeObjs.filter(e => e.t === 'e').length;
-    const nP = active.size - nE;
+    const nP = activeObjs.length - nE;
     $('countNow').textContent = I18N.lang === 'uk'
       ? `${nE} ${plural(nE, 'подія', 'події', 'подій')} · ${nP} ${plural(nP, 'постать', 'постаті', 'постатей')}`
       : I18N.lang === 'de'
@@ -608,11 +610,17 @@
     if (force || now - S.lastListRender > 180) renderList();
   }
 
+  /* all entries by start year, then name — sorted once per language and edit */
+  let sortKey = '', byYear = [];
   function visibleEntriesSorted() {
-    const ws = timeline.winStart, we = timeline.winEnd;
-    return ENTRIES
-      .filter(en => en.y1 >= ws && en.y0 <= we && passesFilters(en))
-      .sort((a, b) => (a.y0 - b.y0) || entryName(a).localeCompare(entryName(b)));
+    const key = I18N.lang + '|' + I18N.overlayReady(I18N.lang) + '|' + (HIST_DATA.rev || 0) + '|' + ENTRIES.length;
+    if (key !== sortKey) {
+      sortKey = key;
+      const names = new Map(ENTRIES.map(en => [en, entryName(en)]));
+      const cmp = new Intl.Collator().compare;
+      byYear = [...ENTRIES].sort((a, b) => (a.y0 - b.y0) || cmp(names.get(a), names.get(b)));
+    }
+    return byYear.filter(en => S.active.has(en.id));
   }
 
   function buildList() {
@@ -622,6 +630,7 @@
       const en = ENTRIES.find(e => e.id === item.dataset.id);
       if (en) selectEntry(en, true);
     });
+    $('list').addEventListener('scroll', growList, { passive: true });
     $('list').addEventListener('mouseover', (ev) => {
       const item = ev.target.closest('.li');
       if (item) hoverSync(item.dataset.id, true);
@@ -633,6 +642,7 @@
   }
 
   function renderList() {
+    if ($('sidepanel').classList.contains('closed')) return;   // still dirty: drawn when it opens
     S.lastListRender = performance.now();
     S.listDirty = false;
     const arr = visibleEntriesSorted();
@@ -640,17 +650,63 @@
     const key = arr.map(e => e.id).join(',') + '|' + (S.selected ? S.selected.id : '');
     if (key === S._listKey) return;
     S._listKey = key;
+    listRows = arr;
     const listEl = $('list');
-    listEl.innerHTML = arr.map(en => {
-      const cat = CATS[en.cat];
-      return `<div class="li${S.selected === en ? ' sel' : ''}" data-id="${esc(en.id)}">
+    if (!arr.length) { listEl.innerHTML = `<div class="li-empty">${t('listEmpty')}</div>`; listShown = 0; return; }
+    // a scrolled list keeps the rows it has, so it does not jump
+    listShown = Math.min(arr.length, listScrolled ? Math.max(LIST_PART, listShown) : LIST_PART);
+    listEl.innerHTML = arr.slice(0, listShown).map(rowHTML).join('') + '<div class="li-rest"></div>';
+    if (!rowH) rowH = listEl.firstElementChild.offsetHeight;
+    padList();
+  }
+
+  /* the list holds only its first rows; the rest are added when scrolling (or a
+   * hover on the map) gets there. An empty block below stands in for their height. */
+  const LIST_PART = 60;
+  let listRows = [], listShown = 0, listScrolled = false, rowH = 0;
+  window.addEventListener('resize', () => { rowH = 0; });   // phone rows are taller
+
+  const rowHTML = (en) => {
+    const cat = CATS[en.cat];
+    return `<div class="li${S.selected === en ? ' sel' : ''}" data-id="${esc(en.id)}">
         <span class="li-ic" style="background:${cat.color}22;color:${cat.color}">${en.t === 'p' ? '👤' : cat.icon}</span>
         <span class="li-main">
           <span class="li-name">${esc(entryName(en))}</span>
           <span class="li-meta">${yearsLabel(en)} · ${esc(entryPlace(en))}</span>
         </span>
       </div>`;
-    }).join('') || `<div class="li-empty">${t('listEmpty')}</div>`;
+  };
+
+  function padList() {
+    const rest = $('list').querySelector('.li-rest');
+    if (rest) rest.style.height = (listRows.length - listShown) * rowH + 'px';
+  }
+
+  function showRows(n) {
+    n = Math.min(listRows.length, n);
+    if (n <= listShown) return;
+    const rest = $('list').querySelector('.li-rest');
+    if (!rest) return;
+    rest.insertAdjacentHTML('beforebegin', listRows.slice(listShown, n).map(rowHTML).join(''));
+    listShown = n;
+    if (!rowH) rowH = $('list').firstElementChild.offsetHeight;
+    padList();
+  }
+
+  function growList() {
+    const l = $('list');
+    listScrolled = l.scrollTop > 0;
+    const bottom = Math.ceil((l.scrollTop + l.clientHeight) / (rowH || 40));
+    if (bottom + 15 > listShown) showRows(bottom + LIST_PART);
+  }
+
+  /** the row of an entry, added first if the list has not got that far */
+  function listRow(id) {
+    if ($('sidepanel').classList.contains('closed')) return null;
+    const i = listRows.findIndex(en => en.id === id);
+    if (i === -1) return null;
+    if (i >= listShown) showRows(i + 15);
+    return $('list').children[i] || null;
   }
 
   /* ══ selection & popup ═══════════════════════════════════════ */
@@ -659,11 +715,9 @@
     S.selected = en;
     timeline.selected = en;
     timeline.draw();
-    for (const [id, el] of S.markerEls) el.classList.toggle('sel', id === en.id);
-    updateClusters();
-    updateStackBadges();
+    syncPins(false);
     renderList();
-    const li = document.querySelector(`.li[data-id="${CSS.escape(en.id)}"]`);
+    const li = listRow(en.id);
     if (li) revealRow(li);
     openPopup(en);
     if (fly) map.flyTo(en.lat, en.lon, Math.max(map.zoom, FLY_ZOOM));
@@ -763,7 +817,7 @@
     onTimeChange(true);
     openPopup(en);
     if (S.contemp) {
-      const n = [...S.markerEls.keys()].filter(id => ENTRIES.find(e => e.id === id && e.t === 'p')).length - 1;
+      const n = S.active.size - 1;         // the mode lets only figures through
       toast(I18N.lang === 'uk'
         ? `✨ ${entryName(en)}: ${n} ${plural(n, 'сучасник', 'сучасники', 'сучасників')} — Esc або ✨, щоб вийти`
         : I18N.lang === 'de'
@@ -812,9 +866,8 @@
     timeline.selected = null;
     timeline.draw();
     if (S.contemp) { S.contemp = null; S.mini = false; onTimeChange(true); }
-    for (const [, el] of S.markerEls) el.classList.remove('sel');
-    updateClusters();
-    updateStackBadges();
+    syncPins(false);
+    S.listDirty = true;                    // its row is no longer the selected one
   }
 
   const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
@@ -1026,6 +1079,7 @@
     S.playing = !S.playing;
     $('btnPlay').textContent = S.playing ? t('pause') : t('play');
     $('btnPlay').classList.toggle('playing', S.playing);
+    $('map').classList.toggle('playing', S.playing);      // style.css: routes appear without their draw-in
     if (S.playing) {
       lastEra = eraKey(timeline.center);      // announce era crossings while playing
       if (timeline.center >= timeline.maxYear - timeline.width / 2 - 2)
@@ -1310,18 +1364,23 @@
     timeline.draw();                       // canvas era bands
     onTimeChange(true);                    // header, list, markers, overlay
     if (S.selected) {
-      if (!visibleInLang(S.selected, I18N.lang)) { closePopup(); }
-      else {
-        const el = S.markerEls.get(S.selected.id);
-        if (el) el.classList.add('sel');
-        openPopup(S.selected);
-      }
+      if (!visibleInLang(S.selected, I18N.lang)) closePopup();
+      else openPopup(S.selected);
     }
     $('btnPlay').textContent = S.playing ? t('pause') : t('play');
     $('btnSpeed').textContent = speedLabel();
     spanLabel();
     if (S.search) renderSearchDrop();
   });
+
+  /* ══ first draw — last, when everything above is defined ═══════ */
+  buildChips();
+  buildPeriodSel();
+  buildList();
+  overlay.layout(map.worldSize(), map.zoom);
+  map.markerLayer.classList.toggle('show-labels', map.zoom >= LABEL_Z);
+  onTimeChange(true);
+  document.documentElement.classList.add('ready');   // takes the loading bar away
 
   console.log('History Atlas ready —', ENTRIES.length, 'entries, projection:', PROJ.name);
   window.__atlas = { map, timeline, S, selectEntry, onTimeChange,     // debugging/testing hook,

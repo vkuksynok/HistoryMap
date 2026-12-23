@@ -77,7 +77,9 @@
 
     /* ── scale helpers ────────────────────────────────────────── */
 
-    _w() { return this.canvas.clientWidth - this.padX * 2; }
+    // _cw: the width as of the last resize() — asking the page for it on every
+    // call would lay the page out again, thousands of times per frame
+    _w() { return this._cw - this.padX * 2; }
 
     yearToFrac(y) {
       const p = SCALE_PTS;
@@ -231,6 +233,8 @@
       this.canvas.style.width = w + 'px';
       this.canvas.style.height = this.H + 'px';
       this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      this._cw = this.canvas.clientWidth;  // 0 while hidden (phone layout)
+      this._ribKey = '';
       this.draw();
     }
 
@@ -245,7 +249,7 @@
     /* ── drawing ──────────────────────────────────────────────── */
 
     draw() {
-      const ctx = this.ctx, W = this.canvas.clientWidth, H = this.H;
+      const ctx = this.ctx, W = this._cw, H = this.H;
       const b = this._bands();
       ctx.clearRect(0, 0, W, H);
 
@@ -265,46 +269,25 @@
         }
       }
 
-      /* event ribbon */
-      this._bars.length = 0;
-      const lanes = [];   // last x-end per lane
-      const maxLanes = 9;
-      if (!this._sorted || this._sortRev !== (HIST_DATA.rev || 0)) {
-        this._sorted = [...this.entries].sort((a, c) => a.y0 - c.y0);
-        this._sortRev = HIST_DATA.rev || 0;
+      /* event ribbon: every bar dimmed (kept as a picture until the view changes),
+       * and the ones inside the window painted bright on top of it */
+      this._ribbon();
+      if (this._rib.width) ctx.drawImage(this._rib, 0, 0, W, H);
+      const ws = this.winStart, we = this.winEnd;
+      ctx.globalAlpha = 0.95;
+      let sel = null;
+      for (const bar of this._bars) {
+        bar.inWin = bar.entry.y1 >= ws && bar.entry.y0 <= we;
+        if (bar.entry === this.selected) sel = bar;
+        if (bar.inWin) this._paintBar(ctx, bar);
       }
-      for (const en of this._sorted) {
-        if (!I18N.visibleInLang(en)) continue;   // pin not in this language version
-        if (en.y1 < this.viewStart || en.y0 > this.viewEnd) continue;   // outside the zoomed view
-        let x0 = this.yearToX(Math.max(en.y0, this.minYear));
-        let x1 = this.yearToX(Math.min(en.y1, this.maxYear));
-        x1 = Math.max(x1, x0 + 2);
-        let lane = lanes.findIndex(end => end + 2 < x0);
-        if (lane === -1) { lane = lanes.length; }
-        if (lane >= maxLanes) lane = lane % maxLanes;
-        lanes[lane] = x1;
-        const yy = b.top + 2 + lane * 4;
-        const cat = HIST_DATA.CATS[en.cat];
-        const inWin = en.y1 >= this.winStart && en.y0 <= this.winEnd;
-        const isSel = this.selected === en;
-        ctx.globalAlpha = inWin ? (isSel ? 1 : 0.95) : 0.28;
-        ctx.fillStyle = cat.color;
-        if (en.t === 'p') {
-          ctx.fillRect(x0, yy, x1 - x0, 3);
-          ctx.fillStyle = '#ffe9b0';
-          ctx.fillRect(x0, yy - 1, 1.5, 5);        // birth tick
-        } else {
-          ctx.fillRect(x0, yy + 0.5, x1 - x0, 2.5);
-        }
-        if (isSel) {
-          ctx.globalAlpha = 0.9;
-          ctx.strokeStyle = '#fff';
-          ctx.lineWidth = 1;
-          ctx.strokeRect(x0 - 1, yy - 1.5, x1 - x0 + 2, 6);
-        }
-        ctx.globalAlpha = 1;
-        this._bars.push({ x0, x1, y: yy, inWin, entry: en });
+      if (sel) {
+        ctx.globalAlpha = 0.9;
+        ctx.strokeStyle = '#fff';
+        ctx.lineWidth = 1;
+        ctx.strokeRect(sel.x0 - 1, sel.y - 1.5, sel.x1 - sel.x0 + 2, 6);
       }
+      ctx.globalAlpha = 1;
 
       /* window strip */
       const wx0 = this.yearToX(this.winStart);
@@ -406,6 +389,52 @@
         }
       }
       if (this.onRender) this.onRender();
+    }
+
+    _paintBar(ctx, { x0, x1, y, entry }) {
+      ctx.fillStyle = HIST_DATA.CATS[entry.cat].color;
+      if (entry.t === 'p') {
+        ctx.fillRect(x0, y, x1 - x0, 3);
+        ctx.fillStyle = '#ffe9b0';
+        ctx.fillRect(x0, y - 1, 1.5, 5);           // birth tick
+      } else {
+        ctx.fillRect(x0, y + 0.5, x1 - x0, 2.5);
+      }
+    }
+
+    /* lays the bars out (this._bars, also used for hit-testing) and paints them
+     * dimmed into this._rib — only when the visible range, language or data change */
+    _ribbon() {
+      const rev = HIST_DATA.rev || 0;
+      const key = [this.viewStart, this.viewEnd, this._cw, this.canvas.width, I18N.lang, rev, this.entries.length].join();
+      if (key === this._ribKey) return;
+      this._ribKey = key;
+      if (!this._sorted || this._sortRev !== rev || this._sorted.length !== this.entries.length) {
+        this._sorted = [...this.entries].sort((a, c) => a.y0 - c.y0);
+        this._sortRev = rev;
+      }
+      const rib = this._rib || (this._rib = document.createElement('canvas'));
+      rib.width = this._cw > 0 ? this.canvas.width : 0;    // (re)sizing also clears it
+      rib.height = this.canvas.height;
+      const ctx = rib.getContext('2d'), dpr = this._cw > 0 ? rib.width / this._cw : 1;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.globalAlpha = 0.28;
+      const top = this._bands().top, maxLanes = 9;
+      const lanes = [];                    // last x-end per lane
+      this._bars.length = 0;
+      for (const en of this._sorted) {
+        if (en.y1 < this.viewStart || en.y0 > this.viewEnd) continue;   // outside the zoomed view
+        if (!I18N.visibleInLang(en)) continue;   // pin not in this language version
+        const x0 = this.yearToX(Math.max(en.y0, this.minYear));
+        const x1 = Math.max(this.yearToX(Math.min(en.y1, this.maxYear)), x0 + 2);
+        let lane = lanes.findIndex(end => end + 2 < x0);
+        if (lane === -1) lane = lanes.length;
+        if (lane >= maxLanes) lane = lane % maxLanes;
+        lanes[lane] = x1;
+        const bar = { x0, x1, y: top + 2 + lane * 4, inWin: false, entry: en };
+        this._bars.push(bar);
+        this._paintBar(ctx, bar);
+      }
     }
 
     /* nice-number ruler step targeting ~one label per 90 px */

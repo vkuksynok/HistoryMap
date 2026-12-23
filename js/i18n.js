@@ -1470,9 +1470,17 @@
     Promise.all(Object.keys(OVERLAYS).map(loadOverlay)).then((r) => r.every(Boolean));
 
   // The start language: a parser-blocking script, so the texts are there
-  // before app.js draws anything (no flash of English names).
-  if (!overlayReady(lang) && document.readyState === 'loading')
-    document.write('<script src="' + overlayUrl(lang) + '"><\/script>');
+  // before app.js draws anything (no flash of English names). index.html calls
+  // this after the map is on screen; the preload starts the download right away.
+  const writeStartOverlay = () => {
+    if (!overlayReady(lang) && document.readyState === 'loading')
+      document.write('<script src="' + overlayUrl(lang) + '"><\/script>');
+  };
+  if (!overlayReady(lang)) {
+    const l = document.createElement('link');
+    l.rel = 'preload'; l.as = 'script'; l.href = overlayUrl(lang);
+    document.head.appendChild(l);
+  }
   // If that failed (offline, never used before) entries show in English;
   // fetch the texts as soon as the connection is back.
   window.addEventListener('load', () => {
@@ -1636,7 +1644,7 @@
     entryName, entryPlace, entryDesc, entrySrc,
     entryField, overlayFor, visibleInLang,
     catLabel, tourField, cityName, fold,
-    setLang, overlayUrl, overlayReady, loadOverlay, loadAllOverlays,
+    setLang, overlayUrl, overlayReady, loadOverlay, loadAllOverlays, writeStartOverlay,
     langMeta: LANG_META,
     keys: (l) => Object.keys(STR[l] || STR.en),   // selftest parity check
     get lang() { return lang; }

@@ -137,18 +137,21 @@
 
 <script src="js/i18n.js"></script>
 <script src="js/projection.js"></script>
+<!-- the map comes first: it is on screen and can be moved while the data loads -->
+<script src="js/map.js"></script>
+<script src="js/boot.js"></script>
 <script src="js/data.js"></script>
-<!-- js/data_xx.js (translations): i18n.js loads the active language only -->
+<!-- js/data_xx.js (translations): only the active language is loaded -->
+<script>I18N.writeStartOverlay();</script>
 <script src="js/territories.js"></script>
 <script src="js/cities.js"></script>
 <script src="js/tours.js"></script>
-<script src="js/map.js"></script>
 <script src="js/timeline.js"></script>
 <script src="js/overlay.js"></script>
 <script src="js/app.js"></script>
 <script src="js/mobile.js"></script>
 <script src="js/editor.js"></script>
-<script src="js/selftest.js"></script>
+<script>if(/[?&]selftest/.test(location.search))document.write('<script src="js/selftest.js"><\/script>');</script>
 <script>document.getElementById('btnEditor').onclick = () => HIST_EDITOR.open();</script>
 </body>
 </html>

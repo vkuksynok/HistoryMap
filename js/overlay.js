@@ -52,7 +52,7 @@
       this.cityEls = new Map();     // key -> {el, lat, lon, tier, names}
       this._cityBuilt = false;
       this.window = { s: 0, e: 0, c: 0 };
-      this.pathsOn = new Map();     // entry.id -> {g, dot, pts}
+      this.pathsOn = new Map();     // entry.id -> {g, dot, path}
     }
 
     /* ── layout (zoom changed) ─────────────────────────────────── */
@@ -61,10 +61,8 @@
       this.svg.setAttribute('viewBox', '0 0 1 1');
       this.svg.setAttribute('width', worldSize);
       this.svg.setAttribute('height', worldSize);
-      for (const c of this.labels.children) {
-        c.style.left = (c._nx * worldSize) + 'px';
-        c.style.top = (c._ny * worldSize) + 'px';
-      }
+      // labels sit at percentages of this box, so one resize moves them all
+      this.labels.style.width = this.labels.style.height = worldSize + 'px';
       this._applyCityTiers(zoom);
     }
 
@@ -111,9 +109,10 @@
       for (const en of activeEntries) {
         if (!en.path) continue;
         live.add(en.id);
-        const pts = pathData(en.path);
         let rec = this.pathsOn.get(en.id);
-        if (rec && rec.pts !== pts) {            // edited in the marker editor
+        if (rec && rec.path === en.path) continue;
+        const pts = pathData(en.path);
+        if (rec) {            // edited in the marker editor
           rec.g.remove(); rec.dot.remove();
           this.pathsOn.delete(en.id); rec = null;
         }
@@ -130,7 +129,7 @@
           dot.setAttribute('r', 0.0012);
           dot.setAttribute('fill', cat.color);
           this.gPaths.append(g, dot);
-          this.pathsOn.set(en.id, { g, dot, pts });
+          this.pathsOn.set(en.id, { g, dot, path: en.path });
         }
       }
       for (const [id, rec] of this.pathsOn) {
@@ -143,7 +142,8 @@
       // city labels: resolve period names; hide cities not yet founded
       if (!this._cityBuilt) this._buildCities();
       for (const { el, names } of this.cityEls.values()) {
-        el.style.display = centerYear >= names[0][0] ? '' : 'none';
+        const shown = centerYear >= names[0][0];
+        if (el._shown !== shown) { el._shown = shown; el.style.display = shown ? '' : 'none'; }
         let name = names[0][1];
         for (const [sy, nm] of names) if (centerYear >= sy) name = nm;
         name = I18N.cityName(name);                    // localized (en fallback)
@@ -161,7 +161,8 @@
         el.dataset.lbl = text;
         el.textContent = text;
         const n = PROJ.fromLatLon(lat, lon);
-        el._nx = n.nx; el._ny = n.ny;
+        el.style.left = (n.nx * 100) + '%';
+        el.style.top = (n.ny * 100) + '%';
         this.labels.appendChild(el);
       }
       el.style.color = color;
@@ -176,9 +177,8 @@
         el._name = names[0][1];
         el.textContent = el._name;
         const n = PROJ.fromLatLon(lat, lon);
-        el._nx = n.nx; el._ny = n.ny;
-        el.style.left = (n.nx * this.svg.width.baseVal.value) + 'px';
-        el.style.top = (n.ny * this.svg.height.baseVal.value) + 'px';
+        el.style.left = (n.nx * 100) + '%';
+        el.style.top = (n.ny * 100) + '%';
         this.labels.appendChild(el);
         this.cityEls.set(lat + ',' + lon, { el, names });
       }
@@ -187,6 +187,9 @@
     _applyCityTiers(zoom) {
       const coarse = matchMedia('(pointer:coarse)').matches;
       const t1 = coarse ? 3.7 : 3.3, t2 = coarse ? 4.8 : 4.4;
+      const tier = (zoom >= t1) + (zoom >= t2);
+      if (tier === this._tier) return;
+      this._tier = tier;
       for (const c of this.cityEls.values()) {
         c.el.classList.toggle('vis', zoom >= (c.el.classList.contains('t1') ? t1 : t2));
       }

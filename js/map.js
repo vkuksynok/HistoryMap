@@ -30,6 +30,8 @@
       this._raf = 0; this._dirty = false;
       this._anim = null;                  // {from,to,start,dur}
       this._ready = false;
+      this.W = 0; this.H = 0;             // container size as of the last layout
+      this._told = '';                    // zoom + size the app was last told about
       this._pointers = new Map();         // active drag pointers
       this._pinch = null;
 
@@ -175,6 +177,7 @@
       const c = this.container;
       const W = c.clientWidth, H = c.clientHeight;
       if (!W || !H) return;
+      this.W = W; this.H = H;
 
       // viewport may have grown (resize/rotate) — never allow a too-small world
       const mz = this._minZoom();
@@ -225,7 +228,13 @@
         }
       }
 
-      if (this._ready && this.cb.onZoomChange) this.cb.onZoomChange();
+      // a plain pan only slides the layer; pins need new places after a zoom or resize
+      if (!this._ready) return;
+      const told = this.zoom + '|' + W + '|' + H;
+      if (told !== this._told) {
+        this._told = told;
+        if (this.cb.onZoomChange) this.cb.onZoomChange();
+      } else if (this.cb.onPan) this.cb.onPan();
     }
 
     _makeTile(L, x, y, ts) {
@@ -312,7 +321,6 @@
           this.cx = clamp(this.cx, -(r.width), 2);   // loose clamp; layout() tightens
           this.cy = clamp(this.cy, -(r.height), 2);
           this.layout();
-          if (this.cb.onPan) this.cb.onPan();
         } else if (this._pointers.size === 2 && this._pinch) {
           const [a, b] = [...this._pointers.values()];
           const d = Math.hypot(a.x - b.x, a.y - b.y);
@@ -328,7 +336,6 @@
           this.cx = clamp(n.nx - (mx - rect.width / 2) / wsNew, 0, 1);
           this.cy = clamp(n.ny - (my - rect.height / 2) / wsNew, 0, 1);
           this.layout();
-          if (this.cb.onPan) this.cb.onPan();
         }
       });
 

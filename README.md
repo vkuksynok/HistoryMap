@@ -172,6 +172,11 @@ Science & Tech · Culture & Arts · Exploration · Disasters.
   list of absent z7 tiles is preloaded from `world_map/missing.json`).
   The zoom floor is dynamic: fully zoomed out, the world always spans the
   viewport's smaller side — it can never shrink to a thumbnail.
+- `js/boot.js` — puts the map on screen (saved or linked place) before the data
+  files arrive; `js/app.js` then takes the running map over.
+- Speed: only pins that can be seen have an element (`syncPins` in `js/app.js`;
+  `S.active` holds the whole time window), the side list adds rows on scroll, and
+  the timeline ribbon is repainted only when its view changes.
 - `js/timeline.js` — canvas timeline: era bands, adaptive ticks, clickable
   event ribbon, piecewise-nonlinear year scale so antiquity isn't crushed.
 - `js/overlay.js` — travel paths and period city labels (diffed per frame, so

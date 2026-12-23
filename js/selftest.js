@@ -429,7 +429,8 @@
     t('app: markers render for a populated window', () => {
       const A = window.__atlas;
       A.timeline.setWindow(1500, 100);
-      assert(document.querySelectorAll('.marker.on').length > 10, 'expected many markers at 1500');
+      assert(A.S.active.size > 100, 'expected many entries at 1500, got ' + A.S.active.size);
+      assert(document.querySelectorAll('.marker.on, .cluster').length > 5, 'pins or bubbles on the map');
     });
     t('app: clustering collapses stacks at low zoom', () => {
       const A = window.__atlas;
@@ -558,7 +559,7 @@
       A.timeline.setWindow(1500, 100);
       A.selectEntry(anchor, false);
       document.querySelector('.pp-ctmp').click();
-      const shown = [...A.S.markerEls.keys()];
+      const shown = [...A.S.active.keys()];
       const expected = ENTRIES.filter(e => e.t === 'p' && e.y0 <= anchor.y1 && e.y1 >= anchor.y0);
       assert(shown.length === expected.length,
         'shown ' + shown.length + ' vs expected ' + expected.length);
@@ -580,11 +581,11 @@
         I18N.setLang('en', false);
         A.timeline.setWindow(1500, 100);
         A.onTimeChange(true);
-        assert(!A.S.markerEls.has('selftest_probe'), 'probe must be hidden in en');
+        assert(!A.S.active.has('selftest_probe'), 'probe must be hidden in en');
         I18N.setLang('uk', false);           // langchange rebuilds markers
-        assert(A.S.markerEls.has('selftest_probe'), 'probe must be visible in uk');
+        assert(A.S.active.has('selftest_probe'), 'probe must be visible in uk');
         I18N.setLang('en', false);
-        assert(!A.S.markerEls.has('selftest_probe'), 'probe hidden again after switching back');
+        assert(!A.S.active.has('selftest_probe'), 'probe hidden again after switching back');
       } finally {
         const i = ENTRIES.indexOf(probe);
         if (i !== -1) ENTRIES.splice(i, 1);
@@ -606,6 +607,51 @@
       approx(A.timeline.center, 1312, 60, 'jumped near Mansa Musa era');
       assert(inp.value === '', 'search cleared after jump');
       assert(document.querySelectorAll('.marker.sel').length === 1, 'entry selected');
+    });
+    t('app: only pins that can be seen get an element, none is lost', () => {
+      const A = window.__atlas, { S, map } = A;
+      A.timeline.setWindow(1950, 100);
+      for (const z of [3, 5.5]) {
+        const n = PROJ.fromLatLon(49, 24);
+        map.setView(n.nx, n.ny, z);
+        const box = map.container.getBoundingClientRect(), ws = map.worldSize();
+        const inView = [...S.active.values()].filter(e => {
+          const p = PROJ.fromLatLon(e.lat, e.lon);
+          return Math.abs(p.nx - map.cx) * ws < map.W / 2 && Math.abs(p.ny - map.cy) * ws < map.H / 2;
+        });
+        assert(S.markerEls.size < S.active.size / 2, 'z' + z + ': ' + S.markerEls.size + ' elements for ' + S.active.size);
+        if (z > 5) for (const e of inView) assert(S.markerEls.has(e.id), e.id + ' is in view but has no pin');
+        else {
+          let sum = 0;
+          for (const c of S.clusterEls.values()) sum += +c.textContent;
+          assert(sum + S.markerEls.size >= inView.length, 'bubbles and pins hold everything in view');
+        }
+        assert(box.width > 0, 'map visible');
+      }
+      // pan step by step to the west: the pins there must appear on the way
+      const far = PROJ.fromLatLon(48.86, 2.35);
+      while (map.cx - far.nx > 1e-6) { map.cx = Math.max(far.nx, map.cx - 60 / map.worldSize()); map.cy = far.ny; map.layout(); }
+      assert([...S.markerEls.values()].some(el => Math.abs(el._en.lat - 48.86) < 0.1 && Math.abs(el._en.lon - 2.35) < 0.1), 'Paris pins after the pan');
+      A.timeline.setWindow(1500, 100);
+    });
+    t('app: the list grows on demand and reaches its end', () => {
+      const A = window.__atlas, panel = document.getElementById('sidepanel'), list = document.getElementById('list');
+      const wasClosed = panel.classList.contains('closed');
+      if (wasClosed) document.getElementById('btnPanel').click();
+      try {
+        A.timeline.setWindow(1950, 100);
+        A.onTimeChange(true);
+        const rows = () => list.querySelectorAll('.li').length;
+        assert(rows() < 200 && rows() < A.S.active.size, 'starts with a part: ' + rows());
+        list.scrollTop = list.scrollHeight;
+        list.dispatchEvent(new Event('scroll'));
+        assert(rows() === A.S.active.size, 'scrolled to the end: ' + rows() + ' of ' + A.S.active.size);
+        list.scrollTop = 0;
+        list.dispatchEvent(new Event('scroll'));
+      } finally {
+        if (wasClosed) document.getElementById('btnPanel').click();
+        A.timeline.setWindow(1500, 100);
+      }
     });
     await settle();
     t('app: search ignores apostrophe style and accents, best match first', () => {
@@ -641,6 +687,7 @@
     });
     t('timeline: a click on overlapping bars opens the visible one', () => {
       const tl = window.__atlas.timeline;
+      if (!tl.canvas.clientWidth) return;    // phone layout: the tape has its own test
       tl.setViewRange(tl.minYear, tl.maxYear);
       tl.setWindow(1950, 100);
       let n = 0;
@@ -805,28 +852,28 @@
       const A = window.__atlas;
       A.timeline.setWindow(1793, 20);        // Napoleon's rise — Toulon 1793 … Austerlitz 1805
       A.onTimeChange(true);
-      const before = A.S.markerEls.size;
+      const before = A.S.active.size;
       assert(before > 5, 'markers expected around 1805, got ' + before);
       const evChip = [...document.querySelectorAll('#chips .echip')]
         .find(c => c.dataset.k === 'tag:ev:napoleonic');
       assert(evChip, 'napoleonic chip present');
       evChip.click();
       assert(evChip.classList.contains('on'), 'chip toggled on');
-      const napo = [...A.S.markerEls.keys()];
+      const napo = [...A.S.active.keys()];
       assert(napo.length > 0 && napo.length < before, 'napoleonic filter narrowed ' + before + ' → ' + napo.length);
       assert(napo.every(id => (ENTRIES.find(e => e.id === id).tags || []).includes('napoleonic')),
         'every shown pin carries the tag');
       const kindChip = [...document.querySelectorAll('#chips .gchip')]
         .find(c => c.dataset.k === 'tag:kind:siege');
       kindChip.click();
-      const sieges = [...A.S.markerEls.keys()];
+      const sieges = [...A.S.active.keys()];
       assert(sieges.length > 0 && sieges.length < napo.length, 'siege facet narrowed further');
       assert(sieges.every(id => {
         const tg = ENTRIES.find(e => e.id === id).tags || [];
         return tg.includes('napoleonic') && tg.includes('siege');
       }), 'facets AND-combined across rows');
       document.querySelector('#chips .allchip').click();
-      assert(A.S.markerEls.size === before, 'reset restores the unfiltered window');
+      assert(A.S.active.size === before, 'reset restores the unfiltered window');
       A.timeline.setWindow(1500, 100);
     });
     t('app: popup shows tag badges for the selected pin', () => {
