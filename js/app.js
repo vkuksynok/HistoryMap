@@ -88,7 +88,10 @@
       if (pannedFar()) syncPins(false);
       positionPopup();
     },
-    onMoveEnd: () => { syncPins(false); saveState(); }
+    onMoveEnd: () => {
+      if (!S.syncedAt || S.syncedAt.cx !== map.cx || S.syncedAt.cy !== map.cy) syncPins(false);
+      saveState();
+    }
   };
 
   const timeline = new Timeline($('timeline'), {
@@ -572,10 +575,13 @@
       S.active.set(en.id, en);
       activeObjs.push(en);
     }
-    if (S.selected && !S.active.has(S.selected.id)) closePopup();
-
     overlay.update(ws, we, center, activeObjs, map.zoom);
     syncPins(true);
+    if (S.selected && !S.active.has(S.selected.id)) {
+      const wasContemp = !!S.contemp;
+      closePopup();
+      if (wasContemp) return;              // left the mode: closePopup() has just redone all of this
+    }
 
     /* header */
     $('yearNow').textContent = fmtYear(Math.round(center));
@@ -630,7 +636,7 @@
       const en = ENTRIES.find(e => e.id === item.dataset.id);
       if (en) selectEntry(en, true);
     });
-    $('list').addEventListener('scroll', growList, { passive: true });
+    $('list').addEventListener('scroll', scrollList, { passive: true });
     $('list').addEventListener('mouseover', (ev) => {
       const item = ev.target.closest('.li');
       if (item) hoverSync(item.dataset.id, true);
@@ -647,24 +653,19 @@
     S.listDirty = false;
     const arr = visibleEntriesSorted();
     // skip identical rebuilds — playback re-renders this every ~200ms
-    const key = arr.map(e => e.id).join(',') + '|' + (S.selected ? S.selected.id : '');
+    const key = arr.map(e => e.id).join(',') + '|' + (S.selected ? S.selected.id : '') + '|' + (HIST_DATA.rev || 0);
     if (key === S._listKey) return;
     S._listKey = key;
     listRows = arr;
-    const listEl = $('list');
-    if (!arr.length) { listEl.innerHTML = `<div class="li-empty">${t('listEmpty')}</div>`; listShown = 0; return; }
-    // a scrolled list keeps the rows it has, so it does not jump
-    listShown = Math.min(arr.length, listScrolled ? Math.max(LIST_PART, listShown) : LIST_PART);
-    listEl.innerHTML = arr.slice(0, listShown).map(rowHTML).join('') + '<div class="li-rest"></div>';
-    if (!rowH) rowH = listEl.firstElementChild.offsetHeight;
-    padList();
+    if (arr.length) drawRows();
+    else $('list').innerHTML = `<div class="li-empty">${t('listEmpty')}</div>`;
   }
 
-  /* the list holds only its first rows; the rest are added when scrolling (or a
-   * hover on the map) gets there. An empty block below stands in for their height. */
-  const LIST_PART = 60;
-  let listRows = [], listShown = 0, listScrolled = false, rowH = 0;
-  window.addEventListener('resize', () => { rowH = 0; });   // phone rows are taller
+  /* the list holds only the rows around the visible part; two empty blocks
+   * stand in for the height of all the others */
+  const ROWS_OVER = 15;                    // spare rows above and below
+  let listRows = [], rowFrom = 0, rowTo = 0, rowH = 0, listTop = 0;
+  window.addEventListener('resize', () => { rowH = 0; S._listKey = ''; S.listDirty = true; });   // phone rows are taller
 
   const rowHTML = (en) => {
     const cat = CATS[en.cat];
@@ -677,36 +678,40 @@
       </div>`;
   };
 
-  function padList() {
-    const rest = $('list').querySelector('.li-rest');
-    if (rest) rest.style.height = (listRows.length - listShown) * rowH + 'px';
+  const rowsInView = () => Math.ceil(innerHeight / rowH);     // more than enough, and no page measuring
+
+  function drawRows() {
+    const l = $('list'), n = listRows.length;
+    if (!rowH) {
+      l.innerHTML = rowHTML(listRows[0]);
+      rowH = l.firstElementChild.getBoundingClientRect().height || 40;   // may be fractional
+    }
+    rowFrom = Math.max(0, Math.min(Math.floor(listTop / rowH) - ROWS_OVER, n - rowsInView()));
+    rowTo = Math.min(n, rowFrom + rowsInView() + 2 * ROWS_OVER);
+    l.innerHTML = `<div style="height:${rowFrom * rowH}px"></div>` +
+      listRows.slice(rowFrom, rowTo).map(rowHTML).join('') +
+      `<div style="height:${(n - rowTo) * rowH}px"></div>`;
   }
 
-  function showRows(n) {
-    n = Math.min(listRows.length, n);
-    if (n <= listShown) return;
-    const rest = $('list').querySelector('.li-rest');
-    if (!rest) return;
-    rest.insertAdjacentHTML('beforebegin', listRows.slice(listShown, n).map(rowHTML).join(''));
-    listShown = n;
-    if (!rowH) rowH = $('list').firstElementChild.offsetHeight;
-    padList();
+  function scrollList() {
+    listTop = $('list').scrollTop;
+    if (!listRows.length || !rowH) return;
+    const first = Math.floor(listTop / rowH);
+    if ((rowFrom > 0 && first < rowFrom + 3) ||
+        (rowTo < listRows.length && first + rowsInView() > rowTo - 3)) drawRows();
   }
 
-  function growList() {
-    const l = $('list');
-    listScrolled = l.scrollTop > 0;
-    const bottom = Math.ceil((l.scrollTop + l.clientHeight) / (rowH || 40));
-    if (bottom + 15 > listShown) showRows(bottom + LIST_PART);
-  }
-
-  /** the row of an entry, added first if the list has not got that far */
+  /** the row of an entry; the list goes there first if the row is not drawn */
   function listRow(id) {
     if ($('sidepanel').classList.contains('closed')) return null;
     const i = listRows.findIndex(en => en.id === id);
     if (i === -1) return null;
-    if (i >= listShown) showRows(i + 15);
-    return $('list').children[i] || null;
+    if (i < rowFrom || i >= rowTo) {
+      $('list').scrollTop = Math.max(0, (i - 3) * rowH);
+      listTop = $('list').scrollTop;
+      drawRows();
+    }
+    return $('list').children[i - rowFrom + 1] || null;
   }
 
   /* ══ selection & popup ═══════════════════════════════════════ */
@@ -1043,6 +1048,7 @@
     const sel = $('periodSel');
     const v = sel.value;
     sel.selectedIndex = 0;
+    if (clickedBtn === sel) sel.blur();    // picked with the mouse: the arrow keys go back to the timeline
     if (v === '__all') {
       timeline.setWindow((timeline.minYear + timeline.maxYear) / 2,
                          timeline.maxYear - timeline.minYear);
@@ -1118,7 +1124,7 @@
   // a button clicked with the mouse keeps the focus, but Space should still play
   // then; on a button reached with the keyboard Space has to press that button
   let clickedBtn = null;
-  document.addEventListener('pointerdown', (ev) => { clickedBtn = ev.target.closest('button'); }, true);
+  document.addEventListener('pointerdown', (ev) => { clickedBtn = ev.target.closest('button, select'); }, true);
 
   document.addEventListener('keydown', (ev) => {
     if (ev.key === 'Tab') { clickedBtn = null; return; }

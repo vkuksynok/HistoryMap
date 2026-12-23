@@ -171,6 +171,7 @@
 
     _buildCities() {
       this._cityBuilt = true;
+      this._tier = undefined;       // new labels: _applyCityTiers must look at them
       for (const [lat, lon, tier, names] of window.CITIES) {
         const el = document.createElement('div');
         el.className = 'ol-city t' + tier;

@@ -550,6 +550,19 @@
       assert(A.S.fan === null, 'picking a pin folds the fan');
       A.closePopup();
     });
+    for (let i = 0; i < 240 && window.__atlas.map._anim; i++)   // the pick above still flies to its pin
+      await new Promise(r => requestAnimationFrame(() => r()));
+    if (pileTop && pileTop.isConnected) {
+      touchTap(pileTop);
+      await wait(450);
+      t('touch: the top pin of an opened pile opens on the second tap', () => {
+        const A = window.__atlas;
+        assert(A.S.fan, 'pile open');
+        touchTap(pileTop);
+        assert(A.S.selected && A.S.selected.id === pileTop.dataset.id, 'picked ' + (A.S.selected && A.S.selected.id));
+        A.closePopup();
+      });
+    }
     // a mouse press ends "touch mode" so later hover tests see real hovers
     document.body.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, pointerType: 'mouse' }));
     window.__atlas.timeline.setWindow(1500, 100);
@@ -634,24 +647,49 @@
       assert([...S.markerEls.values()].some(el => Math.abs(el._en.lat - 48.86) < 0.1 && Math.abs(el._en.lon - 2.35) < 0.1), 'Paris pins after the pan');
       A.timeline.setWindow(1500, 100);
     });
-    t('app: the list grows on demand and reaches its end', () => {
+    {
       const A = window.__atlas, panel = document.getElementById('sidepanel'), list = document.getElementById('list');
       const wasClosed = panel.classList.contains('closed');
       if (wasClosed) document.getElementById('btnPanel').click();
-      try {
-        A.timeline.setWindow(1950, 100);
-        A.onTimeChange(true);
-        const rows = () => list.querySelectorAll('.li').length;
-        assert(rows() < 200 && rows() < A.S.active.size, 'starts with a part: ' + rows());
-        list.scrollTop = list.scrollHeight;
+      A.timeline.setWindow(1950, 100);
+      A.onTimeChange(true);
+      const rows = () => [...list.querySelectorAll('.li')].map(x => x.dataset.id);
+      t('app: the list holds a part of its rows, whatever the scroll position', () => {
+        list.scrollTop = 0;                  // earlier tests have scrolled it
         list.dispatchEvent(new Event('scroll'));
-        assert(rows() === A.S.active.size, 'scrolled to the end: ' + rows() + ' of ' + A.S.active.size);
+        const top = rows(), all = A.S.active.size;
+        assert(top.length < 150 && top.length < all, 'a part: ' + top.length + ' of ' + all);
+        const h = list.scrollHeight;
+        list.scrollTop = h;
+        list.dispatchEvent(new Event('scroll'));
+        const end = rows();
+        assert(end.length < 150 && end.length > 5, 'at the end: ' + end.length);
+        assert(end[end.length - 1] !== top[top.length - 1], 'other rows at the end');
+        assert(Math.abs(list.scrollHeight - h) < 3, 'height stays: ' + h + ' → ' + list.scrollHeight);
+        const last = list.querySelectorAll('.li')[end.length - 1].getBoundingClientRect(), box = list.getBoundingClientRect();
+        assert(last.bottom <= box.bottom + 2 && last.bottom > box.top, 'the last row is really on screen');
         list.scrollTop = 0;
         list.dispatchEvent(new Event('scroll'));
-      } finally {
-        if (wasClosed) document.getElementById('btnPanel').click();
-        A.timeline.setWindow(1500, 100);
-      }
+        assert(rows().join() === top.join(), 'back at the top');
+      });
+      if (wasClosed) document.getElementById('btnPanel').click();
+      A.timeline.setWindow(1500, 100);
+    }
+    t('overlay: city names show at once when a link opens zoomed in', () => {
+      const box = document.createElement('div'), o = new Overlay(box);
+      o.layout(256 * 32, 5);
+      o.update(1450, 1550, 1500, [], 5);
+      assert(box.querySelectorAll('.ol-city.vis').length > 10, 'visible: ' + box.querySelectorAll('.ol-city.vis').length);
+    });
+    t('app: leaving contemporaries by moving in time restores everything', () => {
+      const A = window.__atlas;
+      A.jumpToEntry(ENTRIES.find(e => e.id === 'leonardo'));
+      document.querySelector('.pp-ctmp').click();
+      A.timeline.setWindow(1000, 100);
+      assert(A.S.contemp === null, 'mode left');
+      const sum = document.getElementById('countNow').textContent.match(/\d+/g).reduce((a, x) => a + +x, 0);
+      assert(sum === A.S.active.size && sum > 0, 'header says ' + sum + ', active ' + A.S.active.size);
+      A.timeline.setWindow(1500, 100);
     });
     await settle();
     t('app: search ignores apostrophe style and accents, best match first', () => {

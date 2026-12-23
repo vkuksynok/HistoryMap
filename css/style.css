@@ -230,9 +230,12 @@ html.ready #main::before { content: none; }
   position: absolute; inset: -7px;
   border-radius: inherit;
   border: 2px solid currentColor;
-  opacity: .9;
-  animation: pulse 1.6s ease-out infinite;
+  opacity: .4;                       /* what stays after the pulses: a faint still ring */
+  animation: pulse 1.6s ease-out 3;  /* endless pulses on hundreds of pins halve the frame rate */
 }
+.playing .marker.fresh .dot::before { animation: none; }
+/* zoomed in, hundreds of single pins come and go while time runs: no fades then */
+.playing .show-labels .marker :is(.dot, .label, .pile-n) { transition: none; }
 @keyframes pulse {
   0%   { transform: scale(.55); opacity: .95; }
   100% { transform: scale(1.55); opacity: 0; }
@@ -358,7 +361,7 @@ html.ready #main::before { content: none; }
 .chip-sep { width: 1px; background: #222c3e; margin: 2px 3px; }
 .allchip { color: #6d7a8d; }
 
-#list { flex: 1; overflow-y: auto; padding: 6px; }
+#list { flex: 1; overflow-y: auto; overflow-anchor: none; padding: 6px; }
 #list::-webkit-scrollbar { width: 9px; }
 #list::-webkit-scrollbar-thumb { background: #263143; border-radius: 5px; }
 
@@ -679,10 +682,11 @@ html.ready #main::before { content: none; }
 @media (prefers-reduced-motion: reduce) {
   .marker { transition: none; }
   .marker .dot { transition: none; }
-  .marker.fresh .dot::before { animation: none; opacity: 0; }
+  .marker.fresh .dot::before { animation: none; }
   .ol-path { animation: none; }
   #hint { animation: none; opacity: .9; }
   .cluster { transition: none; }
+  #main::before { animation: none; width: 100%; }
 }
 
 /* hover highlight (list ⇄ marker) */

@@ -508,7 +508,11 @@
     // only tombstone ids that exist in the base dataset — entries created
     // here never existed there, a del record would be dead weight forever
     if (pristine.some(p => p.id === en.id)) overrides.del.push(en.id);
-    else overrides.del = overrides.del.filter(id => id !== en.id);
+    else {
+      overrides.del = overrides.del.filter(id => id !== en.id);
+      const i = E().findIndex(e => e.id === en.id);
+      if (i !== -1) E().splice(i, 1);
+    }
     applyOverrides();
     persist();
     loadForm(null);
@@ -520,6 +524,7 @@
     overrides = { up: {}, del: [] };
     E().length = 0;
     E().push(...pristine.map(e => ({ ...e })));
+    HIST_DATA.rev = (HIST_DATA.rev || 0) + 1;
     persist();
     refreshAll();
     loadForm(null);

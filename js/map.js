@@ -19,12 +19,18 @@
     /**
      * @param {HTMLElement} container
      * @param {object} cb  { onZoomChange, onPan, onMoveEnd } — all optional
+     * @param {object} view { cx, cy, zoom } to start with — no tiles are fetched for another
      */
-    constructor(container, cb = {}) {
+    constructor(container, cb = {}, view = null) {
       this.container = container;
       this.cb = cb;
       this.cx = 0.5; this.cy = 0.42;      // normalized center
       this.zoom = 1.9;                    // fractional
+      if (view) {
+        if (isFinite(view.cx)) this.cx = clamp(view.cx, 0, 1);
+        if (isFinite(view.cy)) this.cy = clamp(view.cy, 0, 1);
+        if (isFinite(view.zoom)) this.zoom = clamp(view.zoom, MIN_ZOOM, MAX_ZOOM);
+      }
       this.missing = new Set();           // 'L/x/y' keys known to 404
       this.tiles = new Map();             // key -> {el, L, x, y, missing}
       this._raf = 0; this._dirty = false;
@@ -340,7 +346,7 @@
       });
 
       const release = (ev) => {
-        this._pointers.delete(ev.pointerId);
+        if (!this._pointers.delete(ev.pointerId)) return;   // it went down on a pin, not on the map
         if (this._pointers.size < 2) this._pinch = null;
         if (this._pointers.size === 0 && this.cb.onMoveEnd) this.cb.onMoveEnd();
       };

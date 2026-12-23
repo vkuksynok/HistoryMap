@@ -14,19 +14,18 @@
   document.getElementById('sidepanel').classList.toggle('closed', closed);
   document.getElementById('main').classList.toggle('docked', !closed);
 
-  const map = window.__bootMap = new TileMap(document.getElementById('map'));
-
+  let view = null;
   try {
     const qp = new URLSearchParams(location.search);
     const num = (k) => parseFloat(qp.get(k));
     if (isFinite(num('y'))) {
+      view = { zoom: num('z') };                           // may be a zoom-only link
       if (isFinite(num('lat')) && isFinite(num('lon'))) {
         const n = PROJ.fromLatLon(num('lat'), num('lon'));
-        map.setView(n.nx, n.ny, isFinite(num('z')) ? num('z') : 3);
-      } else if (isFinite(num('z'))) map.setView(map.cx, map.cy, num('z'));   // zoom-only link
-    } else {
-      const sv = JSON.parse(localStorage.getItem('histmap.view') || 'null');
-      if (sv && [sv.cx, sv.cy, sv.zoom].every(isFinite)) map.setView(sv.cx, sv.cy, sv.zoom);
-    }
+        view = { cx: n.nx, cy: n.ny, zoom: isFinite(num('z')) ? num('z') : 3 };
+      }
+    } else view = JSON.parse(localStorage.getItem('histmap.view') || 'null');
   } catch (e) { /* ignore: the default view stays */ }
+
+  window.__bootMap = new TileMap(document.getElementById('map'), {}, view);
 })();
