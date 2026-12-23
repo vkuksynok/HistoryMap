@@ -303,7 +303,7 @@
           ctx.strokeRect(x0 - 1, yy - 1.5, x1 - x0 + 2, 6);
         }
         ctx.globalAlpha = 1;
-        this._bars.push({ x0, x1, y: yy, entry: en });
+        this._bars.push({ x0, x1, y: yy, inWin, entry: en });
       }
 
       /* window strip */
@@ -435,7 +435,16 @@
         return { mode: 'seek' };
       }
       if (py >= b.top - 4 && py <= b.bot + 4) {
-        const bar = this._bars.find(t => px >= t.x0 - 2 && px <= t.x1 + 2 && Math.abs(py - t.y) <= 5);
+        // closest bar; where several lie on top of each other the visible one wins:
+        // bright (inside the window) over dimmed, then the one painted last
+        let bar = null, bd = Infinity;
+        for (const t of this._bars) {
+          if (px < t.x0 - 2 || px > t.x1 + 2) continue;
+          const dy = Math.abs(py - (t.y + 1.5));               // from the middle of the bar
+          if (dy > 5) continue;
+          const d = dy + Math.max(0, t.x0 - px, px - t.x1) + (t.inWin ? 0 : 0.01);
+          if (d <= bd) { bd = d; bar = t; }
+        }
         if (bar) return { mode: 'select', entry: bar.entry };
       }
       return { mode: 'seek' };

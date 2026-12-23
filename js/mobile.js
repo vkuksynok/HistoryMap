@@ -390,7 +390,7 @@
         const dy = Math.abs(y - b.y);
         if (dy > 7) continue;
         const score = dy * 4 + Math.min(60, b.x1 - b.x0) * 0.1;   // closest lane, then the shorter bar
-        if (score < bd) { bd = score; best = b; }
+        if (score <= bd) { bd = score; best = b; }                // equal: the one painted on top
       }
       if (best) {
         const en = best.entry;

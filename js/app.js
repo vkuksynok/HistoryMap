@@ -6,7 +6,7 @@
   'use strict';
 
   const { CATS, TAGS, TAG_GROUPS, ENTRIES } = window.HIST_DATA;
-  const { t, plural, entryName, entryPlace, entryDesc, entrySrc, catLabel, tourField, visibleInLang } = I18N;
+  const { t, plural, entryName, entryPlace, entryDesc, entrySrc, catLabel, tourField, visibleInLang, fold } = I18N;
   const $ = (id) => document.getElementById(id);
 
   /* entry text can carry HTML (imported/exported JSON) — always escape it */
@@ -57,6 +57,7 @@
                                                   : (!CAN_HOVER || recentTouch());
 
   const eraKey = (y) =>
+    y < -3200 ? 'prehistory' :
     y < -800 ? 'early_civ' :
     y < 500 ? 'antiquity' :
     y < 1450 ? 'middle' :
@@ -64,8 +65,9 @@
     y < 1945 ? 'modern' : 'contemporary';
 
   const yearsLabel = (en) =>
+    en.ongoing ? `${fmtYear(en.y0)} – ${t('present')}` :     // living people, unfinished events
     en.y0 === en.y1 ? fmtYear(en.y0) :
-    `${fmtYear(en.y0)} – ${en.y1 >= 2026 ? t('present') : fmtYear(en.y1)}`;
+    `${fmtYear(en.y0)} – ${fmtYear(en.y1)}`;
 
   /* ── init ───────────────────────────────────────────────────── */
 
@@ -84,7 +86,7 @@
     entries: ENTRIES,
     minYear: -12000, maxYear: 2030,
     center: 1500, width: 100,
-    onChange: (c, w) => { onTimeChange(false); saveStateSoon(); },
+    onChange: (c, w) => { spanLabel(); onTimeChange(false); saveStateSoon(); },
     onSelect: (en) => selectEntry(en, false),
     onEra: (era) => applyEra(era)
   });
@@ -167,15 +169,46 @@
       if (!(en.y0 <= S.contemp.y1 && en.y1 >= S.contemp.y0)) return false;
     }
     if (S.search) {
-      const q = S.search.toLowerCase();
-      // match the display language and the canonical English fields alike
-      if (!(en.name.toLowerCase().includes(q) || entryName(en).toLowerCase().includes(q) ||
-            (en.d || '').toLowerCase().includes(q) || entryDesc(en).toLowerCase().includes(q) ||
-            (en.place || '').toLowerCase().includes(q) || entryPlace(en).toLowerCase().includes(q) ||
-            catLabel(CATS[en.cat]).toLowerCase().includes(q)))
-        return false;
+      const q = fold(S.search);
+      if (searchRank(en, q) === NO_MATCH && !fold(catLabel(CATS[en.cat])).includes(q)) return false;
     }
     return true;
+  }
+
+  /* ── search matching — folded texts (I18N.fold) of the display language and
+   * of the canonical English fields, kept until the language or data change */
+  const NO_MATCH = 99;
+  let foldKey = '', folded = new Map();
+
+  function foldedTexts(en) {
+    const key = I18N.lang + '|' + I18N.overlayReady(I18N.lang) + '|' + (HIST_DATA.rev || 0);
+    if (key !== foldKey) { foldKey = key; folded = new Map(); }
+    let f = folded.get(en);
+    if (!f) {
+      f = {
+        names: [fold(entryName(en)), fold(en.name)],
+        rest: [entryPlace(en), en.place, entryDesc(en), en.d].map(fold)
+      };
+      folded.set(en, f);
+    }
+    return f;
+  }
+
+  /* how well an entry answers a folded query: 0 = the name itself … 4 = only
+   * mentioned in the place or description, NO_MATCH = not at all */
+  function searchRank(en, q) {
+    const { names, rest } = foldedTexts(en);
+    let best = NO_MATCH;
+    for (const n of names) {
+      const i = n.indexOf(q);
+      if (i === -1) continue;
+      const next = n.charAt(q.length);
+      best = Math.min(best,
+        n === q ? 0 :
+        i === 0 ? (/[\p{L}\p{N}]/u.test(next) ? 2 : 1) :          // whole first word, or its beginning
+        n.includes(' ' + q) ? 2 : 3);
+    }
+    return best < NO_MATCH ? best : rest.some(s => s.includes(q)) ? 4 : NO_MATCH;
   }
 
   function makeMarker(en) {
@@ -566,6 +599,8 @@
       ? `${nE} ${plural(nE, 'evento', 'eventi', 'eventi')} · ${nP} ${plural(nP, 'personaggio', 'personaggi', 'personaggi')}`
       : I18N.lang === 'no'
       ? `${nE} ${plural(nE, 'hendelse', 'hendelser', 'hendelser')} · ${nP} ${plural(nP, 'person', 'personer', 'personer')}`
+      : I18N.lang === 'da'
+      ? `${nE} ${plural(nE, 'begivenhed', 'begivenheder', 'begivenheder')} · ${nP} ${plural(nP, 'person', 'personer', 'personer')}`
       : `${nE} ${plural(nE, 'event', 'events', 'events')} · ${nP} ${plural(nP, 'figure', 'figures', 'figures')}`;
 
     /* list (throttled) */
@@ -659,6 +694,8 @@
           ? `${age} ${plural(age, 'anno', 'anni', 'anni')} nel ${fmtYear(c)}`
           : I18N.lang === 'no'
           ? `I ${fmtYear(c)} — ${age} år gammel`
+          : I18N.lang === 'da'
+          ? `I ${fmtYear(c)} — ${age} år gammel`
           : `Aged ${age} in ${fmtYear(c)}`}</div>`;
       }
     }
@@ -745,6 +782,8 @@
         ? `✨ ${n} ${plural(n, 'contemporaneo', 'contemporanei', 'contemporanei')} di ${entryName(en)} — Esc o ✨ per uscire`
         : I18N.lang === 'no'
         ? `✨ ${n} ${plural(n, 'samtidig', 'samtidige', 'samtidige')} med ${entryName(en)} — Esc eller ✨ for å avslutte`
+        : I18N.lang === 'da'
+        ? `✨ ${n} ${plural(n, 'samtidig', 'samtidige', 'samtidige')} med ${entryName(en)} — Esc eller ✨ for at afslutte`
         : `✨ ${n} ${plural(n, 'contemporary', 'contemporaries', 'contemporaries')} of ${en.name} — Esc or ✨ to exit`);
     }
   }
@@ -841,13 +880,15 @@
   document.body.appendChild(drop);
 
   function allTimeMatches(q) {
-    q = q.toLowerCase();
-    return ENTRIES.filter(en =>
-      visibleInLang(en, I18N.lang) &&
-      (en.name.toLowerCase().includes(q) || entryName(en).toLowerCase().includes(q) ||
-      en.place.toLowerCase().includes(q) || entryPlace(en).toLowerCase().includes(q) ||
-      (en.d || '').toLowerCase().includes(q) || entryDesc(en).toLowerCase().includes(q))
-    ).slice(0, 12);
+    q = fold(q);
+    if (!q) return [];
+    // best match first; equal ones: the original core entries (short ids like
+    // 'napoleon') before the regional batches ('fr_napoleon_iii')
+    return ENTRIES.filter(en => visibleInLang(en, I18N.lang))
+      .map(en => ({ en, rank: searchRank(en, q) }))
+      .filter(h => h.rank !== NO_MATCH)
+      .sort((a, b) => (a.rank - b.rank) || (a.rank < 4 ? a.en.id.length - b.en.id.length : 0))
+      .slice(0, 12).map(h => h.en);
   }
 
   function renderSearchDrop() {
@@ -1020,8 +1061,17 @@
 
   /* ══ keyboard ════════════════════════════════════════════════ */
 
+  // a button clicked with the mouse keeps the focus, but Space should still play
+  // then; on a button reached with the keyboard Space has to press that button
+  let clickedBtn = null;
+  document.addEventListener('pointerdown', (ev) => { clickedBtn = ev.target.closest('button'); }, true);
+
   document.addEventListener('keydown', (ev) => {
-    if (ev.target.tagName === 'INPUT') return;
+    if (ev.key === 'Tab') { clickedBtn = null; return; }
+    if (/^(INPUT|TEXTAREA|SELECT)$/.test(ev.target.tagName)) return;   // typing or choosing
+    if (ev.ctrlKey || ev.altKey || ev.metaKey) return;                 // the browser's own shortcuts
+    const btn = ev.target.closest && ev.target.closest('button');
+    if (ev.key === ' ' && btn && btn !== clickedBtn) return;
     const w = timeline.width;
     switch (ev.key) {
       case 'ArrowLeft': stepYears(ev.shiftKey ? -w : -w / 4); ev.preventDefault(); break;
@@ -1053,7 +1103,7 @@
   $('btnZoomOut').onclick = () => map.zoomBy(-0.8);
   $('btnGlobe').onclick = () => map.setView(0.55, 0.42, map._minZoom(), true);   // full-world view
 
-  const spanLabel = () => {
+  function spanLabel() {
     const n = Math.round(timeline.width);
     const L = I18N.lang;
     const word = L === 'uk' ? 'Вікно' : L === 'de' ? 'Fenster' : L === 'es' ? 'Ventana' : L === 'pt' ? 'Janela' : L === 'sv' ? 'Fönster' : L === 'fi' ? 'Ikkuna' : L === 'fr' ? 'Fenêtre' : L === 'it' ? 'Finestra' : L === 'no' ? 'Vindu' : L === 'da' ? 'Vindue' : 'Window';
@@ -1069,7 +1119,7 @@
              : L === 'da' ? ['år', 'år', 'år']
              : ['year', 'years', 'years'];
     $('spanLabel').textContent = `${word}: ${n} ${plural(n, yr[0], yr[1], yr[2])}`;
-  };
+  }
   spanLabel();
   const origSetWindow = timeline.setWindow.bind(timeline);
   timeline.setWindow = (c, w, notify) => {

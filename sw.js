@@ -1,5 +1,5 @@
 /* service worker — offline cache for the History Atlas */
-const SHELL = 'histmap-shell-v36';
+const SHELL = 'histmap-shell-v37';
 const TILES = 'histmap-tiles-v1';
 const LANGS = 'histmap-langs-v1';      // translations this device has used; survives app updates
 const isLang = (path) => /\/js\/data_[a-z]{2}\.js$/.test(path);
@@ -48,6 +48,15 @@ self.addEventListener('fetch', (ev) => {
         return resp;
       })
     );
+  } else if (ev.request.mode === 'navigate' && /\/(index\.html)?$/.test(url.pathname)) {
+    // the page itself: the app keeps its view in the address (?y=…&lat=…), so
+    // every such address is the same page — one cached copy answers them all
+    ev.respondWith(
+      fetch(ev.request).then(r => {
+        if (r.ok) { const clone = r.clone(); caches.open(SHELL).then(c => c.put('./', clone)); }
+        return r;
+      }).catch(() => caches.match('./'))
+    );
   } else {
     // network-first for app files (updates apply instantly; offline falls back)
     ev.respondWith(
@@ -57,7 +66,7 @@ self.addEventListener('fetch', (ev) => {
           caches.open(isLang(url.pathname) ? LANGS : SHELL).then(c => c.put(ev.request, clone));
         }
         return r;
-      }).catch(() => caches.match(ev.request, { ignoreSearch: url.pathname === '/' || url.pathname.endsWith('.html') }))
+      }).catch(() => caches.match(ev.request))
     );
   }
 });

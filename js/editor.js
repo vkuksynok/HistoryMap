@@ -63,6 +63,11 @@
     }
     for (const id of Object.keys(overrides.up)) {
       const e = overrides.up[id];
+      // saved before the 'ongoing' mark existed: 2026 meant “present” then
+      if (e.ongoing === undefined && e.y1 >= 2026) {
+        const base = pristine.find(p => p.id === id);
+        e.ongoing = base && base.y1 >= 2026 ? !!base.ongoing : true;
+      }
       const i = E().findIndex(x => x.id === id);
       if (i !== -1) E()[i] = e; else E().push(e);
     }
@@ -203,9 +208,6 @@
         if (pm && pm.style.display === 'grid') { pm.style.display = 'none'; return; }
         if (pickMode) { stopPick(); }
         else if (ov.classList.contains('open')) { closeEditor(); }
-      }
-      if (ev.ctrlKey && ev.shiftKey && (ev.key === 'E' || ev.key === 'e')) {
-        ev.preventDefault(); openEditor();
       }
     });
   }
@@ -411,7 +413,7 @@
       cb.checked = !!(en && (en.tags || []).includes(cb.dataset.tag)));
     g('edY0').value = en ? en.y0 : '';
     g('edY1').value = en && en.y1 !== en.y0 ? en.y1 : '';
-    g('edOngoing').checked = !!(en && en.y1 >= 2026);
+    g('edOngoing').checked = !!(en && en.ongoing);
     g('edLat').value = en ? en.lat : '';
     g('edLon').value = en ? en.lon : '';
     g('edPath').value = en && en.path ? en.path.map(p => p.join(',')).join('\n') : '';
@@ -440,7 +442,8 @@
         (editing && I18N.overlayFor(code, editing.id) || {}).n))
       return toast(I18N.t('edNameRequired'));
     if (!isFinite(y0)) return toast(I18N.t('edY0Required'));
-    if (document.getElementById('edOngoing').checked) y1 = 2026;
+    const ongoing = document.getElementById('edOngoing').checked;
+    if (ongoing) y1 = Math.max(2026, new Date().getFullYear());
     if (!isFinite(y1)) y1 = y0;
     if (y1 < y0) return toast(I18N.t('edY1Before'));
     if (!isFinite(lat) || !isFinite(lon) || lat < -85 || lat > 85 || lon < -180 || lon > 180)
@@ -484,6 +487,7 @@
     if (visible.length < ALL_LANGS.length) en.langs = visible;   // [] = hidden draft
     if (tags.length) en.tags = tags;
     if (path) en.path = path;
+    if (ongoing || y1 >= 2026) en.ongoing = ongoing;
 
     overrides.up[id] = en;
     const di = overrides.del.indexOf(id);
@@ -526,15 +530,16 @@
   /* ── search existing ───────────────────────────────────────── */
 
   function renderSearch() {
-    const q = document.getElementById('edSearch').value.trim().toLowerCase();
+    const q = document.getElementById('edSearch').value.trim();
     const box = document.getElementById('edResults');
     if (!q) { box.innerHTML = `<div class="ed-empty">${I18N.t('edTypeToSearch')}</div>`; return; }
     /* search across every language's name — pins hidden in the current
      * UI language must stay findable here so they can be edited */
+    const fq = I18N.fold(q);
     const hits = E().filter(e => {
-      const hay = [e.name, I18N.entryName(e), e.place || '']
-        .concat(TEXT_LANGS.map(c => e['name_' + c] || '')).join(' ').toLowerCase();
-      return hay.includes(q);
+      const hay = I18N.fold([e.name, I18N.entryName(e), e.place || '']
+        .concat(TEXT_LANGS.map(c => e['name_' + c] || '')).join(' '));
+      return hay.includes(fq);
     }).slice(0, 14);
     const curMeta = I18N.langMeta.find(m => m.code === I18N.lang);
     box.innerHTML = hits.map(e => {
@@ -567,6 +572,7 @@
       const o = { id: e.id, t: e.t, cat: e.cat, name: e.name, y0: e.y0, y1: e.y1, lat: e.lat, lon: e.lon, place: e.place, d: e.d };
       if (e.src) o.src = e.src;
       if (e.path) o.path = e.path;
+      if (e.ongoing) o.ongoing = true;
       if (e.tags) o.tags = e.tags.slice();
       for (const code of TEXT_LANGS)
         for (const b of ['name', 'place', 'd', 'src'])
@@ -624,6 +630,14 @@
     const wasOpen = ov.classList.contains('open');
     ov.remove();
     if (wasOpen) { build(); show(document.getElementById('editorOverlay')); }
+  });
+
+  // here, not in build(): the shortcut must work before the editor was ever
+  // opened; ev.code — the same key on any keyboard layout
+  document.addEventListener('keydown', (ev) => {
+    if (ev.ctrlKey && ev.shiftKey && (ev.code === 'KeyE' || /^e$/i.test(ev.key))) {
+      ev.preventDefault(); openEditor();
+    }
   });
 
   snapshotOriginals();

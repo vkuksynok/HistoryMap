@@ -21,6 +21,10 @@
   const assert = (cond, msg) => { if (!cond) throw new Error(msg || 'assertion failed'); };
   const approx = (a, b, eps, msg) => assert(Math.abs(a - b) <= eps, msg + ` (${a} vs ${b})`);
 
+  // pins that left the window stay in the page for 350 ms to fade out; tests that
+  // run back to back never give them that time and slow each other down
+  const settle = () => new Promise(r => setTimeout(r, 400));
+
   async function run() {
     const { CATS, ENTRIES } = HIST_DATA;
     const ids = new Set(ENTRIES.map(e => e.id));
@@ -603,6 +607,97 @@
       assert(inp.value === '', 'search cleared after jump');
       assert(document.querySelectorAll('.marker.sel').length === 1, 'entry selected');
     });
+    await settle();
+    t('app: search ignores apostrophe style and accents, best match first', () => {
+      const inp = document.getElementById('search'), prev = I18N.lang;
+      const hits = (q) => {
+        inp.value = q;
+        inp.dispatchEvent(new Event('input', { bubbles: true }));
+        return [...document.querySelectorAll('#searchDrop .sd-item')].map(e => e.dataset.id);
+      };
+      try {
+        I18N.setLang('uk', false);
+        const straight = hits("В'ячеслав").join(), curly = hits('В’ячеслав').join();
+        assert(straight && straight === curly, 'straight: ' + straight + ' / curly: ' + curly);
+        assert(hits('Наполеон')[0] === 'napoleon', 'first hit: ' + hits('Наполеон')[0]);
+        assert(hits('Zamosc').includes('ub_zamosc'), 'Zamosc finds Zamość');
+        assert(I18N.fold('Їжак Йой') === 'їжак йой', 'ї and й stay letters');
+      } finally { hits(''); I18N.setLang(prev, false); }
+    });
+    t('app: Space types in text fields and presses a focused button', () => {
+      const A = window.__atlas;
+      const press = (el, key, more) => el.dispatchEvent(new KeyboardEvent('keydown',
+        Object.assign({ key, bubbles: true, cancelable: true }, more)));
+      const ta = document.body.appendChild(document.createElement('textarea'));
+      try {
+        assert(press(ta, ' ') && !A.S.playing, 'textarea keeps its space');
+        assert(press(document.getElementById('periodSel'), 'ArrowRight'), 'menu keeps its arrows');
+        press(document.body, 'Tab');
+        assert(press(document.getElementById('btnHelp'), ' ') && !A.S.playing, 'button reached by Tab');
+        assert(press(document.body, 'ArrowLeft', { altKey: true }), 'Alt+← is the browser’s');
+        press(document.body, ' ');
+        assert(A.S.playing, 'Space elsewhere plays');
+      } finally { ta.remove(); if (A.S.playing) A.togglePlay(); A.timeline.setWindow(1500, 100); }
+    });
+    t('timeline: a click on overlapping bars opens the visible one', () => {
+      const tl = window.__atlas.timeline;
+      tl.setViewRange(tl.minYear, tl.maxYear);
+      tl.setWindow(1950, 100);
+      let n = 0;
+      for (const b of tl._bars) {
+        const x = (b.x0 + b.x1) / 2;
+        const pile = tl._bars.filter(o => o.y === b.y && x >= o.x0 && x <= o.x1);
+        if (pile.length < 2) continue;
+        const bright = pile.filter(o => o.inWin), top = (bright.length ? bright : pile).pop();
+        if (tl._hit(x, b.y + 1.5).entry !== top.entry) throw new Error('at ' + b.entry.id);
+        if (++n >= 300) break;
+      }
+      assert(n > 0, 'expected overlapping bars');
+      tl.setWindow(1500, 100);
+    });
+    t('ui: the span label follows every window change', () => {
+      const tl = window.__atlas.timeline;
+      tl.width = 250; tl.onChange(tl.center, tl.width);        // what dragging an edge does
+      assert(/250/.test(document.getElementById('spanLabel').textContent), document.getElementById('spanLabel').textContent);
+      tl.setWindow(1500, 100);
+    });
+    t('ui: header era matches the timeline, every era has its note', () => {
+      const tl = window.__atlas.timeline;
+      for (const era of Timeline.ERAS) {
+        tl.setWindow((era.y0 + era.y1) / 2, 20);
+        window.__atlas.onTimeChange(true);
+        assert(document.getElementById('eraNow').textContent === I18N.t('era_' + era.key), era.key);
+        for (const m of I18N.langMeta)
+          assert(I18N.keys(m.code).includes('eraNote_' + era.key), m.code + ' note: ' + era.key);
+      }
+      tl.setWindow(1500, 100);
+    });
+    await settle();
+    t('i18n: header count is translated in every language', () => {
+      const prev = I18N.lang, el = document.getElementById('countNow');
+      window.__atlas.timeline.setWindow(-9000, 20);          // few pins: every switch redraws them all
+      try {
+        I18N.setLang('en', false);
+        const en = el.textContent;
+        for (const m of I18N.langMeta) if (m.code !== 'en') {
+          I18N.setLang(m.code, false);
+          assert(el.textContent !== en, m.code + ': ' + el.textContent);
+        }
+      } finally { I18N.setLang(prev, false); window.__atlas.timeline.setWindow(1500, 100); }
+    });
+    t('data: “present” only for what is still going on', () => {
+      const A = window.__atlas, by = (id) => ENTRIES.find(e => e.id === id);
+      const meta = (id) => {
+        A.jumpToEntry(by(id));
+        return document.querySelector('.pp-t small').textContent;
+      };
+      assert(meta('ub_kostiantynivka').includes(I18N.t('present')), 'unfinished battle');
+      assert(!meta('no_harald_v').includes(I18N.t('present')), 'a reign that ended in 2026');
+      for (const e of ENTRIES) assert(!e.ongoing || e.y1 >= 2026, e.id + ' is ongoing but ends in ' + e.y1);
+      A.closePopup();
+      A.timeline.setWindow(1500, 100);
+    });
+    await settle();
     t('overlay: travel paths diffed, not rebuilt per tick', () => {
       const A = window.__atlas;
       A.timeline.setWindow(1330, 100);

@@ -59,6 +59,7 @@
       era_antiquity: 'ANTIQUITY', era_middle: 'MIDDLE AGES',
       era_early_modern: 'EARLY MODERN', era_modern: 'MODERN AGE',
       era_contemporary: 'CONTEMPORARY',
+      eraNote_prehistory: 'ice, stone and fire — the first farmers, villages and shrines',
       eraNote_early_civ: 'first cities, writing and bronze — Mesopotamia, Egypt, the Indus',
       eraNote_antiquity: 'classical Greece and Rome, Persia, Han China — empire becomes an idea',
       eraNote_middle: 'faith, silk and steel — Byzantium, the Caliphates, the Vikings, Kyivan Rus',
@@ -181,6 +182,7 @@
       era_antiquity: 'АНТИЧНІСТЬ', era_middle: 'СЕРЕДНЬОВІЧЧЯ',
       era_early_modern: 'РАННІЙ НОВИЙ ЧАС', era_modern: 'НОВИЙ ЧАС',
       era_contemporary: 'НОВІТНІЙ ЧАС',
+      eraNote_prehistory: 'лід, камінь і вогонь — перші хлібороби, поселення й святилища',
       eraNote_early_civ: 'перші міста, письмо та бронза — Месопотамія, Єгипет, Інд',
       eraNote_antiquity: 'класичні Греція і Рим, Персія, ханьський Китай — імперія стає ідеєю',
       eraNote_middle: 'віра, шовк і сталь — Візантія, халіфати, вікінги, Київська Русь',
@@ -303,6 +305,7 @@
       era_antiquity: 'ANTIKE', era_middle: 'MITTELALTER',
       era_early_modern: 'FRÜHE NEUZEIT', era_modern: 'NEUZEIT',
       era_contemporary: 'ZEITGESCHICHTE',
+      eraNote_prehistory: 'Eis, Stein und Feuer — die ersten Bauern, Dörfer und Heiligtümer',
       eraNote_early_civ: 'erste Städte, Schrift und Bronze — Mesopotamien, Ägypten, der Indus',
       eraNote_antiquity: 'das klassische Griechenland und Rom, Persien, das China der Han — das Imperium wird zur Idee',
       eraNote_middle: 'Glaube, Seide und Stahl — Byzanz, die Kalifate, die Wikinger, die Kyjiwer Rus',
@@ -425,6 +428,7 @@
       era_antiquity: 'ANTIGÜEDAD', era_middle: 'EDAD MEDIA',
       era_early_modern: 'EDAD MODERNA', era_modern: 'EDAD CONTEMPORÁNEA',
       era_contemporary: 'MUNDO ACTUAL',
+      eraNote_prehistory: 'hielo, piedra y fuego — los primeros agricultores, aldeas y santuarios',
       eraNote_early_civ: 'primeras ciudades, escritura y bronce — Mesopotamia, Egipto, el Indo',
       eraNote_antiquity: 'la Grecia y Roma clásicas, Persia, la China de los Han — el imperio se convierte en idea',
       eraNote_middle: 'fe, seda y acero — Bizancio, los califatos, los vikingos, la Rus de Kiev',
@@ -547,6 +551,7 @@
       era_antiquity: 'ANTIGUIDADE', era_middle: 'IDADE MÉDIA',
       era_early_modern: 'IDADE MODERNA', era_modern: 'ERA INDUSTRIAL',
       era_contemporary: 'IDADE CONTEMPORÂNEA',
+      eraNote_prehistory: 'gelo, pedra e fogo — os primeiros agricultores, aldeias e santuários',
       eraNote_early_civ: 'as primeiras cidades, a escrita e o bronze — Mesopotâmia, Egito, o Indo',
       eraNote_antiquity: 'a Grécia e Roma clássicas, a Pérsia, a China dos Han — o império torna-se uma ideia',
       eraNote_middle: 'fé, seda e aço — Bizâncio, os califados, os vikings, a Rus de Kiev',
@@ -669,6 +674,7 @@
       era_antiquity: 'ANTIKEN', era_middle: 'MEDELTIDEN',
       era_early_modern: 'TIDIG MODERN TID', era_modern: 'MODERN TID',
       era_contemporary: 'NUTIDEN',
+      eraNote_prehistory: 'is, sten och eld — de första bönderna, byarna och helgedomarna',
       eraNote_early_civ: 'de första städerna, skriften och bronsen — Mesopotamien, Egypten, Indus',
       eraNote_antiquity: 'det klassiska Grekland och Rom, Persien, Han-Kina — imperiet blir en idé',
       eraNote_middle: 'tro, siden och stål — Bysans, kalifaten, vikingarna, Kyivriket',
@@ -791,6 +797,7 @@
       era_antiquity: 'ANTIIKKI', era_middle: 'KESKIAIKA',
       era_early_modern: 'VARHAISMODERNI AIKA', era_modern: 'MODERNI AIKA',
       era_contemporary: 'NYKYAIKA',
+      eraNote_prehistory: 'jää, kivi ja tuli — ensimmäiset viljelijät, kylät ja pyhäköt',
       eraNote_early_civ: 'ensimmäiset kaupungit, kirjoitus ja pronssi — Mesopotamia, Egypti, Indus',
       eraNote_antiquity: 'klassinen Kreikka ja Rooma, Persia, Han-kiinalainen Kiina — imperiumista tulee ajatus',
       eraNote_middle: 'usko, silkki ja teräs — Bysantti, kalifaatit, viikingit, Kiovan Rus',
@@ -913,6 +920,7 @@
       era_antiquity: 'ANTIQUITÉ', era_middle: 'MOYEN ÂGE',
       era_early_modern: 'TEMPS MODERNES', era_modern: 'ÈRE INDUSTRIELLE',
       era_contemporary: 'MONDE CONTEMPORAIN',
+      eraNote_prehistory: 'glace, pierre et feu — les premiers paysans, villages et sanctuaires',
       eraNote_early_civ: 'premières villes, écriture et bronze — Mésopotamie, Égypte, Indus',
       eraNote_antiquity: 'Grèce et Rome classiques, Perse, Chine des Han — l’empire devient une idée',
       eraNote_middle: 'foi, soie et acier — Byzance, les califats, les Vikings, la Rus’ de Kyiv',
@@ -1035,6 +1043,7 @@
       era_antiquity: 'ANTICHITÀ', era_middle: 'MEDIOEVO',
       era_early_modern: 'ETÀ MODERNA', era_modern: 'ETÀ INDUSTRIALE',
       era_contemporary: 'MONDO CONTEMPORANEO',
+      eraNote_prehistory: 'ghiaccio, pietra e fuoco — i primi contadini, villaggi e santuari',
       eraNote_early_civ: 'prime città, scrittura e bronzo — Mesopotamia, Egitto, Indus',
       eraNote_antiquity: 'Grecia e Roma classiche, Persia, Cina degli Han — l’impero diventa un’idea',
       eraNote_middle: 'fede, seta e acciaio — Bisanzio, i califfati, i Vichinghi, la Rus’ di Kyiv',
@@ -1157,6 +1166,7 @@
       era_antiquity: 'ANTIKKEN', era_middle: 'MIDDELALDEREN',
       era_early_modern: 'TIDLIG MODERNE TID', era_modern: 'DEN MODERNE TID',
       era_contemporary: 'NÅTIDEN',
+      eraNote_prehistory: 'is, stein og ild — de første bøndene, landsbyene og helligdommene',
       eraNote_early_civ: 'de første byene, skriften og bronse — Mesopotamia, Egypt, Indus',
       eraNote_antiquity: 'klassisk Hellas og Roma, Persia, Han-Kina — imperiet blir en idé',
       eraNote_middle: 'tro, silke og stål — Bysants, kalifatene, vikingene, Kyiv-Rus',
@@ -1279,6 +1289,7 @@
       era_antiquity: 'ANTIKEN', era_middle: 'MIDDELALDEREN',
       era_early_modern: 'TIDLIG NYERE TID', era_modern: 'NYERE TID',
       era_contemporary: 'NUTIDEN',
+      eraNote_prehistory: 'is, sten og ild — de første bønder, landsbyer og helligdomme',
       eraNote_early_civ: 'de første byer, skriften og bronze — Mesopotamien, Egypten og Indus',
       eraNote_antiquity: 'det klassiske Grækenland og Rom, Persien, Han-Kina — imperiet bliver til en idé',
       eraNote_middle: 'tro, silke og stål — Byzans, kalifaterne, vikingerne, Kyiv-riget',
@@ -1609,6 +1620,14 @@
     document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') setOpen(false); });
   }
 
+  /** text → search form: case, apostrophe style (' ’ ʼ) and Latin accents do
+   * not matter. Cyrillic й / ї keep their marks — they are letters of their own. */
+  const LATIN = { 'ł': 'l', 'ø': 'o', 'đ': 'd', 'ð': 'd', 'þ': 'th', 'ß': 'ss', 'æ': 'ae', 'œ': 'oe', 'ı': 'i' };
+  const fold = (s) => String(s || '').toLowerCase()
+    .replace(/['’‘ʼʻʿʾ`´]/g, '')
+    .normalize('NFD').replace(/([a-z])[\u0300-\u036f]+/g, '$1').normalize('NFC')
+    .replace(/[łøđðþßæœı]/g, ch => LATIN[ch]);
+
   buildLangSwitch();
   applyDOM();
 
@@ -1616,7 +1635,7 @@
     t, plural, fmtYearLocale,
     entryName, entryPlace, entryDesc, entrySrc,
     entryField, overlayFor, visibleInLang,
-    catLabel, tourField, cityName,
+    catLabel, tourField, cityName, fold,
     setLang, overlayUrl, overlayReady, loadOverlay, loadAllOverlays,
     langMeta: LANG_META,
     keys: (l) => Object.keys(STR[l] || STR.en),   // selftest parity check
